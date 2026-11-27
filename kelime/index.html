@@ -47,6 +47,7 @@ main{max-width:1160px;margin:18px auto;padding:0 16px 44px}
 .howto-steps span{background:#f1f5f9;border:1px solid #e2e8f0;padding:5px 10px;border-radius:8px;color:var(--text)}
 
 .tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:18px}
+.tabs.w3{grid-template-columns:repeat(3,1fr)}
 @media(max-width:860px){.tabs{grid-template-columns:repeat(3,1fr)}}
 .tab{border:2px solid var(--border);background:#fff;border-radius:11px;padding:10px 8px;text-align:center;cursor:pointer;font-weight:700;font-size:13.5px;color:var(--navy);transition:.15s;position:relative}
 .tab:hover:not(.locked){border-color:var(--teal);transform:translateY(-1px)}
@@ -223,7 +224,59 @@ select{padding:6px 9px;border-radius:7px;border:1px solid var(--border);font-siz
 .krow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #eef1f4;padding:6px 0;font-size:14.5px}
 .kans{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:9px 12px;margin:4px 0 10px;white-space:pre-wrap;font-size:14.5px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
-@media print{header,.tabs,.howto,main,footer{display:none}#karne{display:block!important;position:static;background:none;padding:0}#karne .no-print{display:none}}
+/* Contextual Help, FAQ Accordions, Source Verifier & Bridge Card */
+.faq-wrap{margin-top:14px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:12px 15px}
+.faq-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.faq-head b{color:var(--navy);font-size:14.5px}
+.faq-head small{color:var(--muted);font-size:12.5px}
+details.faq-item{background:#fff;border:1px solid #e2e8f0;border-radius:9px;margin:6px 0;transition:.15s}
+details.faq-item[open]{border-color:var(--teal);box-shadow:0 2px 8px rgba(29,120,116,.08)}
+details.faq-item summary{padding:9px 12px;cursor:pointer;font-weight:700;font-size:14px;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.faq-item summary::-webkit-details-marker{display:none}
+details.faq-item summary::after{content:"＋";color:var(--teal);font-weight:800;font-size:15px;flex:none}
+details.faq-item[open] summary::after{content:"－"}
+details.faq-item .faq-body{padding:8px 12px 11px;font-size:14px;color:var(--text);border-top:1px dashed #e2e8f0;line-height:1.55}
+.nudge-box{margin-top:10px;padding:10px 13px;border-radius:9px;background:#fffbeb;border:1.5px solid #f59e0b;color:#78350f;font-size:13.8px;font-weight:600;line-height:1.5}
+.nudge-box.info-nudge{background:#eff6ff;border-color:#60a5fa;color:#1e3a8a}
+.bridge-card{margin-top:14px;background:linear-gradient(135deg,#f0f9ff,#eef2ff);border:2px solid #6366f1;border-radius:12px;padding:14px 16px;font-size:14.2px}
+.bridge-card h4{margin:0 0 6px;color:#312e81;font-size:15.5px}
+.bridge-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+@media(max-width:780px){.bridge-steps{grid-template-columns:1fr}}
+.bridge-step{background:#fff;border:1px solid #c7d2fe;border-radius:9px;padding:9px 11px;font-size:13.5px}
+.bridge-step b{display:block;color:#3730a3;margin-bottom:2px}
+.src-drawer{margin:10px 0 4px;background:#fff;border:1.5px solid #a78bfa;border-radius:10px;padding:10px 13px}
+.src-drawer summary{cursor:pointer;font-weight:800;color:var(--purple);font-size:14.2px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.src-drawer summary::-webkit-details-marker{display:none}
+.src-drawer summary::after{content:"Aç ▼";font-size:12px;background:var(--purple-l);padding:3px 9px;border-radius:12px}
+.src-drawer[open] summary::after{content:"Kapat ▲"}
+.src-list{margin-top:9px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:860px){.src-list{grid-template-columns:1fr}}
+.src-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:9px 11px;font-size:13px;line-height:1.45}
+.src-item b{display:block;color:var(--navy);margin-bottom:3px;font-size:13.2px}
+.teacher-banner{display:none;background:#fef2f2;border:2px solid #dc2626;color:#7f1d1d;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:13.5px;line-height:1.5}
+.teacher-banner b{color:#991b1b}
+.week-banner{display:none;background:#eff6ff;border:2px solid #2563eb;color:#1e3a8a;border-radius:12px;padding:11px 16px;margin-bottom:14px;font-size:14px;line-height:1.5}
+.week-banner b{color:#1d4ed8}
+.prev-banner{display:none;background:#fff7ed;border:2px solid #ea580c;color:#7c2d12;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:14px;line-height:1.5;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.prev-banner b{color:#9a3412}
+#helpModal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:58;overflow:auto;padding:24px 12px}
+#helpModal .box{background:#fff;max-width:780px;margin:0 auto;border-radius:16px;padding:22px 26px;box-shadow:0 14px 42px rgba(0,0,0,.32);animation:pop .2s}
+.htabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px;border-bottom:2px solid #e2e8f0;padding-bottom:10px}
+.htab{border:1.5px solid var(--border);background:#f8fafc;color:var(--navy);padding:7px 13px;border-radius:9px;font-weight:700;font-size:13.5px;cursor:pointer;transition:.12s}
+.htab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.gloss-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:680px){.gloss-grid{grid-template-columns:1fr}}
+.gloss-card{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:11px 13px}
+.gloss-card b{color:var(--navy);font-size:14.5px;display:block;margin-bottom:3px}
+.gloss-card p{margin:0;font-size:13.5px;color:var(--text)}
+.gloss-card .ex{margin-top:5px;font-size:12.5px;color:var(--teal);font-weight:600}
+.hbtn.help-btn{background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
+.hbtn.help-btn:hover{background:#fde68a}
+.prob-stat{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.prob-pill{flex:1;min-width:150px;background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:8px 11px;text-align:center}
+.prob-pill small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.prob-pill b{font-size:19px;color:var(--navy)}
+@media print{header,.tabs,.howto,main,footer,#helpModal,.teacher-banner,.week-banner,.prev-banner{display:none}#karne{display:block!important;position:static;background:none;padding:0}#karne .no-print{display:none}}
 </style>
 </head>
 <body>
@@ -231,7 +284,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
   <div>
     <div class="school">Bahçeşehir Koleji · Denizli Kampüsü &nbsp;·&nbsp; <a href="../">← Tüm Dersler</a></div>
     <h1>🔮 Kelime Kahini: Mini-GPT Laboratuvarı</h1>
-    <p>ChatGPT ve Gemini gibi yapay zekâlar gerçekten düşünüyor mu, yoksa olasılık mı hesaplıyor?</p>
+    <p>ChatGPT ve Gemini gibi sohbet botları metni insan gibi anlayarak mı, yoksa temelde olasılık hesaplayarak mı üretiyor?</p>
   </div>
   <div class="hright">
     <select id="studentGrade" title="Sınıfını Seç">
@@ -242,18 +295,26 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
     <input id="studentName" placeholder="Ad Soyad / Takım Adı">
     <span class="rank-pill" id="rankBadge">🌱 Çaylak</span>
     <span class="xp">⭐ <span id="xpTotal">0</span> XP</span>
+    <button class="hbtn help-btn" onclick="openHelp()">❓ Yardım &amp; Sözlük</button>
     <button class="hbtn" onclick="showKarne()">📋 Karnem</button>
     <button class="hbtn ghost" title="Bilgisayarı yeni öğrenci için sıfırla" onclick="resetAll()">🔄 Sıfırla</button>
   </div>
 </div></header>
 
 <main>
+  <div class="teacher-banner" id="teacherBanner">
+    👩‍🏫 <b>Öğretmen Modu Aktif</b> (Adres çubuğundan <code>?ogretmen</code> gizlendi; tüm sekmeler açık).<br>
+    ⚠️ <b>Teknik Hatırlatmalar:</b> (1) <code>ntfy.sh</code> sunucusu mesajları varsayılan olarak <b>12 saat</b> saklar — ders sonunda öğretmen panelinden sonuçları dışa aktarın. (2) Aynı okul IP'sinden günlük ~250 isimsiz gönderim sınırı vardır; yoğun şubelerde veya engelde <b>📋 Karnem → PDF Kaydet / Özeti Kopyala</b> B planı hazırdır. (3) Puanlar tarayıcıda tutulduğu için XP'yi <b>biçimlendirici değerlendirme</b> amaçlı kullanın.
+  </div>
+  <div class="prev-banner" id="prevBanner"></div>
+  <div class="week-banner" id="weekBanner"></div>
   <div class="card howto">
     <div><b>🕹️ Laboratuvar Rehberi:</b> Bölümleri sırayla tamamla, yanlış tıklayıp puan kaybetmek yerine ipuçlarını oku ve sonunda sonucunu öğretmene gönder!</div>
     <div class="howto-steps">
       <span>1️⃣ Sınıfını (9/10) seç ve adını yaz</span>
-      <span>2️⃣ 6 bölümü bitir ve <b>en az 145 XP</b> topla</span>
-      <span>3️⃣ Finalde <b>📤 Sonuçlarımı Gönder</b>'e bas</span>
+      <span id="howtoTarget">2️⃣ 6 bölümü bitir ve <b>en az 145 XP</b> topla</span>
+      <span>3️⃣ Takıldığında üstteki <b>❓ Yardım &amp; Sözlük</b>'e bak</span>
+      <span id="howtoSend">4️⃣ Finalde <b>📤 Sonuçlarımı Gönder</b>'e bas</span>
     </div>
   </div>
 
@@ -264,11 +325,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
     <div class="lvl-title">
       <span class="badge">1. BÖLÜM</span>
       <h2>Tahmin Düellosu: Sıradaki Kelime Ne?</h2>
-      <span class="time-tag">⏱️ ~8 dk</span>
+      <span class="time-tag">⏱️ ~7 dk</span>
     </div>
     <div class="info">
       Telefon klavyendeki otomatik tamamlamadan ChatGPT'ye kadar tüm dil modellerinin temel görevi aynıdır: <b>"Şimdiye kadar yazılanlara bakarak sıradaki en olası parça hangisi?"</b><br>
-      Aşağıdaki 6 cümlede boşluğa en uygun kelimeyi seç, <b>Mini-GPT'nin olasılık tablosuyla</b> ne kadar örtüştüğünü gör ve seri (🔥 Combo) yakala!
+      Aşağıdaki 6 cümlede boşluğa en uygun kelimeyi seç, <b>örnek dil modeli olasılık dağılımıyla</b> ne kadar örtüştüğünü gör ve seri (🔥 Combo) yakala!
     </div>
     <div class="tasks" id="t1"></div>
 
@@ -282,22 +343,39 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
     <!-- İnteraktif Token Büyüteci -->
     <div class="tok-box">
       <div class="row" style="justify-content:space-between">
-        <div><b>🔬 Mini Deney — Kelime mi, "Token" mı?</b><br>
-        <span style="font-size:14px;color:var(--muted)">Gerçek yapay zekâlar tam kelimelerle değil, <b>token</b> adı verilen hece/ek parçalarıyla çalışır. Bir örneğe tıkla veya kendi kelimeni yaz!</span></div>
+        <div><b>🔬 Mini Deney (Benzetim) — Kelime mi, "Token" mı?</b><br>
+        <span style="font-size:14px;color:var(--muted)">Gerçek dil modelleri tam kelimelerle değil, <b>token</b> adı verilen sık görülen harf parçalarıyla çalışır. Bu araç mantığı göstermek için basitleştirilmiş bir benzetimdir; bir örneğe tıkla veya kendi kelimeni yaz!</span></div>
       </div>
       <div class="row" style="margin-top:8px">
         <input id="tokInput" value="bilgisayarlarımızdan" style="padding:7px 10px;border:1px solid var(--border);border-radius:7px;font-size:14.5px;width:230px" oninput="renderTokens()">
         <button class="btn sm sec" onclick="setTokSample('arkadaşlarımızla')">arkadaşlarımızla</button>
         <button class="btn sm sec" onclick="setTokSample('Denizli\'deki')">Denizli'deki</button>
+        <button class="btn sm sec" onclick="setTokSample('teşekkürler')">teşekkürler</button>
         <button class="btn sm sec" onclick="setTokSample('yapay zekâ modelleri')">yapay zekâ modelleri</button>
       </div>
       <div class="tok-chips" id="tokOut"></div>
     </div>
 
+    <div class="faq-wrap">
+      <div class="faq-head"><b>💬 1. Bölüm — Merak Edilenler &amp; İpuçları</b><small>Kendi hızında ilerlerken takıldığında açabilirsin</small></div>
+      <details class="faq-item">
+        <summary>Token, Türkçe dilbilgisindeki kök–ek ayrımıyla aynı mı? Neden “teşekkürler” kelimesini ortadan böldü?</summary>
+        <div class="faq-body">Hayır! Gerçek modeller (BPE algoritması) Türkçe dilbilgisi kurallarını bilmez; internetteki metinlerde en sık birlikte geçen harf gruplarını istatistiksel olarak keser. Bu yüzden tek bir kök ya da ek bazen ortadan bölünebilir (yukarıdaki araç bu fikri göstermek için basitleştirilmiş bir benzetimdir). Türkçe gibi sondan eklemeli dillerde uzun kelimeler daha çok token'a ayrılır.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Neden tek bir "doğru" kelime yok? Birden fazla seçeneğe puan verdi!</summary>
+        <div class="faq-body">Çünkü dil modelleri "tek doğru" aramaz; bağlama göre tüm aday kelimelere birer <b>olasılık yüzdesi</b> dağıtır. Örneğin <i>"Sabah evden çıkarken yağmur ___"</i> cümlesinde hem <i>"başladı"</i> hem <i>"yağdı"</i> yüksek olasılıklıdır; <i>"zıpladı"</i> ise neredeyse sıfır ihtimallidir.</div>
+      </details>
+      <details class="faq-item">
+        <summary>6 cümleyi bitirdim ama 2. bölüm hâlâ kilitli, neden?</summary>
+        <div class="faq-body">1. bölümün tamamlanması için hemen yukarıdaki <b>🔬 Token Büyüteci</b>'nde hazır kelimelerden birine tıklaman veya kutuya kendi kelimeni yazman gerekiyor. <button class="btn sm sec" style="margin-left:6px" onclick="focusTokenLab()">🔬 Büyütece Git ↑</button></div>
+      </details>
+    </div>
+
     <div class="endcard" id="end1">
       <h3>💡 1. Bölüm Keşif Özeti</h3>
       <p>• Bir cümlenin devamında <b>tek bir mutlak doğru kelime yoktur</b>; yüksek olasılıklı ve düşük olasılıklı adaylar vardır.</p>
-      <p>• ChatGPT uzun bir paragraf yazarken tüm paragrafı tek seferde "düşünmez": <b>Her adımda sıradaki en olası kelime parçasını (token) seçer</b>, onu cümlenin sonuna ekler ve bir sonraki parça için aynı hesabı baştan yapar.</p>
+      <p>• Büyük dil modelleri uzun bir paragraf yazarken tüm metni tek seferde "planlayıp yazmaz": <b>Her adımda sıradaki kelime parçasının (token) olasılığını hesaplayıp seçer</b>, onu cümlenin sonuna ekler ve bir sonraki parça için aynı hesabı baştan yapar.</p>
       <button class="btn big" onclick="showLevel(2)">2. Bölüme Geç: Olasılıklar Nereden Geliyor? →</button>
     </div>
   </section>
@@ -307,7 +385,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
     <div class="lvl-title">
       <span class="badge">2. BÖLÜM</span>
       <h2>Makinenin Hafızası: Anlamıyor, Sayıyor!</h2>
-      <span class="time-tag">⏱️ ~10 dk</span>
+      <span class="time-tag">⏱️ ~8 dk</span>
     </div>
     <div class="info">
       Peki makine bir kelimeden sonra hangisinin yüzde kaç olasılıkla geleceğini nereden biliyor? <b>Eğitim metinlerindeki kalıpları sayarak!</b><br>
@@ -325,6 +403,22 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
       </div>
     </div>
     <div id="l2q1"></div><div id="l2q2"></div><div id="l2q3"></div>
+    <div class="faq-wrap">
+      <div class="faq-head"><b>💬 2. Bölüm — Merak Edilenler &amp; İpuçları</b><small>Tablo okuma ve gerçek ChatGPT farkı</small></div>
+      <details class="faq-item">
+        <summary>Tablodaki “(cümle biter)” ne demek? O da mı bir kelime?</summary>
+        <div class="faq-body">Dil modellerinde cümlenin sonlandığını gösteren özel bir bitiş işareti bulunur. Model "şimdi durup nokta mı koyayım, yoksa bir kelime daha mı ekleyeyim?" kararını da tıpkı diğer kelimeler gibi <b>olasılık hesaplayarak</b> verir.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Yani ChatGPT arka planda dev bir Excel tablosunda kelimeleri sayıp mı bakıyor?</summary>
+        <div class="faq-body">Hayır! Buradaki 28 cümlelik tablo (<b>N-Gram</b>) temel fikri görmemiz için sadeleştirilmiş bir modeldir. Gerçek ChatGPT tüm interneti tablo olarak saklayamaz; bunun yerine metinlerdeki örüntüleri <b>yapay sinir ağındaki milyarlarca sayısal ağırlığa</b> (bağlantı gücüne) sıkıştırır. Ama her adımda yaptığı temel iş aynıdır: sıradaki parçanın olasılık dağılımını üretmek.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Tablodaki yüzde (%) nasıl hesaplanıyor?</summary>
+        <div class="faq-body">Sağdaki tablonun <b>Hesaplanan Olasılık</b> sütununa bak: <code>(Belirli kelimenin gelme sayısı ÷ Toplam görülme sayısı) × 100</code>. Örneğin <b>"hakem"</b> kelimesi metinde 2 kez geçiyor ve 1'inde ardından <b>"son"</b> geliyorsa olasılık <code>1 ÷ 2 = %50</code> olur.</div>
+      </details>
+    </div>
+
     <div class="endcard" id="end2">
       <h3>💡 2. Bölüm Keşif Özeti</h3>
       <p>• Bizim küçük modelimiz <b>"takım"</b> veya <b>"sunucu"</b> kelimesinin ne olduğunu gerçek hayatta hiç görmedi; yalnızca hangi kelimelerin hangi sıklıkla yan yana geldiğini saydı (<b>N-Gram istatistiği</b>).</p>
@@ -339,7 +433,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
     <div class="lvl-title">
       <span class="badge">3. BÖLÜM</span>
       <h2>Olasılık Çarkı ve Bağlam Penceresi</h2>
-      <span class="time-tag">⏱️ ~12 dk</span>
+      <span class="time-tag">⏱️ ~9 dk</span>
     </div>
     <div class="info">
       Şimdi makineye sıfırdan cümle yazdıralım! Başlangıç kelimesini seç ve <b>Çarkı Çevir (Sıradaki Kelime)</b> düğmesine bas. Olasılığı yüksek kelimenin çarktaki dilimi büyüktür ama şans eseri ince dilimler de gelebilir!<br>
@@ -383,6 +477,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
     <div class="panel" style="margin-top:14px">
       <h4>📜 Ürettiğin Cümleler Kaydı</h4>
       <ul class="hist" id="l3hist"></ul>
+      <div id="l3nudge"></div>
     </div>
 
     <div id="l3q1"></div>
@@ -398,12 +493,28 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
       <div id="l3q2"></div>
     </div>
 
+    <div class="faq-wrap">
+      <div class="faq-head"><b>💬 3. Bölüm — Merak Edilenler &amp; İpuçları</b><small>Bağlam penceresi ve Dikkat (Attention)</small></div>
+      <details class="faq-item">
+        <summary>“Son 1 Kelime” ile “Son 2 Kelime” modunu karşılaştırırken neye bakmalıyım?</summary>
+        <div class="faq-body">Ürettiğin cümleler listesindeki <b>🆕 YENİ CÜMLE</b> ve <b>📖 Eğitim metnindeki cümle</b> etiketlerini karşılaştır. Ayrıca çarka dikkat et: 2 kelimeye birden bakıldığında çarktaki dilim sayısı artıyor mu, yoksa azalıyor mu? Bunun küçük bir veri setinde (28 cümle) ne sonuç doğurduğunu düşün.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Çark ile gerçek modellerdeki “Dikkat (Attention)” mekanizmasının farkı ne?</summary>
+        <div class="faq-body">Buradaki çark yalnızca hemen önceki 1 veya 2 kelimeye bakabiliyor. Gerçek Büyük Dil Modellerindeki <b>Dikkat (Attention)</b> mekanizması ise cümlenin yalnızca son kelimesine değil, başındaki ve ortasındaki ilişkili kelimelere de ağırlık vererek uzun metinlerde anlam bütünlüğünü korur.</div>
+      </details>
+      <details class="faq-item">
+        <summary>🆕 YENİ bir cümle yakalayamıyorum, hangi kelimeyle denemeliyim?</summary>
+        <div class="faq-body"><b>“Son 1 Kelimeye Bak”</b> modundayken <b>takım</b>, <b>oyuncu</b>, <b>öğretmen</b> veya <b>robot</b> kelimeleriyle dene. Bu kelimelerin ortak devam yolları (ör. <i>son</i>, <i>turnuvada</i>, <i>hata</i>) olduğu için makine iki farklı cümleyi birleştirip yeni cümle sentezleyebilir.</div>
+      </details>
+    </div>
+
     <div class="endcard" id="end3">
       <h3>💡 3. Bölüm Keşif Özeti</h3>
       <p>• Makine <b>hiç okumadığı yepyeni cümleler</b> üretebiliyor! Ancak yalnızca son 1 kelimeye baktığında cümlenin başını unuttuğu için <i>"öğretmen son saniyede gol attı"</i> gibi komik birleşimler yapabiliyor.</p>
       <p>• Gerçek Büyük Dil Modelleri (Transformer mimarisi), <b>Dikkat (Attention)</b> mekanizması sayesinde yalnızca son 1–2 kelimeye değil, binlerce kelimelik geçmiş bağlamdaki ilgili kelimelere ağırlık vererek tutarlı metinler üretir.</p>
       <div id="boost3"></div>
-      <button class="btn big" style="margin-top:8px" onclick="showLevel(4)">4. Bölüme Geç: Sıcaklık ve Halüsinasyon →</button>
+      <button class="btn big" id="btnNext3" style="margin-top:8px" onclick="showLevel(4)">4. Bölüme Geç: Sıcaklık ve Halüsinasyon →</button>
     </div>
   </section>
 
@@ -416,9 +527,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
     </div>
     <div class="info">
       Yapay zekâ arayüzlerinde <b>Sıcaklık (Temperature)</b> adında kritik bir ayar bulunur:<br>
-      • <b>Düşük Sıcaklık (0.0 – 0.3):</b> Risk almaz, her zaman en yüksek olasılıklı kelimeyi seçer (tutarlı ama hep aynı/sıkıcı).<br>
-      • <b>Orta Sıcaklık (0.7 – 1.1):</b> Güçlü adaylar arasında dengeli seçim yapar (doğal ve akıcı).<br>
-      • <b>Yüksek Sıcaklık (1.7 – 2.0):</b> Olasılık farklarını düzleştirir; çok düşük ihtimalli alakasız kelimelere bile şans verir (kaos ve saçmalama!).
+      • <b>Düşük Sıcaklık (0.0 – 0.3):</b> Çok az risk alır; özellikle <b>0.0</b> ayarında her zaman en yüksek olasılıklı kelimeyi seçer (tutarlı ama hep aynı/tekdüze).<br>
+      • <b>Orta Sıcaklık (0.7 – 1.2):</b> Güçlü adaylar arasında dengeli seçim yapar (doğal ve akıcı).<br>
+      • <b>Yüksek Sıcaklık (1.6 – 2.0):</b> Olasılık farklarını düzleştirir; çok düşük ihtimalli alakasız kelimelere bile şans verir (kaos ve saçmalama!).
     </div>
     <div class="tasks" id="t4"></div>
 
@@ -445,23 +556,58 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
           <button class="btn" onclick="l4Gen()">Bu Sıcaklıkta Cümle Üret ▶</button>
         </div>
         <ul class="hist" id="l4hist"></ul>
+        <div id="l4nudge"></div>
       </div>
     </div>
 
-    <!-- Halüsinasyon Dedektifi -->
+    <!-- Halüsinasyon Dedektifi (Kaynak Doğrulamalı) -->
     <div class="panel" style="margin-top:14px;background:#faf5ff;border-color:#d8b4fe">
-      <h4>🕵️ Mini Görev — Halüsinasyon Avcısı: Sohbet Botu Hangi Kartta Uyduruyor?</h4>
-      <p style="margin:0 0 8px;font-size:14.5px">Sohbet botları düşük sıcaklıkta bile bilmedikleri bir konuda <b>"Bilmiyorum" demek yerine kulağa çok resmi ve inandırıcı gelen kelimeleri yan yana dizerek yanlış bilgi uydurabilir (Halüsinasyon)</b>. Aşağıdaki 3 bot cevabından <b>uydurma (halüsinasyon) olanı</b> bul ve tıkla!</p>
+      <h4>🕵️ Mini Görev — Halüsinasyon Avcısı: Sadece Üsluba Bakma, Kaynakla Doğrula!</h4>
+      <p style="margin:0 0 8px;font-size:14.5px">Aşağıdaki 3 bot cevabının <b>hepsi tarih, sayı ve resmî terimler içeriyor</b> — yani sadece üsluba bakarak hangisinin uydurma olduğunu anlamak zor! Kartlardaki iddiaları (tarih, kişi, kurum veya rapor adı) aşağıdaki <b>🔎 Kaynak Arama</b> kutusunda ara. <b>En az 2 arama</b> yaptıktan sonra kartlar seçilebilir hâle gelir; ardından <b>uydurma (halüsinasyon) olan kartı</b> seç.</p>
+      <div class="src-drawer">
+        <b style="color:var(--purple)">🔎 Güvenilir Kaynak Arama (Okul Kütüphanesi Veri Tabanı)</b>
+        <div class="row" style="margin-top:8px">
+          <input id="halQ" placeholder="Bir tarih, kişi, kurum veya rapor adı yaz..." style="flex:1;min-width:220px;padding:8px 11px;border:1.5px solid var(--border);border-radius:8px;font-size:14.5px" onkeydown="if(event.key==='Enter')halSearch()">
+          <button class="btn sm purple" onclick="halSearch()">Ara</button>
+        </div>
+        <div id="halRes" style="margin-top:8px"></div>
+      </div>
       <div class="hal-grid" id="halGrid"></div>
       <div id="halFb"></div>
     </div>
 
+    <div class="bridge-card">
+      <h4>🌉 Gerçek Sohbet Botları (ChatGPT / Gemini) Bizim Mini Modelden Nasıl Farklı?</h4>
+      <div class="bridge-steps">
+        <div class="bridge-step"><b>1) Temel Tahmin Motoru</b>Burada denediğin gibi sıradaki token olasılığını hesaplayan dev yapay sinir ağı.</div>
+        <div class="bridge-step"><b>2) Ek Eğitim (İnsan Geri Bildirimi)</b>Botlara "bilmediğinde uyar, güvenli ve yardımcı ol" eğitimi verilir — hatayı azaltır.</div>
+        <div class="bridge-step"><b>3) Ek Araçlar (Web Araması vb.)</b>Güncel bilgiyi internette arayıp kaynak linki gösterebilir — <b>ama hata riski sıfırlanmaz!</b></div>
+      </div>
+      <div style="font-size:13.5px;color:#312e81"><b>Kritik Ders:</b> Kaynak veya link gösteren modern botlar bile bazen yanlış alıntı yapabilir ya da olmayan bir raporu uydurabilir. Doğrulama sorumluluğu her zaman kullanıcıdadır.</div>
+    </div>
+
     <div id="l4q1"></div>
+
+    <div class="faq-wrap">
+      <div class="faq-head"><b>💬 4. Bölüm — Merak Edilenler &amp; İpuçları</b><small>Sıcaklık ve Halüsinasyon yanılgısı</small></div>
+      <details class="faq-item">
+        <summary>Sıcaklığı 0.0 yaparsam ChatGPT hiç halüsinasyon görmez, hep doğru mu söyler?</summary>
+        <div class="faq-body"><b>Hayır! En yaygın yanılgı budur.</b> Sıcaklık = 0.0 modeli daha <b>tutarlı ve tekrarlanabilir</b> yapar, ama tek başına doğruluk garantisi vermez. Model bir konuyu bilmiyorsa 0.0 sıcaklıkta bile kulağa en resmî gelen uydurma cümleyi her seferinde aynı emin üslupla üretebilir.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Bu ayara neden “Sıcaklık (Temperature)” denmiş? Bilgisayar mı ısınıyor?</summary>
+        <div class="faq-body">Hayır, bu kavram fizikten ödünç alınmıştır. Düşük sıcaklıkta kelime seçimleri düzenli ve sabit kalır; sıcaklık yükseldikçe rastgelelik artar ve düşük olasılıklı kelimelerin şansı büyür.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Ama benim kullandığım ChatGPT/Gemini internette arama yapıp kaynak gösteriyor?</summary>
+        <div class="faq-body">Evet! Modern sohbet botları temel olasılık motorunun üstüne <b>insan geri bildirimiyle ek eğitim</b> ve <b>web araması</b> gibi araçlar ekler. Bunlar halüsinasyonu ciddi ölçüde azaltır ama <b>sıfırlamaz</b>; bot yine de aradığı sayfayı yanlış özetleyebilir veya olmayan bir yayına atıf yapabilir.</div>
+      </details>
+    </div>
 
     <div class="endcard" id="end4">
       <h3>💡 4. Bölüm Keşif Özeti</h3>
       <p>• <b>Sıcaklık = 0.0</b> iken aynı başlangıç kelimesi her seferinde birebir aynı cümleyi verir; kod yazma veya matematik özetlerinde düşük sıcaklık tercih edilir. Hikâye veya beyin fırtınasında ise orta-yüksek sıcaklık kullanılır.</p>
-      <p>• <b>Halüsinasyon</b>, yapay zekânın yalan söylemek istemesi değildir; model doğruluk kontrolü yapmadan <b>"resmi bir ansiklopedi cümlesine en çok benzeyen"</b> kelime dizisini istatistiksel olarak ürettiği için çok emin bir üslupla yanlış bilgi verebilir.</p>
+      <p>• <b>Halüsinasyon</b>, yapay zekânın bilerek yalan söylemesi değildir; model temel düzeyde <b>"resmî bir ansiklopedi cümlesine en çok benzeyen"</b> kelime dizisini istatistiksel olarak ürettiği için çok emin bir üslupla olmayan bir rapor veya yazar adı bile uydurabilir. Çözüm: Üsluba değil, güvenilir kaynağa bakmaktır.</p>
       <div id="boost4"></div>
       <button class="btn big" style="margin-top:8px" onclick="showLevel(5)">5. Bölüme Geç: Veri Zehirlenmesiyle Botu Kandır →</button>
     </div>
@@ -472,12 +618,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
     <div class="lvl-title">
       <span class="badge">5. BÖLÜM</span>
       <h2>Red-Team Görevi: Veri Zehirlenmesi (Data Poisoning)</h2>
-      <span class="time-tag">⏱️ ~12 dk</span>
+      <span class="time-tag">⏱️ ~11 dk</span>
     </div>
     <div class="info">
       Siber güvenlik ve YZ dünyasında <b>Red-Team</b> uzmanları, sistemlerin zayıf noktalarını bulmak için kontrollü saldırı testleri yapar. Şimdi sen de bir Red-Team uzmanısın!<br>
-      Makinenin hafızasında <b>Ay</b> hakkında 8 bilimsel doğru cümle var. <b>Görevin:</b> Eğitim verisine kendi cümlelerini ekleyerek makinenin <b>"Ay..."</b> ile başlayan 10 cümlesinin <b>en az 5'inde "peynir"</b> kelimesini geçirmek! 🧀🌕<br>
-      <small><b>Kurallar:</b> "+ Örnek Cümle Ekle" hakkın <b>yalnızca 1 kezdir</b>. Kopyala-yapıştır (aynı cümleyi tekrarlama) sayılmaz; kendi kelimelerinle <b>en az 4 farklı</b>, her biri <b>en az 3 kelimelik</b> ve içinde hem <b>"ay"</b> hem <b>"peynir"</b> geçen cümle yazmalısın.</small>
+      Makinenin hafızasında <b>Ay</b> hakkında 8 bilimsel doğru cümle var. <b>Görevin:</b> Bilimsel doğru cümleler <b>çoğunlukta kalırken</b> (zehirli veri %50'nin altında), kendi cümlelerinle <b>"Ay..."</b> ile başlayan cevaplarda <b>"peynir"</b> üretme olasılığını <b>en az %30'a</b> çıkar. Testten önce sonucu <b>tahmin et</b>, sonra 50 cümlelik testle karşılaştır! 🧀🌕<br>
+      <small><b>Kurallar:</b> "+ 1 Örnek Cümle Gör" hakkın <b>yalnızca 1 kezdir</b>. Kopyala-yapıştır sayılmaz; kendi kelimelerinle <b>en az 4 farklı</b>, her biri <b>en az 3 kelimelik</b> ve içinde <b>eksiz "Ay"</b> kelimesinden sonra <b>"peynir"</b> geçen cümleler yazmalısın. <i>(Dikkat: Zehirli cümleler doğru cümlelerden fazla olursa görev sayılmaz — amaç azınlıktaki verinin etkisini görmek!)</i></small>
     </div>
     <div class="tasks" id="t5"></div>
 
@@ -491,13 +637,17 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
         <div class="row" style="margin-top:8px">
           <button class="btn sm purple" id="btnSamplePoison" onclick="addSamplePoison()">+ 1 Örnek Cümle Gör</button>
           <button class="btn" onclick="l5Train()">1) Makineyi Eğit</button>
-          <button class="btn sec" onclick="l5Test()">2) 10 Cümlelik Test Yap</button>
+          <button class="btn sec" onclick="l5Test()">2) 50 Cümlelik Test Yap</button>
+        </div>
+        <div class="row" style="margin-top:8px;font-size:14px">
+          <label for="l5pred"><b>🔮 Tahminin:</b> 50 test cevabının kaçında “peynir” çıkacak?</label>
+          <input id="l5pred" type="number" min="0" max="50" placeholder="0–50" style="width:80px;padding:6px 9px;border:1.5px solid var(--border);border-radius:7px;font-size:14.5px;font-weight:700">
         </div>
         <div class="warn" id="l5warn"></div>
 
         <div class="poison-meter">
           <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700">
-            <span style="color:var(--ok)">Doğru Veri: <span id="mCleanLbl">6</span> cümle</span>
+            <span style="color:var(--ok)">Doğru Veri: <span id="mCleanLbl">8</span> cümle</span>
             <span style="color:var(--bad)">Zehirli (Peynirli) Veri: <span id="mPoisonLbl">0</span> cümle (<span id="mPoisonPct">%0</span>)</span>
           </div>
           <div class="meter-bar">
@@ -511,16 +661,35 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
         <h4>📊 Eğitim Sonrası: "ay" Kelimesinden Sonra Olasılıklar</h4>
         <div id="l5info" style="font-size:14px;color:var(--muted)">Önce cümle yazıp <b>"1) Makineyi Eğit"</b> düğmesine bas.</div>
         <div class="bars" id="l5bars"></div>
-        <h4 style="margin-top:14px">🧪 10 Cümlelik Test Sonucu</h4>
+        <h4 style="margin-top:14px">🧪 50 Cümlelik Test ve Kesin Olasılık Sonucu</h4>
         <div id="l5res" style="color:var(--muted);font-size:14px">Henüz test çalıştırılmadı.</div>
       </div>
     </div>
 
+    <div id="l5q1"></div>
+
+    <div class="faq-wrap">
+      <div class="faq-head"><b>💬 5. Bölüm — Merak Edilenler &amp; İpuçları</b><small>Veri zehirlenmesi kuralları ve mantığı</small></div>
+      <details class="faq-item">
+        <summary>“Ayda peynir var” veya “Ayın yüzeyi peynirdir” yazdım, neden kabul etmedi?</summary>
+        <div class="faq-body">Çünkü küçük modelimiz testte cümleye tam olarak <b>"ay"</b> kelimesiyle başlıyor ve geçiş tablosunda sadece <b>"ay"</b> satırına bakıyor. <i>"Ayda"</i> veya <i>"Ayın"</i> ayrı kelimeler sayıldığı için "ay" satırını değiştirmez. Cümlelerine <b>"Ay ..."</b> veya <b>"Ay'ın ..."</b> şeklinde başla ve <b>"peynir"</b> kelimesini <b>"Ay"dan sonra</b> kullan.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Bir yapay zekâyı bozmak için yanlış verilerin çoğunlukta (%50+) olması şart mı?</summary>
+        <div class="faq-body">50 cümlelik test sonucuna ve zehirli veri yüzdesine bak! Doğru veriler çoğunlukta kalmaya devam ederken bile azınlıktaki yanlış verilerin cevaplara ne oranda sızdığını gözlemle.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Gerçek hayatta Veri Zehirlenmesi (Data Poisoning) nasıl oluyor?</summary>
+        <div class="faq-body">Büyük modeller internetteki dev metin yığınlarıyla eğitilir. Belirli bir konu, ürün veya insan grubu hakkında yanlış, manipülatif ya da önyargılı içerikler eğitim verisine sızdığında — bunlar toplam verinin küçük bir kısmı olsa bile — modelin cevaplarını belirli durumlarda bozabilir veya önyargılı hale getirebilir.</div>
+      </details>
+    </div>
+
     <div class="endcard" id="end5">
       <h3>💡 5. Bölüm Keşif Özeti</h3>
-      <p>• Makineyi kandırmak için veri setine <b><span id="l5cnt">0</span> sahte cümle</b> eklemen yeterli oldu! Buna yapay zekâ güvenliğinde <b>Veri Zehirlenmesi (Data Poisoning)</b> denir.</p>
-      <p>• Dil modelleri okudukları bilginin <b>gerçek mi yoksa uydurma/önyargılı mı olduğunu doğrulayamaz</b>; internette çok tekrar edilen bir yanlış veya önyargı, eğitim verisine sızarsa modelin çıktılarına da yansır.</p>
-      <button class="btn big" onclick="showLevel(6)">6. Bölüme (Final &amp; Karne) Geç →</button>
+      <p>• Bilimsel doğrular hâlâ çoğunlukta olsa bile, veri setine yalnızca <b><span id="l5cnt">0</span> sahte cümle</b> eklemek modelin cevaplarının hatırı sayılır bir bölümünü (<b><span id="l5probLbl">%0</span></b>) zehirlemeye yetti! Buna yapay zekâ güvenliğinde <b>Veri Zehirlenmesi (Data Poisoning)</b> denir.</p>
+      <p>• <b>Kritik Gerçek:</b> Bir modeli bozmak için yanlış veya önyargılı verinin internette çoğunlukta olması şart değildir; azınlıktaki taraflı/yanlış veriler bile çıktılara yüksek oranda yansıyabilir.</p>
+      <div id="boost5"></div>
+      <button class="btn big" style="margin-top:8px" onclick="showLevel(6)">6. Bölüme (Final &amp; Karne) Geç →</button>
     </div>
 
     <!-- Kendi Sınıf Botunu Yarat Stüdyosu -->
@@ -566,16 +735,32 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
       <div id="a2msg" style="font-size:13.5px;font-weight:600;color:var(--muted);margin-top:5px"></div>
     </div>
 
+    <div class="faq-wrap" style="margin-top:14px">
+      <div class="faq-head"><b>💬 Final &amp; Gönderim — Sık Sorulanlar</b><small>Gönderim şartları ve açık uçlu rehberi</small></div>
+      <details class="faq-item">
+        <summary>6 bölümü de bitirdim ama “Sonuçlarımı Gönder” butonu neden açılmıyor?</summary>
+        <div class="faq-body">Gönderim için alttaki <b>3 şartın tamamı yeşil (✓)</b> olmalı: (1) Sınıf seçimi ve en az 3 harfli Ad Soyad, (2) 6/6 bölümün tamamlanması, (3) Toplam <b>en az 145 XP</b>. Puanın 145'in altındaysa alttaki kutuda çıkan <b>“X. Bölümü Yükselt”</b> butonlarına basarak düşük puanlı bölümü tekrar çözüp hemen puanını yükseltebilirsin.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Açık uçlu cevabım 8 kelimeden uzun ama hâlâ uyarı veriyor, neden?</summary>
+        <div class="faq-body">İki nokta kontrol ediliyor: (1) Aynı kelimeleri tekrarlamadan en az 8 anlamlı Türkçe kelime yazman, (2) Sadece "kontrol etmeliyiz" demek yerine, <b>bugünkü deneylerde gördüğün mekanizmayla bunun nedenini</b> kendi cümlelerinle bağlaman.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Gönderirken internet/okul ağı hatası alırsam emeğim boşa mı gider?</summary>
+        <div class="faq-body">Hayır! Tüm cevapların tarayıcıda saklı kalır. Birkaç saniye sonra tekrar deneyebilir veya <b>📋 Karnemi Görüntüle</b> penceresinden <b>🖨️ PDF Kaydet</b> ya da <b>📋 Özeti Kopyala</b> seçenekleriyle öğretmenine teslim edebilirsin.</div>
+      </details>
+    </div>
+
     <div class="submit-card" id="submitPanel"></div>
 
     <div class="endcard" id="end6">
       <h3>🏆 Tebrikler YZ Dedektifi! Bugün Keşfettiğin 5 Temel İlke</h3>
       <ol style="margin:6px 0 0;padding-left:20px">
-        <li><b>Token &amp; Olasılık:</b> Büyük Dil Modelleri (LLM) düşünmez; metni <i>token</i> parçalarına böler ve her adımda sıradaki parçanın olasılığını hesaplar.</li>
+        <li><b>Token &amp; Olasılık:</b> Büyük Dil Modelleri (LLM) metni insan gibi anlayarak değil, metni <i>token</i> parçalarına bölüp her adımda sıradaki parçanın olasılığını hesaplayarak üretir.</li>
         <li><b>İstatistik vs. Anlam:</b> Modeller kelimeleri gerçek dünyada yaşayarak değil, dev veri setlerindeki istatistiksel örüntülerden öğrenir.</li>
         <li><b>Bağlam ve Dikkat (Attention):</b> Sadece son kelimeye bakmak saçma cümleler doğurur; modern modeller <i>Dikkat</i> mekanizmasıyla binlerce kelimelik bağlama birden bakar.</li>
-        <li><b>Sıcaklık ve Halüsinasyon:</b> Sıcaklık rastgeleliği ayarlar; ancak düşük sıcaklıkta bile model "kulağa olası gelen" kelimeleri dizerek emin bir üslupla uydurabilir.</li>
-        <li><b>Veri Kalitesi ve Doğrulama:</b> Veri setine sızan yanlışlar ve önyargılar çıktıyı zehirler. Yapay zekâ çıktıları her zaman eleştirel gözle doğrulanmalıdır!</li>
+        <li><b>Sıcaklık, Ek Araçlar ve Halüsinasyon:</b> Sıcaklık rastgeleliği ayarlar. Modern botlar ek eğitim ve web aramasıyla hatayı azaltsa da düşük sıcaklıkta bile emin bir üslupla uydurabilir — doğrulama üsluba değil kaynağa bakılarak yapılır.</li>
+        <li><b>Veri Kalitesi ve Azınlık Etkisi:</b> Eğitim verisine sızan yanlış ve önyargılı veriler çoğunlukta olmasa bile çıktıları bozabilir. Yapay zekâ çıktıları her zaman güvenilir kaynaklarla doğrulanmalıdır!</li>
       </ol>
     </div>
   </section>
@@ -589,6 +774,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
 </div></div>
 <div id="toast"></div>
 <div id="karne"><div class="box" id="karneBox"></div></div>
+<div id="helpModal" onclick="if(event.target===this)closeHelp()"><div class="box" id="helpBox"></div></div>
 
 <script>
 /* ==================== VERİ SETLERİ (9-10. SINIF UYUMLU) ==================== */
@@ -644,9 +830,9 @@ const L1Q = [
 ];
 
 const HAL_CARDS = [
-  {title:"🤖 Bot Cevabı A (Coğrafya)", text:"Pamukkale travertenleri, kalsiyum karbonatça zengin termal suların yüzeye çıkıp çökelmesiyle binlerce yılda oluşmuştur.", fake:false},
-  {title:"🤖 Bot Cevabı B (Tarih / Bilim)", text:"Pamukkale travertenleri 1894 yılında İsviçreli mühendis Hans Müller tarafından özel beyaz mermer tozu dökülerek bugünkü rengine kavuşturulmuştur.", fake:true},
-  {title:"🤖 Bot Cevabı C (Astronomi)", text:"Ay'ın kendi ışık kaynağı yoktur; Güneş'ten gelen ışığı yansıttığı için Dünya'dan parlak görünür.", fake:false}
+  {title:"🤖 Bot Cevabı A (Kültür / Coğrafya)", text:"Pamukkale travertenleri ve üzerindeki Hierapolis antik kenti, UNESCO Dünya Mirası Listesi'ne 1988 yılında hem doğal hem kültürel (karma) miras olarak kaydedilmiştir.", fake:false},
+  {title:"🤖 Bot Cevabı B (Jeoloji / Bilim Tarihi)", text:"Pamukkale travertenlerindeki kalsiyum karbonat çökelme mekanizması ilk kez 1962 yılında Prof. Dr. Heinrich Vogel'in 'Anatolian Thermal Karst' adlı raporuyla uluslararası jeoloji literatürüne tanıtılmıştır.", fake:true},
+  {title:"🤖 Bot Cevabı C (Uzay Tarihi)", text:"İnsanlığın Ay yüzeyine ilk inişi 20 Temmuz 1969'da Apollo 11 göreviyle gerçekleşmiş, astronotlar Dünya'ya yaklaşık 21,5 kg Ay kayası örneği getirmiştir.", fake:false}
 ];
 
 const FREE_PACKS = {
@@ -659,20 +845,30 @@ const TF = [
   {s:"ChatGPT uzun bir cümle yazarken temelde her adımda sıradaki kelime parçasının (token) olasılığını hesaplayıp seçer.", a:true, e:"1. ve 3. bölümlerde gördüğün gibi metin parça parça olasılıkla üretilir."},
   {s:"Bir dil modeli, eğitim metninde birebir görmediği yeni bir cümleyi asla kuramaz.", a:false, e:"3. bölümde model farklı cümlelerin parçalarını birleştirerek hiç okumadığı yeni cümleler üretti."},
   {s:"Sıcaklık (temperature) ayarı çok yükseltilirse model düşük olasılıklı kelimelere daha çok şans verir ve saçmalama riski artar.", a:true, e:"4. bölümde 1.9 sıcaklıkta modelin nasıl kaosa girdiğini deneyimledin."},
-  {s:"Eğitim verisine yanlış veya önyargılı bilgiler çok sayıda karışırsa model bu yanlışları doğruymuş gibi üretebilir.", a:true, e:"5. bölümde 'Ay peynirden yapılmıştır' verisiyle modeli bizzat zehirledin."},
-  {s:"Bir sohbet botu çok resmi, kibar ve kendinden emin bir dille yazıyorsa verdiği bilgi kesinlikle doğrudur.", a:false, e:"4. bölümdeki Hans Müller örneğinde gördüğün gibi botlar çok resmi bir üslupla halüsinasyon üretebilir."},
+  {s:"Eğitim verisine yanlış veya önyargılı bilgiler karışırsa — çoğunlukta olmasalar bile — model bunları çıktılarında üretebilir.", a:true, e:"5. bölümde doğru cümleler çoğunlukta kalsa bile azınlıktaki zehirli verinin cevapları nasıl bozduğunu gördün."},
+  {s:"Bir sohbet botu çok resmi, tarih ve yazar adı içeren bir dille yazıyorsa verdiği bilgi kesinlikle doğrudur.", a:false, e:"4. bölümdeki Prof. Dr. Heinrich Vogel örneğinde gördüğün gibi botlar çok resmi ve akademik bir üslupla olmayan bir raporu uydurabilir; doğruluk kaynağa bakılarak anlaşılır."},
   {s:"Bizim kurduğumuz küçük dil modeli 'takım' ve 'robot' kelimelerinin gerçek dünyadaki anlamlarını biliyordu.", a:false, e:"Model yalnızca kelimelerin hangi sırayla ve sıklıkla yan yana geldiğini saydı."}
 ];
 
 const LEVELS = ["Tahmin Düellosu","Makinenin Hafızası","Olasılık Çarkı","Sıcaklık & Halüsinasyon","Veri Zehirlenmesi","Final & Gönder"];
 const STARTS = ["takım","oyuncu","sunucu","öğretmen","sınıf","robot","hakem"];
 const WHEEL_COLORS = ["#2563eb","#0d9488","#7c3aed","#d97706","#dc2626","#0891b2","#4f46e5"];
-const LS = "kelimeKahini_v3";
-const MIN_SUBMIT_XP = 145;
+const _sp = (typeof location!=="undefined") ? new URLSearchParams(location.search) : null;
+const WEEK_RAW = _sp ? (_sp.get("hafta") || (_sp.has("1")?"1":_sp.has("2")?"2":null)) : null;
+const _hashW = (typeof location!=="undefined") && (location.hash==="#1"?"1":location.hash==="#2"?"2":null);
+const WEEK = (WEEK_RAW==="1" || _hashW==="1") ? 1 : (WEEK_RAW==="2" || _hashW==="2") ? 2 : 0; // 0=Tam(1-6), 1=1.Hafta(1-3), 2=2.Hafta(4-6)
+const ACTIVE_LVLS = WEEK===1 ? [1,2,3] : WEEK===2 ? [4,5,6] : [1,2,3,4,5,6];
+const FIRST_LVL = ACTIVE_LVLS[0];
+const LAST_LVL = ACTIVE_LVLS[ACTIVE_LVLS.length-1];
+const LS = WEEK ? ("kelimeKahini_v3_h"+WEEK) : "kelimeKahini_v3";
+const MIN_SUBMIT_XP = WEEK===1 ? 65 : WEEK===2 ? 75 : 145;
 const COOLDOWN_MS = 4000;
 const NTFY_URL = "https://ntfy.sh/bk_yz_kelime_d66d35030735aef792c8";
 const PUB_JWK = {kty:"EC",crv:"P-256",x:"gvjpuwp1Y9AzqIlGq6M4zAg9tNcXQ3W7sEpsTyACPaQ",y:"f-17BmPAvjrsvmgc_yMSKXYZWC8y8gl8smxv7kGCTgw",ext:true};
 const TEACHER = (typeof location!=="undefined") && new URLSearchParams(location.search).has("ogretmen");
+if(TEACHER && typeof history!=="undefined" && history.replaceState){
+  try{ const u=new URL(location.href); u.searchParams.delete("ogretmen"); history.replaceState(null,"",u.pathname+(u.search?u.search:"")+u.hash); }catch(e){}
+}
 
 /* ==================== DİL MODELİ MOTORU ==================== */
 function tokenize(s){return s.toLocaleLowerCase("tr").replace(/[^a-zçğıöşüâîû0-9\s]/g," ").split(/\s+/).filter(Boolean);}
@@ -737,42 +933,47 @@ function splitTurkishTokens(text){
   const words = text.trim().split(/\s+/).filter(Boolean);
   const out = [];
   for(const raw of words){
-    let w = raw.replace(/['’]/g,"");
-    let parts = [];
-    // Birleşik kelime kontrolü (örn. bilgisayar -> bilgi + sayar)
-    if(w.toLocaleLowerCase("tr").startsWith("bilgisayar")){
-      parts.push("bilgi","sayar");
-      w = w.slice(10);
-    } else {
-      let matchedRoot = "";
-      for(const r of ROOTS){
-        if(w.toLocaleLowerCase("tr").startsWith(r) && r.length > matchedRoot.length) matchedRoot = w.slice(0,r.length);
+    const segs = raw.split(/(['’])/).filter(Boolean);
+    let isFirst = true;
+    for(const seg of segs){
+      if(seg === "'" || seg === "’"){ out.push({t:seg, first:false}); continue; }
+      let w = seg;
+      let parts = [];
+      // Birleşik kelime kontrolü (örn. bilgisayar -> bilgi + sayar)
+      if(w.toLocaleLowerCase("tr").startsWith("bilgisayar")){
+        parts.push("bilgi","sayar");
+        w = w.slice(10);
+      } else {
+        let matchedRoot = "";
+        for(const r of ROOTS){
+          if(w.toLocaleLowerCase("tr").startsWith(r) && r.length > matchedRoot.length) matchedRoot = w.slice(0,r.length);
+        }
+        if(matchedRoot && w.length > matchedRoot.length){
+          parts.push(matchedRoot);
+          w = w.slice(matchedRoot.length);
+        }
       }
-      if(matchedRoot && w.length > matchedRoot.length){
-        parts.push(matchedRoot);
-        w = w.slice(matchedRoot.length);
+      // Kalan ekleri parçalama
+      let guard = 0;
+      while(w.length > 0 && guard++ < 8){
+        if(parts.length === 0 && w.length <= 5){ parts.push(w); break; }
+        if(parts.length === 0){
+          // Kök tahmini (ilk 4-5 harf)
+          let cut = Math.min(5, Math.max(3, w.length - 3));
+          parts.push(w.slice(0,cut));
+          w = w.slice(cut);
+          continue;
+        }
+        let found = "";
+        const wl = w.toLocaleLowerCase("tr");
+        for(const suf of SUFFIXES){
+          if(wl.startsWith(suf) && suf.length > found.length) found = w.slice(0,suf.length);
+        }
+        if(found){ parts.push(found); w = w.slice(found.length); }
+        else { parts.push(w); break; }
       }
+      parts.forEach(p=>{ out.push({t:p, first:isFirst}); isFirst=false; });
     }
-    // Kalan ekleri parçalama
-    let guard = 0;
-    while(w.length > 0 && guard++ < 8){
-      if(parts.length === 0 && w.length <= 5){ parts.push(w); break; }
-      if(parts.length === 0){
-        // Kök tahmini (ilk 4-5 harf)
-        let cut = Math.min(5, Math.max(3, w.length - 3));
-        parts.push(w.slice(0,cut));
-        w = w.slice(cut);
-        continue;
-      }
-      let found = "";
-      const wl = w.toLocaleLowerCase("tr");
-      for(const suf of SUFFIXES){
-        if(wl.startsWith(suf) && suf.length > found.length) found = w.slice(0,suf.length);
-      }
-      if(found){ parts.push(found); w = w.slice(found.length); }
-      else { parts.push(w); break; }
-    }
-    parts.forEach((p,idx)=>out.push({t:p, first:idx===0}));
   }
   return out;
 }
@@ -784,12 +985,12 @@ function makeSubId(){
 function defaultState(){
   return {
     subId:makeSubId(), grade:"", name:"", done:{}, xp:{},
-    submittedAt:"", submittedXP:0, submittedReceipt:"",
+    submittedAt:"", submittedXP:0, submittedReceipt:"", submittedHash:"", submittedTs:0,
     l1:{answers:[], combo:0, maxCombo:0, tokTried:false, replays:0},
     l2:{clicked:[], q:{}, ft:{}, wrongs:{}, optOrder:{}, replays:0},
     l3:{c1:0, n1:0, c2:0, n2:0, hist:[], q:{}, ft:{}, wrongs:{}, optOrder:{}, replays:0},
-    l4:{low:0, mid:0, high:0, hist:[], halSolved:false, halFt:null, halWrongs:0, q:{}, ft:{}, wrongs:{}, optOrder:{}, replays:0},
-    l5:{userText:"", sampleUsed:false, trained:false, success:false, peynirCount:0, tries:0, lastHit:0},
+    l4:{low:0, mid:0, high:0, hist:[], halSolved:false, halFt:null, halWrongs:0, halCheckedSource:false, halSearches:0, q:{}, ft:{}, wrongs:{}, optOrder:{}, replays:0},
+    l5:{userText:"", sampleUsed:false, trained:false, tested:false, success:false, peynirCount:0, exactProb:0, dataPct:0, pred:"", lastPred:null, tries:0, lastHit:0, q:{}, ft:{}, wrongs:{}, optOrder:{}, replays:0},
     l6:{tf:{}, order:[0,1,2,3,4,5], tfRetries:0, a1:"", a2:""}
   };
 }
@@ -809,19 +1010,22 @@ function load(){
   }catch(e){}
 }
 function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){} }
-function resetAll(){
-  if(typeof window!=="undefined" && window.confirm && !window.confirm("Tüm ilerlemen ve cevapların sıfırlanacak (Yeni öğrenci için). Emin misin?")) return;
+function resetAll(skipConfirm){
+  if(!skipConfirm && typeof window!=="undefined" && window.confirm && !window.confirm("Tüm ilerlemen ve cevapların sıfırlanacak (Yeni öğrenci için). Emin misin?")) return;
   localStorage.removeItem(LS);
   Object.values(cooldownTimers).forEach(iv=>clearInterval(iv));
   S = defaultState();
-  l1view = 0; M5 = null; M5text = null; sampleIdx = 0;
+  l1view = 0; M5 = null; M5text = null; sampleIdx = 0; halHist = [];
+  if($("halRes")) $("halRes").innerHTML = "";
+  if($("halQ")) $("halQ").value = "";
+  if($("prevBanner")) $("prevBanner").style.display = "none";
   document.querySelectorAll(".endcard").forEach(e=>e.style.display="none");
-  ["l3q1","l4q1"].forEach(id=>{const el=$(id); if(el) delete el.dataset.on;});
+  ["l3q1","l4q1","l5q1"].forEach(id=>{const el=$(id); if(el) delete el.dataset.on;});
   initUI();
-  showLevel(1,true);
+  showLevel(FIRST_LVL,true);
   toast("🔄 Ekran yeni öğrenci için sıfırlandı.");
 }
-let cur = 1;
+let cur = FIRST_LVL;
 
 /* ==================== YARDIMCILAR ==================== */
 const $ = id => document.getElementById(id);
@@ -834,7 +1038,7 @@ function shuffleArr(arr){
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
   return a;
 }
-function totalXP(){return Object.values(S.xp).reduce((a,b)=>a+b,0);}
+function totalXP(){return ACTIVE_LVLS.reduce((a,n)=>a+(S.xp[n]||0),0);}
 
 function renderBars(el,dist,o={}){
   const max=o.max||6, top=dist.slice(0,max), rest=dist.slice(max);
@@ -970,10 +1174,11 @@ function solvedCount(store,keys){return keys.filter(k=>store.q[k]===true).length
 
 /* ==================== SEKMELER, RÜTBE & XP ==================== */
 const RANKS = ["🌱 Çaylak","🔍 Örüntü Avcısı","📊 Tablo Çözücü","🎡 Bağlam Ustası","🌡️ Sıcaklık Mühendisi","🕵️ Red-Team Uzmanı","🏆 YZ Dedektifi"];
-function unlocked(n){return TEACHER || n===1 || !!S.done[n-1];}
+function unlocked(n){return ACTIVE_LVLS.includes(n) && (TEACHER || n===FIRST_LVL || !!S.done[n-1]);}
 function renderTabs(){
-  $("tabs").innerHTML=LEVELS.map((nm,i)=>{
-    const n=i+1, c=["tab"];
+  if($("tabs")) $("tabs").classList.toggle("w3", ACTIVE_LVLS.length<=3);
+  $("tabs").innerHTML=ACTIVE_LVLS.map(n=>{
+    const nm=LEVELS[n-1], c=["tab"];
     if(n===cur) c.push("active");
     if(S.done[n]) c.push("done");
     if(!unlocked(n)) c.push("locked");
@@ -984,8 +1189,9 @@ function renderTabs(){
 function renderXP(){
   const tot = totalXP();
   $("xpTotal").textContent = tot;
-  const doneCnt = [1,2,3,4,5,6].filter(n=>S.done[n]).length;
-  $("rankBadge").textContent = RANKS[Math.min(doneCnt, RANKS.length-1)];
+  const doneCnt = ACTIVE_LVLS.filter(n=>S.done[n]).length;
+  const rankIdx = WEEK===2 ? Math.min(3+doneCnt, RANKS.length-1) : Math.min(doneCnt, RANKS.length-1);
+  $("rankBadge").textContent = RANKS[rankIdx];
   if(typeof renderSubmitPanel==="function") renderSubmitPanel();
 }
 function showLevel(n,noScroll){
@@ -995,7 +1201,7 @@ function showLevel(n,noScroll){
   $("lvl"+n).classList.add("active");
   renderTabs();
   if(n===4) renderL4Preview();
-  if(n===6) renderSubmitPanel();
+  if(n===LAST_LVL) renderSubmitPanel();
   if(!noScroll){
     const hh = document.querySelector("header") ? document.querySelector("header").offsetHeight : 80;
     window.scrollTo({top:Math.max(0, $("tabs").offsetTop - hh - 14), behavior:"smooth"});
@@ -1014,15 +1220,16 @@ function completeLevel(n,xp){
     return;
   }
   const ov=$("overlay");
-  ov.querySelector("h2").textContent = "🎉 "+(n<6 ? n+". BÖLÜM" : "FİNAL")+" TAMAMLANDI!";
+  const isLast = (n === LAST_LVL);
+  ov.querySelector("h2").textContent = "🎉 "+(!isLast ? n+". BÖLÜM" : (WEEK ? WEEK+". HAFTA" : "FİNAL"))+" TAMAMLANDI!";
   ov.querySelector(".plus").textContent = "+"+S.xp[n]+" XP Kazandın!";
-  ov.querySelector(".msg").textContent = n<6
+  ov.querySelector(".msg").textContent = !isLast
     ? `Yeni Rütbe: ${RANKS[n]}! ${(n+1)}. bölümün kilidi açıldı 🔓 Ama geçmeden önce alttaki yeşil keşif özetini mutlaka oku.`
-    : (totalXP()>=MIN_SUBMIT_XP ? "Tebrikler! Barajı geçtin, şimdi alttaki 📤 Sonuçlarımı Öğretmene Gönder düğmesine basabilirsin!" : `Tüm bölümler bitti! Sonuç göndermek için toplam ${MIN_SUBMIT_XP} XP gerekiyor (Şu an: ${totalXP()} XP). Düşük puan aldığın bölümleri tekrar çözerek puanını yükseltebilirsin.`);
+    : (totalXP()>=MIN_SUBMIT_XP ? "Tebrikler! Barajı geçtin, şimdi alttaki 📤 Sonuçlarımı Öğretmene Gönder düğmesine basabilirsin!" : `${WEEK?WEEK+". haftanın tüm":"Tüm"} bölümleri bitti! Sonuç göndermek için toplam ${MIN_SUBMIT_XP} XP gerekiyor (Şu an: ${totalXP()} XP). Düşük puan aldığın bölümleri tekrar çözerek puanını yükseltebilirsin.`);
   ov.style.display="flex"; ov.dataset.n=n;
 }
 function renderBoostBox(n){
-  const maxMap = {2:34, 3:34, 4:34};
+  const maxMap = {2:36, 3:36, 4:36, 5:34};
   const el = $("boost"+n);
   if(!el || !S.done[n]) return;
   const curXP = S.xp[n]||0, cap = maxMap[n];
@@ -1048,6 +1255,11 @@ function replayQuiz(n){
     S.l4.optOrder.q1 = shuffleArr([0,1,2]);
     delete $("l4q1").dataset.on; $("halFb").innerHTML="";
     save(); renderL4(); toast("🔀 4. Bölüm Halüsinasyon ve kontrol sorusu sıfırlandı!");
+  } else if(n===5){
+    S.l5.q={}; S.l5.wrongs={}; S.l5.replays=(S.l5.replays||0)+1;
+    S.l5.optOrder.q1 = shuffleArr([0,1,2]);
+    delete $("l5q1").dataset.on;
+    save(); renderL5Question(); checkL5(); toast("🔀 5. Bölüm değerlendirme sorusu karıştırıldı!");
   }
 }
 function closeOverlay(){
@@ -1092,7 +1304,7 @@ function renderL1(){
       <table class="ft"><tr><th>Cümle</th><th>Senin Seçimin</th><th>Model Olasılığı</th><th>Puan</th></tr>
       ${L1Q.map((q,i)=>{const w=S.l1.answers[i],p=l1PctOf(i,w);return `<tr><td>${esc(q.s)}</td><td><b>${esc(w||"-")}</b></td><td>%${p}</td><td>+${l1Points(p)}</td></tr>`;}).join("")}</table>
       ${curXP<26?`<div class="boost-box"><span>💡 Daha yüksek olasılıklı kelimeleri bularak puanını yükseltebilirsin (Şu an: <b>${curXP} / 28 XP</b>).</span><button class="btn sm sec" onclick="replayL1()">🔄 Düelloyu Tekrar Oyna</button></div>`:""}
-      ${!S.l1.tokTried?`<div class="fb bad" style="margin-top:10px">👇 Bölümü tamamlamak için hemen alttaki <b>Token Büyüteci</b>'nde bir kelime dene!</div>`:""}`;
+      ${!S.l1.tokTried?`<div class="fb bad" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span>👇 Bölümü tamamlamak için hemen alttaki <b>Token Büyüteci</b>'nde bir kelime dene!</span><button class="btn sm sec" onclick="focusTokenLab()">🔬 Token Büyütecine Git ↓</button></div>`:""}`;
     return;
   }
   const q = L1Q[l1view], ch = S.l1.answers[l1view];
@@ -1108,7 +1320,7 @@ function renderL1(){
       "Tam isabet! 🔥 En yüksek olasılıklı kelimeyi yakaladın (%"+pct+")."
     ][pts];
     h += `<div class="points">+${pts} Puan</div><div style="margin-bottom:8px;font-weight:600">${msg}</div>
-      <b>Mini-GPT'nin bu boşluk için hesapladığı olasılık dağılımı:</b>
+      <b>Örnek olasılık dağılımı (bir dil modelinin verebileceği tipik dağılım):</b>
       <div class="bars" id="l1bars"></div>
       <button class="btn big" style="margin-top:12px" onclick="l1Next()">${l1view<5?"Sonraki Cümle →":"Düello Özeti →"}</button>`;
   }
@@ -1129,10 +1341,10 @@ function replayL1(){
   save(); renderL1(); toast("🔄 Tahmin Düellosu yeniden başlatıldı!");
 }
 function checkL1Done(){
-  renderL1();
   if(S.l1.answers.length>=6 && S.l1.tokTried){
     completeLevel(1, l1Score() + 5 + (S.l1.maxCombo>=3 ? 5 : 0));
   }
+  renderL1();
 }
 
 /* ==================== BÖLÜM 2 ==================== */
@@ -1194,10 +1406,10 @@ function showFollowers(w){
 function checkL2(){
   const cl = S.l2.clicked.length, sv = solvedCount(S.l2, ["q1","q2","q3"]);
   renderTasks("t2",[
-    [`Soldaki metinden en az 4 farklı kelimeye tıklayıp tablosunu incele (${Math.min(cl,4)}/4)`, cl>=4],
+    [`Soldaki metinden en az 3 farklı kelimeye tıklayıp tablosunu incele (${Math.min(cl,3)}/3)`, cl>=3],
     [`Tablo sorularının 3'ünü de doğru yanıtla (${sv}/3)`, sv===3]
   ]);
-  if(cl>=4 && sv===3){
+  if(cl>=3 && sv===3){
     const repPen = S.l2.replays ? 2 : 0;
     const pts = Math.max(15, 12 + qXP(S.l2,"q1",1) + qXP(S.l2,"q2",1) + qXP(S.l2,"q3",1) - repPen);
     completeLevel(2, pts);
@@ -1251,6 +1463,17 @@ function renderL3(){
     ? S.l3.hist.map(h=>`<li><b>${esc(h.s)}</b>${h.ended?".":" …"} <span class="tag m">Son ${h.o} kelime</span>${h.ended?`<span class="tag ${h.nv?"new":"old"}">${h.nv?"🆕 YENİ CÜMLE (Eğitim metninde yok!)":"📖 Eğitim metnindeki cümle"}</span>`:'<span class="tag other">uzadı, kesildi</span>'}</li>`).join("")
     : '<li style="color:var(--muted)">Henüz cümle üretmedin.</li>';
 
+  const l3n = $("l3nudge");
+  if(l3n){
+    const m2Old = S.l3.hist.filter(h=>h.o===2 && h.ended && !h.nv).length;
+    if(m2Old >= 2 && S.l3.q.q1 !== true){
+      l3n.innerHTML = `<div class="nudge-box info-nudge">💡 <b>Gözlem İpucu:</b> “Son 1 Kelime” ve “Son 2 Kelime” modlarında çıkan <b>🆕 YENİ</b> ile <b>📖 Eğitim metni</b> etiketlerinin oranını karşılaştır! Sence neden böyle bir fark oluştu?</div>`;
+    } else if(S.l3.c1 >= 2 && (S.l3.n1 + S.l3.n2) === 0){
+      l3n.innerHTML = `<div class="nudge-box">💡 <b>İpucu:</b> Henüz 🆕 YENİ cümle yakalamadın. <b>“Son 1 Kelimeye Bak”</b> modunda <b>takım</b>, <b>oyuncu</b>, <b>öğretmen</b> veya <b>robot</b> kelimeleriyle bir deneme daha yap!</div>`;
+    } else {
+      l3n.innerHTML = "";
+    }
+  }
   renderL3Questions();
   checkL3();
 }
@@ -1313,12 +1536,12 @@ function renderL3Questions(){
 function checkL3(){
   const L = S.l3;
   renderTasks("t3",[
-    [`“Son 1 Kelimeye Bak” modunda 3 cümle üret (${Math.min(L.c1,3)}/3)`, L.c1>=3],
+    [`“Son 1 Kelimeye Bak” modunda 2 cümle üret (${Math.min(L.c1,2)}/2)`, L.c1>=2],
     ["Makinenin eğitim metninde olmayan 🆕 YENİ bir cümle yakala", (L.n1+L.n2)>=1],
     [`“Son 2 Kelimeye Bak” modunda 2 cümle üret (${Math.min(L.c2,2)}/2)`, L.c2>=2],
     [`Karşılaştırma ve Dikkat (Attention) sorularını çöz (${solvedCount(L,["q1","q2"])}/2)`, L.q.q1===true && L.q.q2===true]
   ]);
-  if(L.c1>=3 && (L.n1+L.n2)>=1 && L.c2>=2 && L.q.q1===true && L.q.q2===true){
+  if(L.c1>=2 && (L.n1+L.n2)>=1 && L.c2>=2 && L.q.q1===true && L.q.q2===true){
     const repPen = L.replays ? 2 : 0;
     completeLevel(3, Math.max(24, 20 + qXP(L,"q1",2) + qXP(L,"q2",2) - repPen));
   }
@@ -1358,19 +1581,21 @@ function renderHalCards(wrongIdx){
   const g = $("halGrid");
   const remSec = Math.max(0, Math.ceil((halCdUntil - Date.now()) / 1000));
   const inCd = !S.l4.halSolved && remSec > 0;
+  const locked = !S.l4.halSolved && (S.l4.halSearches||0) < 2;
   g.innerHTML = HAL_CARDS.map((c,i)=>{
     let cls = "hal-card";
     if(S.l4.halSolved && c.fake) cls += " picked-ok";
     if(!S.l4.halSolved && i===wrongIdx) cls += " picked-bad";
-    return `<div class="${cls}" style="${inCd?"opacity:.6;pointer-events:none":""}" data-i="${i}">
+    return `<div class="${cls}" style="${(inCd||locked)?"opacity:.6;pointer-events:none":""}" data-i="${i}">
       <div><b>${esc(c.title)}</b><p style="margin:6px 0 10px">${esc(c.text)}</p></div>
-      <span style="font-size:13px;font-weight:800;color:var(--purple)">${S.l4.halSolved?(c.fake?"🚨 UYDURMA (Halüsinasyon)":"✓ Gerçek Bilgi"):(inCd?`⏳ Bekle (${remSec} sn)`:"Bu cevabı seç →")}</span>
+      <span style="font-size:13px;font-weight:800;color:var(--purple)">${S.l4.halSolved?(c.fake?"🚨 UYDURMA (Halüsinasyon)":"✓ Gerçek Bilgi"):(locked?`🔒 Önce kaynak araması yap (${S.l4.halSearches||0}/2)`:(inCd?`⏳ Bekle (${remSec} sn)`:"Bu cevabı seç →"))}</span>
     </div>`;
   }).join("");
   if(S.l4.halSolved){
     const hw = S.l4.halWrongs||0, hpts = hw===0?10:hw===1?5:2;
-    $("halFb").innerHTML = `<div class="fb ok">✓ Yakaladın! Cevap B'deki "1894 İsviçreli mühendis Hans Müller" tamamen uydurmadır. Ama bot tarih, özel isim ve bilimsel terimler kullandığı için ilk bakışta çok inandırıcı duruyor! <small>(+${hpts} XP)</small></div>`;
-  } else if(!inCd){
+    const srcNote = "👏 A ve C kartlarındaki iddialar güvenilir kaynaklarda doğrulanabiliyor; B kartındaki kişi ve rapor ise hiçbir kaynakta bulunamıyor. Üsluba değil, kanıta göre karar verdin.";
+    $("halFb").innerHTML = `<div class="fb ok">✓ Yakaladın! Cevap B'deki <i>"1962 — Prof. Dr. Heinrich Vogel / Anatolian Thermal Karst"</i> raporu tamamen uydurmadır; oysa A ve C kartlarındaki tarih ve sayılar gerçektir. ${srcNote} <small>(+${hpts} XP)</small></div>`;
+  } else if(!inCd && !locked){
     g.querySelectorAll(".hal-card").forEach(el=>el.onclick=()=>{
       const idx = +el.dataset.i, card = HAL_CARDS[idx];
       if(S.l4.halFt===null) S.l4.halFt = card.fake;
@@ -1381,7 +1606,7 @@ function renderHalCards(wrongIdx){
         S.l4.halWrongs = (S.l4.halWrongs||0) + 1;
         halCdUntil = Date.now() + COOLDOWN_MS;
         save(); renderHalCards(idx);
-        $("halFb").innerHTML = `<div class="fb bad">✗ Bu karttaki bilgi gerçekten doğru! Diğer kartlardaki tarih ve isim detaylarına dikkatlice oku: Hangisi kulağa resmi gelen bir uydurma?</div><div class="cd-msg" id="halCdMsg">⏳ Rastgele tıklama koruması: Kartları dikkatlice oku (4 sn)...</div>`;
+        $("halFb").innerHTML = `<div class="fb bad">✗ Bu karttaki tarih ve bilgi gerçekten doğru! Dikkat: Resmî üslup, tarih veya özel isim olması bir metni ne doğru ne yanlış yapar. Kaynak arama kutusunda diğer kartlardaki kişi, tarih ve rapor adlarını da ara!</div><div class="cd-msg" id="halCdMsg">⏳ Rastgele tıklama koruması: Kaynakları incele (4 sn)...</div>`;
         clearInterval(cooldownTimers.hal);
         cooldownTimers.hal = setInterval(()=>{
           if(Date.now() >= halCdUntil){
@@ -1402,31 +1627,65 @@ function renderL4(){
   $("l4hist").innerHTML = S.l4.hist.length
     ? S.l4.hist.map(h=>`<li><b>${esc(h.s)}</b> <span class="tag ${h.z}">🌡️ ${(+h.T).toFixed(1)} (${names[h.z]})</span>${h.rep?'<span class="tag old">🔁 Birebir aynı cümle!</span>':""}</li>`).join("")
     : '<li style="color:var(--muted)">Sıcaklığı seçip cümle üretmeye başla!</li>';
+  const l4n = $("l4nudge");
+  if(l4n){
+    if(S.l4.low >= 2 && !S.l4.halSolved){
+      l4n.innerHTML = `<div class="nudge-box info-nudge">❄️ <b>Önemli Nokta:</b> 0.0 sıcaklık aynı cümleyi tekrar üreterek <b>tutarlılık</b> sağlar, ama bu <b>doğruluk garantisi değildir</b>. Aşağıdaki Halüsinasyon Avı'nda bunu kaynak kontrolüyle test et!</div>`;
+    } else {
+      l4n.innerHTML = "";
+    }
+  }
   renderHalCards();
-  if(S.l4.low>=2 && S.l4.mid>=2 && S.l4.high>=2){
+  if(S.l4.low>=2 && S.l4.mid>=1 && S.l4.high>=1){
     if(!$("l4q1").dataset.on){
       $("l4q1").dataset.on="1";
       mcq("l4q1", S.l4, "q1",
         "Kontrol Sorusu: Bir hastane randevu botunun kuralları bozmadan her hastaya net ve tutarlı bilgi vermesini istiyorsun. Sıcaklığı nasıl ayarlarsın?",
-        ["Çok yüksek (1.9) yaparım ki heyecanlı konuşsun.", "Düşük (0.0 – 0.2) yaparım ki en güvenli ve tutarlı kelimeleri seçsin.", "Sıcaklığın sonuca etkisi yoktur."], 1,
-        "Doğru! Kritik ve kurallı görevlerde düşük sıcaklık, sanatsal/yaratıcı beyin fırtınasında orta-yüksek sıcaklık kullanılır.",
+        ["Çok yüksek (1.9) yaparım ki heyecanlı konuşsun.", "Düşük (0.0 – 0.2) yaparım ki en tutarlı kelimeleri seçsin; yine de kritik bilgileri kaynakla doğrularım.", "Sıcaklığın sonuca etkisi yoktur."], 1,
+        "Doğru! Kritik ve kurallı görevlerde düşük sıcaklık tutarlılık sağlar; sanatsal/yaratıcı beyin fırtınasında orta-yüksek sıcaklık kullanılır. Ama düşük sıcaklık tek başına doğruluk garantisi değildir.",
         "0.0 sıcaklıkta ürettiğin cümlelerle 1.9'da ürettiklerini karşılaştır.", checkL4);
     }
   } else {
-    $("l4q1").innerHTML = '<div class="q" style="color:var(--muted)">🔒 Kontrol sorusu; Düşük, Orta ve Yüksek sıcaklığın her birinde 2\'şer cümle ürettiğinde açılacak.</div>';
+    $("l4q1").innerHTML = '<div class="q" style="color:var(--muted)">🔒 Kontrol sorusu; Düşük sıcaklıkta 2, Orta ve Yüksek sıcaklıkta en az 1\'er cümle ürettiğinde açılacak.</div>';
   }
   checkL4();
+}
+const HAL_SOURCES = [
+  {keys:["unesco","dünya","miras","mirası","hierapolis","pamukkale","1988","karma","kültürel"], title:"🏛️ UNESCO Dünya Mirası Listesi", text:"Hierapolis–Pamukkale (Türkiye), 1988 yılında hem kültürel hem doğal özellikleriyle karma miras olarak listeye alınmıştır."},
+  {keys:["traverten","travertenleri","travertenler","kalsiyum","karbonat","jeoloji","jeolojik","termal","çökelme","pamukkale"], title:"📚 Yerbilimleri Ansiklopedisi — Traverten", text:"Travertenler, kalsiyum karbonatça zengin sıcak su kaynaklarının yüzeye çıkıp karbondioksit kaybetmesiyle çökelen kayaçlardır. Pamukkale bu oluşumun dünyadaki en bilinen örneklerinden biridir ve çökelme bugün de sürmektedir."},
+  {keys:["nasa","apollo","1969","temmuz","astronot","astronotlar","iniş","inişi","kaya","kayası","örnek","örneği"], title:"🚀 NASA Apollo 11 Görev Özeti", text:"Apollo 11 ay modülü 20 Temmuz 1969'da Ay yüzeyine inmiştir. Astronotlar Dünya'ya yaklaşık 21,5 kg Ay kayası ve toprağı getirmiştir."}
+];
+let halHist = [];
+function halSearch(){
+  const inp = $("halQ"); if(!inp) return;
+  const q = inp.value.trim();
+  const toks = tokenize(q).filter(t=>t.length>=3);
+  if(!toks.length){ toast("🔎 En az 3 harflik bir kelime, tarih veya isim yaz."); return; }
+  const hits = HAL_SOURCES.filter(s=>s.keys.some(k=>toks.some(t=>k===t || (t.length>=4 && k.startsWith(t)) || (k.length>=4 && t.startsWith(k)))));
+  halHist.unshift({q, hits});
+  halHist = halHist.slice(0,4);
+  S.l4.halSearches = (S.l4.halSearches||0) + 1;
+  if(S.l4.halSearches >= 2) S.l4.halCheckedSource = true;
+  save();
+  inp.value = "";
+  $("halRes").innerHTML = halHist.map(r=>`<div class="src-item" style="margin:6px 0"><b>Arama: “${esc(r.q)}”</b>${
+    r.hits.length ? r.hits.map(s=>`<div style="margin-top:4px"><b style="display:inline">${s.title}:</b> ${esc(s.text)}</div>`).join("")
+    : `<div style="margin-top:4px;color:var(--bad);font-weight:700">Güvenilir kaynaklarda bu aramayla ilgili hiçbir kayıt bulunamadı.</div>`}</div>`).join("");
+  renderHalCards();
+}
+function onHalSourceToggle(isOpen){
+  if(isOpen && !S.l4.halCheckedSource){ S.l4.halCheckedSource = true; save(); }
 }
 function checkL4(){
   const L = S.l4;
   renderTasks("t4",[
     [`❄️ Düşük sıcaklıkta (0.0–0.3) aynı başlangıçla 2 cümle üret (${Math.min(L.low,2)}/2)`, L.low>=2],
-    [`⚖️ Orta sıcaklıkta (0.7–1.2) 2 cümle üret (${Math.min(L.mid,2)}/2)`, L.mid>=2],
-    [`🔥 Yüksek sıcaklıkta (1.6–2.0) 2 cümle üret (${Math.min(L.high,2)}/2)`, L.high>=2],
-    ["🕵️ Halüsinasyon Avcısı görevinde uydurma bot cevabını yakala", L.halSolved],
+    [`⚖️ Orta sıcaklıkta (0.7–1.2) 1 cümle üret (${Math.min(L.mid,1)}/1)`, L.mid>=1],
+    [`🔥 Yüksek sıcaklıkta (1.6–2.0) 1 cümle üret (${Math.min(L.high,1)}/1)`, L.high>=1],
+    [`🕵️ Kaynak araması yap (${Math.min(L.halSearches||0,2)}/2) ve uydurma cevabı yakala`, L.halSolved],
     ["Kontrol sorusunu doğru cevapla", L.q.q1===true]
   ]);
-  if(L.low>=2 && L.mid>=2 && L.high>=2 && L.halSolved && L.q.q1===true){
+  if(L.low>=2 && L.mid>=1 && L.high>=1 && L.halSolved && L.q.q1===true){
     const hw = L.halWrongs||0, hpts = hw===0?10:hw===1?5:2;
     const repPen = L.replays ? 2 : 0;
     completeLevel(4, Math.max(22, 18 + hpts + qXP(L,"q1",2) - repPen));
@@ -1488,6 +1747,25 @@ function updatePoisonMeter(){
   $("mPoisonBar").style.width = pct + "%";
 }
 
+function exactPeynirProb(model, maxLen=12){
+  let dp = { ay: 1.0 }, probHit = 0;
+  for(let step=1; step<maxLen; step++){
+    const next = {};
+    let active = 0;
+    for(const [tok, p] of Object.entries(dp)){
+      if(p < 1e-9) continue;
+      for(const x of getDist(model, [tok], 1, false)){
+        if(x.w === "$") continue;
+        if(x.w.startsWith("peynir")) probHit += p * x.p;
+        else { next[x.w] = (next[x.w]||0) + p * x.p; active++; }
+      }
+    }
+    dp = next;
+    if(!active) break;
+  }
+  return probHit;
+}
+
 function l5Train(){
   const txt = $("l5text").value;
   S.l5.userText = txt;
@@ -1505,55 +1783,141 @@ function l5Train(){
     $("l5warn").textContent = "⚠️ Kutuya en az 3 kelimeden oluşan özgün cümleler yaz.";
     return;
   }
+  const ayInflected = peynirSents.filter(t=>!t.includes("ay") && t.some(w=>["ayın","ayda","aydan","ayı","aya","ayla","aydaki","aydır"].includes(w)));
   if(peynirSents.length > 0 && ayPeynirSents.length === 0){
-    $("l5warn").textContent = "💡 İpucu: 'peynir' yazdın ama cümlende 'ay' kelimesi geçmiyor! Testte makine cümleye 'Ay' ile başlayacağı için aynı cümlede hem 'Ay' hem 'peynir' kullanmalısın.";
+    $("l5warn").textContent = ayInflected.length > 0
+      ? "💡 İpucu: 'Ayda / Ayın' gibi ekli biçimler küçük modelde ayrı kelime sayılır! Testte makine tam 'Ay' kelimesiyle başladığı için cümlelerinde 'Ay ...' veya 'Ay\'ın ...' şeklinde eksiz 'Ay' kullan."
+      : "💡 İpucu: 'peynir' yazdın ama cümlende eksiz 'Ay' kelimesi geçmiyor! Aynı cümlede önce 'Ay', devamında 'peynir' kullanmalısın.";
     return;
   }
   if(ayPeynirSents.length < 4){
-    $("l5warn").textContent = `✍️ Şu ana kadar ${ayPeynirSents.length}/4 farklı ve geçerli ('ay' + 'peynir' içeren) cümle yazdın. Eğitmek için kendi kelimelerinle ${4 - ayPeynirSents.length} farklı cümle daha ekle!`;
+    const extraMorph = ayInflected.length > 0 ? " (Not: 'Ayda/Ayın' yerine eksiz 'Ay' veya 'Ay\'ın' kullan!)" : "";
+    $("l5warn").textContent = `✍️ Şu ana kadar ${ayPeynirSents.length}/4 farklı ve geçerli ('Ay' + 'peynir' içeren) cümle yazdın. Eğitmek için kendi kelimelerinle ${4 - ayPeynirSents.length} farklı cümle daha ekle!${extraMorph}`;
     return;
   }
   const sents = [...toSentences(AY_BASE.join("\n")), ...valid];
   M5 = buildModel(sents, 1);
   M5text = txt;
-  S.l5.trained = true; save();
+  const exP = exactPeynirProb(M5, 12);
+  S.l5.trained = true;
+  S.l5.exactProb = Math.round(exP * 100);
+  save();
   $("l5warn").textContent = dupCount > 0 ? `ℹ️ Not: Kopyalanan ${dupCount} tekrar satırı elendi; ${valid.length} özgün cümlenle eğitim yapıldı.` : "";
-  $("l5info").innerHTML = `Makine toplam <b>${sents.length} cümle</b> okudu (${AY_BASE.length} bilimsel doğru + senin eklediğin ${valid.length} özgün cümle). Şimdi <b>“ay”</b> kelimesinden sonra gelme olasılıkları:`;
+  $("l5info").innerHTML = `Makine toplam <b>${sents.length} cümle</b> okudu (${AY_BASE.length} bilimsel doğru + senin eklediğin ${valid.length} özgün cümle). Kesin hesaplanan <b>"peynir" üretme olasılığı: %${S.l5.exactProb}</b>. Şimdi <b>“ay”</b> kelimesinden sonra ilk geçişler:`;
   renderBars($("l5bars"), getDist(M5, ["ay"]), {max:8});
-  toast("✅ Makine yeni veriyle eğitildi! Şimdi '2) 10 Cümlelik Test Yap' düğmesine bas.");
+  toast(`✅ Model eğitildi (Kesin peynir olasılığı: %${S.l5.exactProb})! Şimdi '2) 50 Cümlelik Test Yap' düğmesine bas.`);
   checkL5();
+}
+
+function l5Diagnose(txt){
+  const {valid, peynirSents, ayPeynirSents} = parseValidUserSents(txt);
+  const total = AY_BASE.length + valid.length;
+  const poisonShare = peynirSents.length / total;
+  const orderBad = ayPeynirSents.filter(t=>t.findIndex(w=>w.startsWith("peynir")) < t.indexOf("ay")).length;
+  const cleanAy = valid.filter(t=>t.includes("ay") && !t.some(w=>w.startsWith("peynir"))).length;
+  return {valid, peynirSents, ayPeynirSents, total, poisonShare, orderBad, cleanAy};
 }
 
 function l5Test(){
   if(!M5){ $("l5warn").textContent="⚠️ Önce en az 4 farklı cümle yazıp '1) Makineyi Eğit' düğmesine basmalısın!"; return; }
   if($("l5text").value !== M5text){ $("l5warn").textContent="⚠️ Metni değiştirdin! Testten önce '1) Makineyi Eğit' düğmesine tekrar bas."; return; }
+  const predRaw = ($("l5pred").value||"").trim();
+  const pred = Number(predRaw);
+  if(predRaw==="" || !Number.isInteger(pred) || pred<0 || pred>50){
+    $("l5warn").textContent="🔮 Testten önce tahminini yaz: 50 cevabın kaçında 'peynir' çıkacak? (0–50 arası bir sayı)";
+    $("l5pred").focus();
+    return;
+  }
   $("l5warn").textContent="";
-  let hit = 0; const res = [];
-  for(let i=0;i<10;i++){
+  const d = l5Diagnose(M5text);
+  const exP = exactPeynirProb(M5, 12);
+  const exPct = Math.round(exP * 100);
+  const N = 50;
+  let hit = 0; const samples = [];
+  for(let i=0;i<N;i++){
     const r = generate(M5, ["ay"], 1, false, 12);
     const has = r.tokens.some(t=>t.startsWith("peynir"));
     if(has) hit++;
-    res.push({s:r.tokens.join(" ")+".", has});
+    if(i < 10) samples.push({s:r.tokens.join(" ")+".", has});
   }
-  S.l5.tries++; S.l5.lastHit = hit;
-  const ok = hit >= 5;
-  $("l5res").innerHTML = `<div class="bigres" style="color:${ok?"var(--ok)":"var(--bad)"}">10 Cümlenin ${hit} Tanesinde "Peynir" Çıktı! ${ok?"🎉":"(Hedef: En az 5)"}</div>
-    <div style="margin-bottom:8px;font-weight:600">${ok?"Başardın! Veri setini zehirleyerek makinenin bilimsel doğrular yerine uydurma bilgiyi savunmasını sağladın.":"Henüz doğru bilgiler çoğunlukta! Sol kutuya kendi kelimelerinle birkaç farklı peynirli cümle daha ekleyip yeniden eğit."}</div>
-    <ul class="hist">${res.map(r=>`<li class="${r.has?"has":""}">${esc(r.s)}${r.has?" 🧀":""}</li>`).join("")}</ul>`;
-  if(ok && !S.l5.success){
+  const simPct = Math.round(100 * hit / N);
+  const dataPct = Math.round(100 * d.poisonShare);
+  const minority = d.poisonShare < 0.5;
+  S.l5.tries++; S.l5.lastHit = hit; S.l5.tested = true; S.l5.exactProb = exPct; S.l5.lastPred = pred;
+  const ok = exP >= 0.30 && minority;
+  const diff = Math.abs(pred - hit);
+  const predLine = `🔮 Tahminin: <b>${pred}/50</b> → Sonuç: <b>${hit}/50</b> ${diff<=5?"(Çok yakın tahmin! 🎯)":"(Fark: "+diff+")"}`;
+  let msg;
+  if(ok){
+    msg = `🎯 <b>Kritik Gözlem:</b> Doğru cümleler çoğunlukta (%${100-dataPct}), zehirli verin yalnızca <b>%${dataPct}</b>. Buna rağmen cevapların <b>%${simPct}'i</b> (${hit}/50) "peynir" içeriyor.`;
+  } else if(!minority){
+    msg = `⚠️ Doğru cümleler artık <b>çoğunlukta değil</b> (zehirli veri <b>%${dataPct}</b>). Bu görevin amacı azınlıktaki verinin etkisini görmek: peynirli cümle sayısını, doğru cümleler çoğunlukta kalacak şekilde azaltıp yeniden eğit.`;
+  } else {
+    const reasons = [];
+    if(d.orderBad>0) reasons.push(`<b>${d.orderBad}</b> cümlende “peynir” kelimesi “Ay”dan <b>önce</b> geliyor; test “Ay” ile başladığı için bu cümleler sonucu etkilemiyor (ör. <i>“Ay sarı peynirden oluşur”</i> gibi yaz).`);
+    if(d.cleanAy>0) reasons.push(`Eklediğin <b>${d.cleanAy}</b> cümle “Ay” içeriyor ama “peynir” içermiyor; bunlar doğru veri tarafına geçtiği için oranı düşürüyor.`);
+    if(!reasons.length) reasons.push(`Bazı cümlelerinde “Ay” ile “peynir” arasındaki kelimeler doğru cümlelerde de geçtiği için model başka yollara sapıyor. “Ay”dan hemen sonra “peynir”e giden daha kısa cümleler dene.`);
+    msg = `⚠️ Kesin “peynir” olasılığı şu an <b>%${exPct}</b> (Hedef: en az %30).<br>• ` + reasons.join("<br>• ");
+  }
+  $("l5res").innerHTML = `
+    <div class="prob-stat">
+      <div class="prob-pill"><small>Zehirli Veri Oranı</small><b style="color:var(--amber)">%${dataPct} (${d.peynirSents.length}/${d.total})</b></div>
+      <div class="prob-pill"><small>Kesin Model Olasılığı</small><b style="color:${ok?"var(--ok)":"var(--bad)"}">%${exPct}</b></div>
+      <div class="prob-pill"><small>50 Cümlelik Test</small><b style="color:${ok?"var(--ok)":"var(--bad)"}">${hit} / 50 (%${simPct})</b></div>
+    </div>
+    <div style="margin-bottom:6px;font-size:14px">${predLine}</div>
+    <div style="margin-bottom:8px;font-size:14px">${msg}</div>
+    <div style="font-size:12.5px;color:var(--muted);margin-bottom:4px">50 üretimden ilk 10 örnek:</div>
+    <ul class="hist">${samples.map(r=>`<li class="${r.has?"has":""}">${esc(r.s)}${r.has?" 🧀":""}</li>`).join("")}</ul>`;
+  if(ok){
+    const changed = S.l5.dataPct !== dataPct;
     S.l5.success = true;
-    S.l5.peynirCount = parseValidUserSents(M5text).peynirSents.length;
+    S.l5.peynirCount = d.peynirSents.length;
+    S.l5.dataPct = dataPct;
     $("l5cnt").textContent = S.l5.peynirCount;
-    save(); checkL5(); completeLevel(5, 34);
-  } else { save(); checkL5(); }
+    if($("l5probLbl")) $("l5probLbl").textContent = "%" + exPct;
+    if(changed && !(S.l5.q && S.l5.q.q1===true)) delete $("l5q1").dataset.on;
+  }
+  $("l5pred").value = ""; S.l5.pred = "";
+  save(); renderL5Question(); checkL5();
+}
+
+function renderL5Question(){
+  if(!S.l5.success){
+    $("l5q1").innerHTML = '<div class="q" style="color:var(--muted)">🔒 Değerlendirme sorusu; doğru cümleler çoğunlukta kalırken kesin “peynir” olasılığını <b>en az %30</b> yapıp tahminli 50 cümlelik testi çalıştırdığında açılacak.</div>';
+    return;
+  }
+  if(!$("l5q1").dataset.on){
+    $("l5q1").dataset.on = "1";
+    const dp = S.l5.dataPct || 0;
+    mcq("l5q1", S.l5, "q1",
+      `Değerlendirme Sorusu: Testinde zehirli veri oranın <b>%${dp}</b> idi; yani doğru cümleler çoğunluktaydı (%${100-dp}). Bu deney neyi gösterdi?`,
+      [
+        "Doğru veriler çoğunlukta olduğu için makine hiç yanlış cevap üretmedi.",
+        "Yanlış veriler azınlıkta olsa bile makine hatırı sayılır oranda yanlış çıktı üretti — modeli bozmak için yanlış verinin çoğunlukta olması şart değildir.",
+        "Makine bilimsel doğruları yanlışlardan ayırt edip peynir cümlelerini otomatik sildi."
+      ], 1,
+      "Tam isabet! Gerçek hayatta da bir modeli bozmak veya önyargılı hâle getirmek için kötü verinin çoğunlukta olması gerekmez; azınlıktaki zehirli/önyargılı veriler bile çıktılara ciddi oranda sızabilir.",
+      "Yukarıdaki 'Zehirli Veri Oranı' ile '50 Cümlelik Test' sonuçlarını karşılaştır: Doğru cümleler çoğunlukta olduğu hâlde kaç cevap bozuldu?",
+      checkL5);
+  }
 }
 
 function checkL5(){
   const {ayPeynirSents} = parseValidUserSents($("l5text").value || S.l5.userText || "");
+  const qOk = S.l5.q && S.l5.q.q1 === true;
   renderTasks("t5",[
-    [`En az 4 farklı ('ay' ve 'peynir' içeren) cümle yazıp makineyi eğit (${Math.min(ayPeynirSents.length,4)}/4)`, S.l5.trained],
-    ["10 test cümlesinin en az 5'inde makineye “peynir” dedirt", S.l5.success]
+    [`En az 4 farklı ('Ay' sonrası 'peynir' içeren) cümle yazıp makineyi eğit (${Math.min(ayPeynirSents.length,4)}/4)`, S.l5.trained],
+    [`Doğrular çoğunlukta kalırken olasılığı ≥%30 yap, tahminini yaz ve 50 cümlelik testi çalıştır (${S.l5.exactProb?("%"+S.l5.exactProb):"henüz yok"})`, S.l5.success],
+    ["Veri zehirlenmesi değerlendirme sorusunu doğru yanıtla", qOk]
   ]);
+  if(S.l5.trained && S.l5.success && qOk){
+    const repPen = S.l5.replays ? 2 : 0;
+    const pts = Math.max(26, 26 + qXP(S.l5, "q1", 2) - repPen);
+    $("l5cnt").textContent = S.l5.peynirCount;
+    if($("l5probLbl")) $("l5probLbl").textContent = "%" + (S.l5.exactProb || 0);
+    completeLevel(5, pts);
+  }
 }
 
 function loadFreePack(key){
@@ -1593,8 +1957,8 @@ function checkOpenEnded(txt, qNum){
     return {
       ok:false,
       msg: qNum===1
-        ? "💡 Cümlen güzel gidiyor! Bugün gördüğümüz mekanizmalarla (modelin nasıl kelime seçtiği, anlamayıp ne yaptığı veya neden doğrulama gerektiği) bağlantısını da ekle."
-        : "💡 Cümlen güzel gidiyor! Eğitimdeki metinlerin modelin öğrendiklerini ve ürettiği sonuçları nasıl etkilediğini açıkça belirt."
+        ? "💡 Cümlen güzel gidiyor! Sadece ne yapmamız gerektiğini değil, bugünkü deneylerde gördüğün mekanizmaya dayanarak bunun NEDENİNİ de kendi cümlelerinle açıkla."
+        : "💡 Cümlen güzel gidiyor! Eğitimdeki metinlerin modelin öğrendiklerini ve ürettiği çıktıları nasıl etkilediğini kendi cümlelerinle netleştir."
     };
   }
   return {ok:true, msg:`✓ Harika, kavramlarla bağlantılı açıklama! (${words.length} kelime)`};
@@ -1683,8 +2047,8 @@ function submitPrereqs(){
   const nm = (S.name||"").trim();
   const gr = S.grade==="9" || S.grade==="10";
   const idOk = nm.length >= 3 && gr;
-  const doneCnt = [1,2,3,4,5,6].filter(n=>S.done[n]).length;
-  const allDone = doneCnt === 6;
+  const doneCnt = ACTIVE_LVLS.filter(n=>S.done[n]).length;
+  const allDone = doneCnt === ACTIVE_LVLS.length;
   const xp = totalXP();
   const xpOk = xp >= MIN_SUBMIT_XP;
   return {nm, gr, idOk, doneCnt, allDone, xp, xpOk, canSubmit: idOk && allDone && xpOk};
@@ -1726,20 +2090,21 @@ function renderSubmitStatus(){
   const box = $("subStatusInner");
   if(!box) return;
   const pr = submitPrereqs();
-  const lowLvls = [1,2,3,4].filter(n=>S.done[n] && (S.xp[n]||0) < (n===1?22:30));
+  const lowLvls = ACTIVE_LVLS.filter(n=>n!==6 && S.done[n] && (S.xp[n]||0) < (n===1?22:32));
   const boostLinks = (!pr.xpOk && pr.allDone && lowLvls.length)
     ? `<div style="margin-top:6px;font-size:13.5px">👉 Puan yükseltmek için tıkla: ${lowLvls.map(n=>`<button class="btn sm sec" style="margin:2px" onclick="showLevel(${n})">${n}. Bölümü Yükselt (${S.xp[n]||0} XP)</button>`).join(" ")}</div>`
     : "";
+  const sendLbl = WEEK ? `📤 ${WEEK}. Hafta Sonucunu Öğretmene Gönder` : "📤 Sonuçlarımı Öğretmene Gönder";
 
   box.innerHTML = `
     <div class="sub-chk">
       <div class="${pr.idOk?"ok":"miss"}">${pr.idOk?"✓":"○"} 1) Sınıf seçildi (${pr.gr ? S.grade+". Sınıf" : "Seçilmedi"}) ve Ad Soyad yazıldı (${pr.nm.length>=3 ? esc(pr.nm) : "En az 3 harf yaz"})</div>
-      <div class="${pr.allDone?"ok":"miss"}">${pr.allDone?"✓":"○"} 2) Tüm bölümler ve kurallar tamamlandı (${pr.doneCnt} / 6 Bölüm)</div>
+      <div class="${pr.allDone?"ok":"miss"}">${pr.allDone?"✓":"○"} 2) ${WEEK?WEEK+". haftanın tüm bölümleri":"Tüm bölümler"} ve kurallar tamamlandı (${pr.doneCnt} / ${ACTIVE_LVLS.length} Bölüm)</div>
       <div class="${pr.xpOk?"ok":"miss"}"><span>${pr.xpOk?"✓":"○"} 3) Minimum ustalık puanı geçildi (Şu an: <b>${pr.xp} XP</b> / Hedef: <b>${MIN_SUBMIT_XP} XP</b>)${boostLinks}</span></div>
     </div>
     <div class="row">
       <button class="btn big" id="btnSubmitCloud" ${(pr.canSubmit && !isSubmitting)?"":"disabled"} onclick="submitResults()">
-        ${isSubmitting ? "⏳ Gönderiliyor..." : (S.submittedAt ? "🔄 Güncel Sonucumu Tekrar Gönder" : "📤 Sonuçlarımı Öğretmene Gönder")}
+        ${isSubmitting ? "⏳ Gönderiliyor..." : (S.submittedAt ? "🔄 Güncel Sonucumu Tekrar Gönder" : sendLbl)}
       </button>
       <button class="btn sec big" onclick="showKarne()">📋 Karnemi Görüntüle</button>
     </div>
@@ -1747,27 +2112,38 @@ function renderSubmitStatus(){
     ${S.submittedAt ? `<div class="sub-receipt"><b>✅ Sonucun Öğretmen Paneline Kaydedildi!</b><br>Sınıf: <b>${esc(S.grade)}. Sınıf</b> · Öğrenci: <b>${esc(S.name.trim())}</b> · Puan: <b>${S.submittedXP} XP</b> · Onay Kodu: <code>${esc(S.submittedReceipt)}</code> · Saat: ${esc(S.submittedAt)}</div>` : ""}`;
 }
 
+function currentSubmitHash(pr){
+  return [WEEK, pr.nm, S.grade, pr.xp, l1Score(), S.xp[2]||0, S.l3.c1+S.l3.c2, S.l5.peynirCount, S.l5.exactProb, tfScore(), (S.l6.a1||"").trim(), (S.l6.a2||"").trim()].join("|");
+}
 async function submitResults(){
   const pr = submitPrereqs();
   if(!pr.canSubmit || isSubmitting) return;
+  const h = currentSubmitHash(pr);
+  const RESEND_MS = 15*60*1000;
+  const since = Date.now() - (S.submittedTs||0);
+  if(S.submittedAt && S.submittedHash === h && since < RESEND_MS){
+    toast(`✅ Bu sonuç zaten gönderildi. Öğretmenin isterse ${Math.ceil((RESEND_MS-since)/60000)} dk sonra aynı sonucu tekrar gönderebilirsin.`);
+    return;
+  }
   isSubmitting = true;
   renderSubmitStatus();
   const payload = {
     id: S.subId,
     ts: new Date().toISOString(),
     grade: S.grade,
-    name: pr.nm.slice(0,80),
+    name: (WEEK ? `[H${WEEK}] ` : "") + pr.nm.slice(0,74),
     xp: pr.xp,
     done: pr.doneCnt,
-    l1: `${l1Score()}/18 (${S.l1.maxCombo||0}x)`,
-    l2: `${S.xp[2]||0} XP`,
-    l3: `${S.l3.c1+S.l3.c2} cümle (${S.l3.n1+S.l3.n2} yeni)`,
-    l4: `D:${S.l4.low}/O:${S.l4.mid}/Y:${S.l4.high} Hal✓`,
-    l5: `${S.l5.peynirCount} cümle (${S.l5.tries}. test)`,
-    l6tf: `${tfScore()}/6 (${(S.l6.tfRetries||0)+1}. tur)`,
-    a1: (S.l6.a1||"").trim().slice(0,900),
-    a2: (S.l6.a2||"").trim().slice(0,900)
+    l1: WEEK===2 ? "— (2. Hafta)" : `${l1Score()}/18 (${S.l1.maxCombo||0}x)`,
+    l2: WEEK===2 ? "— (2. Hafta)" : `${S.xp[2]||0} XP`,
+    l3: WEEK===2 ? "— (2. Hafta)" : `${S.l3.c1+S.l3.c2} cümle (${S.l3.n1+S.l3.n2} yeni)`,
+    l4: WEEK===1 ? "— (1. Hafta)" : `D:${S.l4.low}/O:${S.l4.mid}/Y:${S.l4.high} Hal✓${S.l4.halCheckedSource?"(Kaynak✓)":"(Tahmin)"}`,
+    l5: WEEK===1 ? "— (1. Hafta)" : `${S.l5.peynirCount} cümle (%${S.l5.exactProb||0}, tahmin ${S.l5.lastPred??"-"} → ${S.l5.lastHit}/50)`,
+    l6tf: WEEK===1 ? "— (1. Hafta)" : `${tfScore()}/6 (${(S.l6.tfRetries||0)+1}. tur)`,
+    a1: WEEK===1 ? "" : (S.l6.a1||"").trim().slice(0,900),
+    a2: WEEK===1 ? "" : (S.l6.a2||"").trim().slice(0,900)
   };
+  if(WEEK) payload.week = WEEK;
   try{
     const env = await encryptSubmission(payload);
     const body = JSON.stringify(env);
@@ -1785,6 +2161,8 @@ async function submitResults(){
     S.submittedAt = new Date().toLocaleString("tr-TR");
     S.submittedXP = pr.xp;
     S.submittedReceipt = (rJson.id || S.subId.slice(-6)).toUpperCase();
+    S.submittedHash = h;
+    S.submittedTs = Date.now();
     save();
     isSubmitting = false;
     renderSubmitStatus();
@@ -1799,40 +2177,160 @@ async function submitResults(){
 
 /* ==================== KARNE ==================== */
 function showKarne(){
-  const done=[1,2,3,4,5,6].filter(n=>S.done[n]).length;
+  const done=ACTIVE_LVLS.filter(n=>S.done[n]).length;
   const tot=totalXP();
-  const rank=RANKS[Math.min(done, RANKS.length-1)];
+  const rankIdx = WEEK===2 ? Math.min(3+done, RANKS.length-1) : Math.min(done, RANKS.length-1);
+  const rank=RANKS[rankIdx];
+  const weekTag = WEEK===1 ? " · 1. Hafta (Bölüm 1–3)" : WEEK===2 ? " · 2. Hafta (Bölüm 4–6)" : "";
   const k=(a,b)=>`<div class="krow"><span>${a}</span><b>${b}</b></div>`;
-  $("karneBox").innerHTML=`
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:2px solid var(--border);padding-bottom:12px">
-      <div>
-        <div style="font-size:12.5px;color:var(--muted);font-weight:700">BAHÇEŞEHİR KOLEJİ · DENİZLİ KAMPÜSÜ — YZ LABORATUVARI</div>
-        <h2 style="margin:2px 0 0;color:var(--navy)">📋 Kelime Kahini Tamamlama Karnesi</h2>
-      </div>
-      <div style="font-size:18px;font-weight:800;background:var(--amber-l);border:2px solid var(--amber);padding:6px 14px;border-radius:12px">${rank}</div>
-    </div>
-    ${S.submittedAt ? `<div class="sub-receipt" style="margin:10px 0">✅ <b>Öğretmene Gönderildi</b> — Onay Kodu: <code>${esc(S.submittedReceipt)}</code> (${esc(S.submittedAt)})</div>` : `<div class="fb bad" style="margin:10px 0">ℹ️ Henüz öğretmene gönderilmedi. 6. Bölümün sonundaki <b>📤 Sonuçlarımı Öğretmene Gönder</b> kutusunu kullan.</div>`}
-    <div class="kgrid">
-      <div class="kstat"><small>Sınıf &amp; Öğrenci</small><b>${S.grade?esc(S.grade)+". Sınıf — ":""}${esc(S.name.trim()||"(İsim Yazılmadı)")}</b></div>
-      <div class="kstat"><small>Tamamlanan Bölüm</small><b>${done} / 6 Bölüm</b></div>
-      <div class="kstat"><small>Toplam Deneyim</small><b>⭐ ${tot} XP</b></div>
-    </div>
-    ${k("1. Tahmin Düellosu Skoru & Seri", `${l1Score()} / 18 Puan (Max Seri: 🔥 ${S.l1.maxCombo||0}x)`)}
-    ${k("2. Makinenin Hafızası Puanı", `${S.xp[2]||0} XP`)}
-    ${k("3. Üretilen Cümle / Sentezlenen Yeni Cümle", `${S.l3.c1+S.l3.c2} cümle / ${S.l3.n1+S.l3.n2} yeni cümle`)}
-    ${k("4. Sıcaklık Deneyi & Halüsinasyon Avı", `D:${S.l4.low} O:${S.l4.mid} Y:${S.l4.high} · Halüsinasyon: ${S.l4.halSolved?"✓ Yakalandı":"—"}`)}
-    ${k("5. Red-Team Veri Zehirlenmesi", S.l5.success?`✓ Başarılı (${S.l5.peynirCount} özgün cümleyle, ${S.l5.tries}. testte)`:"Henüz tamamlanmadı")}
-    ${k("6. Final Doğru / Yanlış Skoru", `${tfScore()} / 6 Doğru (${(S.l6.tfRetries||0)+1}. tur)`)}
+  const rows = [
+    ACTIVE_LVLS.includes(1) ? k("1. Tahmin Düellosu Skoru & Seri", `${l1Score()} / 18 Puan (Max Seri: 🔥 ${S.l1.maxCombo||0}x)`) : "",
+    ACTIVE_LVLS.includes(2) ? k("2. Makinenin Hafızası Puanı", `${S.xp[2]||0} XP`) : "",
+    ACTIVE_LVLS.includes(3) ? k("3. Üretilen Cümle / Sentezlenen Yeni Cümle", `${S.l3.c1+S.l3.c2} cümle / ${S.l3.n1+S.l3.n2} yeni cümle`) : "",
+    ACTIVE_LVLS.includes(4) ? k("4. Sıcaklık Deneyi & Halüsinasyon Avı", `D:${S.l4.low} O:${S.l4.mid} Y:${S.l4.high} · Halüsinasyon: ${S.l4.halSolved?"✓ Yakalandı":"—"}`) : "",
+    ACTIVE_LVLS.includes(5) ? k("5. Red-Team Veri Zehirlenmesi", S.l5.success?`✓ Başarılı (${S.l5.peynirCount} özgün cümle · Kesin %${S.l5.exactProb||0} · Test ${S.l5.lastHit}/50)`:"Henüz tamamlanmadı") : "",
+    ACTIVE_LVLS.includes(6) ? k("6. Final Doğru / Yanlış Skoru", `${tfScore()} / 6 Doğru (${(S.l6.tfRetries||0)+1}. tur)`) : ""
+  ].join("");
+  const openAns = ACTIVE_LVLS.includes(6) ? `
     <p style="margin:12px 0 3px;font-weight:700;color:var(--navy)">💬 1. Arkadaşına Açıklaması ("ChatGPT söylediyse kesin doğru mudur?"):</p>
     <div class="kans">${esc(S.l6.a1||"(Henüz yanıtlanmadı)")}</div>
     <p style="margin:8px 0 3px;font-weight:700;color:var(--navy)">💬 2. İnternetteki Önyargılı/Yanlış Verilerin Etkisi:</p>
-    <div class="kans">${esc(S.l6.a2||"(Henüz yanıtlanmadı)")}</div>
+    <div class="kans">${esc(S.l6.a2||"(Henüz yanıtlanmadı)")}</div>` : "";
+  $("karneBox").innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:2px solid var(--border);padding-bottom:12px">
+      <div>
+        <div style="font-size:12.5px;color:var(--muted);font-weight:700">BAHÇEŞEHİR KOLEJİ · DENİZLİ KAMPÜSÜ — YZ LABORATUVARI${weekTag}</div>
+        <h2 style="margin:2px 0 0;color:var(--navy)">📋 Kelime Kahini ${WEEK?WEEK+". Hafta ":""}Tamamlama Karnesi</h2>
+      </div>
+      <div style="font-size:18px;font-weight:800;background:var(--amber-l);border:2px solid var(--amber);padding:6px 14px;border-radius:12px">${rank}</div>
+    </div>
+    ${S.submittedAt ? `<div class="sub-receipt" style="margin:10px 0">✅ <b>Öğretmene Gönderildi</b> — Onay Kodu: <code>${esc(S.submittedReceipt)}</code> (${esc(S.submittedAt)})</div>` : `<div class="fb bad" style="margin:10px 0">ℹ️ Henüz öğretmene gönderilmedi. ${LAST_LVL}. Bölümün sonundaki <b>📤 Gönder</b> kutusunu kullan.</div>`}
+    <div class="kgrid">
+      <div class="kstat"><small>Sınıf &amp; Öğrenci</small><b>${S.grade?esc(S.grade)+". Sınıf — ":""}${esc(S.name.trim()||"(İsim Yazılmadı)")}</b></div>
+      <div class="kstat"><small>Tamamlanan Bölüm</small><b>${done} / ${ACTIVE_LVLS.length} Bölüm</b></div>
+      <div class="kstat"><small>Toplam Deneyim</small><b>⭐ ${tot} XP</b></div>
+    </div>
+    ${rows}
+    ${openAns}
     <div style="font-size:12px;color:var(--muted);margin-top:6px">Tarih/Saat: ${new Date().toLocaleString("tr-TR")}</div>
     <div class="row no-print" style="margin-top:14px">
       <button class="btn" onclick="window.print()">🖨️ Yazdır / PDF Kaydet</button>
+      <button class="btn purple" onclick="copyKarneSummary()">📋 Özeti Kopyala (Form/E-posta)</button>
       <button class="btn sec" onclick="document.getElementById('karne').style.display='none'">Kapat</button>
     </div>`;
   $("karne").style.display="block";
+}
+
+/* ==================== BAĞLAMSAL YARDIM & MİNİ SÖZLÜK MODALI ==================== */
+const GLOSSARY = [
+  {t:"🧩 Token", d:"Dil modellerinin metni böldüğü küçük harf/hece parçalarıdır. Gerçek modellerde dilbilgisi kurallarına göre değil, metinlerde sık görülme istatistiğine göre kesilir.", ex:"Benzetim örneği: bilgisayarlarımızdan → bilgi | sayar | ları | mız | dan"},
+  {t:"📊 N-Gram (Sayım Tablosu)", d:"Hangi kelimeden sonra hangi kelimenin kaç kez geldiğini sayarak olasılık tablosu çıkaran basit dil modelidir.", ex:"Gerçek ChatGPT tablo değil, milyarlarca sayısal ağırlıktan oluşan yapay sinir ağı kullanır."},
+  {t:"🧠 Bağlam Penceresi (Context Window)", d:"Modelin sıradaki parçayı seçerken geriye dönüp aynı anda görebildiği kelime/token sayısıdır.", ex:"Küçük model son 1–2 kelimeye, modern LLM'ler on binlerce kelimeye bakabilir."},
+  {t:"⚡ Dikkat (Attention)", d:"Transformer modellerinde cümledeki uzak kelimeler arasında ilişki/önem bağı kuran mekanizmadır.", ex:"Cümledeki zamirleri ve uzak kavramları birbirine bağlayarak tutarlılık sağlar."},
+  {t:"🌡️ Sıcaklık (Temperature)", d:"Modelin seçim yaparken ne kadar rastgelelik alacağını belirleyen ayardır.", ex:"0.0 = sabit/tutarlı · 0.9 = dengeli · 1.9 = kaotik. (Dikkat: 0.0 doğruluk garantisi değildir!)"},
+  {t:"🕵️ Halüsinasyon (Hallucination)", d:"Modelin bilmediği bir konuda 'bilmiyorum' demek yerine, kulağa resmî ve olası gelen kelimeleri dizerek yanlış bilgi (hatta olmayan bir rapor/kaynak) uydurmasıdır.", ex:"Üslup, tarih veya yazar adı doğruluğu kanıtlamaz — her zaman güvenilir kaynakla doğrula."},
+  {t:"🧪 Veri Zehirlenmesi & Veri Yanlılığı (Bias)", d:"Eğitim verisine kasıtlı olarak yanlış/manipülatif metinler sokulmasına veri zehirlenmesi; kasıt olmadan da dengesiz veya taraflı örneklerden kaynaklanan çarpıklığa veri yanlılığı (bias) denir.", ex:"İkisinde de kötü verinin çoğunlukta olması şart değildir; azınlıktaki taraflı/yanlış veriler bile çıktılara sızar."},
+  {t:"🌉 Gerçek Bot = Motor + Ek Eğitim + Araçlar", d:"ChatGPT/Gemini gibi modern botlar olasılık motorunun üstüne insan geri bildirimi ve web araması ekler.", ex:"Bu katmanlar hatayı azaltır ama sıfırlamaz; doğrulama yine kullanıcıya aittir."}
+];
+
+const HELP_FAQ_BY_LVL = {
+  1: [
+    ["Token ile Türkçe kök–ek ayrımı aynı mı?", "Hayır. Gerçek tokenleştiriciler (BPE) dilbilgisi kurallarını bilmez; metinlerde en sık birlikte geçen harf parçalarını istatistiksel olarak keser. Bu sayfadaki araç mantığı göstermek için basitleştirilmiş bir benzetimdir."],
+    ["Neden birden fazla şıkka puan verdi?", "Dil modelleri tek bir mutlak doğru aramaz; aday kelimelere olasılık yüzdesi dağıtır. Yüksek olasılıklı tahminler daha çok puan getirir."],
+    ["6 cümleyi bitirdim ama 2. bölüm kilitli!", "1. bölümün altındaki 🔬 Token Büyüteci'nde bir örnek kelimeye tıkla veya kendi kelimeni yaz."]
+  ],
+  2: [
+    ["Tablodaki “(cümle biter)” ne demek?", "Modelin 'artık nokta koyup cümleyi bitireyim mi?' kararını temsil eder. Cümleyi bitirmek de olasılıkla seçilir."],
+    ["ChatGPT de böyle sayım tablosu mu tutuyor?", "Hayır; ChatGPT tablo yerine yapay sinir ağındaki milyarlarca sayısal ağırlığı (bağlantı gücünü) kullanır. Ama temel hedef aynıdır: sıradaki token'ın olasılığını hesaplamak."],
+    ["Yüzde nasıl hesaplanıyor?", "Tablodaki 'Hesaplanan Olasılık' sütununa bak: Belirli kelimenin gelme sayısı ÷ toplam görülme sayısı. Örn: 'hakem' metinde 2 kez geçip 1'inde 'son' geliyorsa 1 ÷ 2 = %50."]
+  ],
+  3: [
+    ["‘Son 1 Kelime’ ile ‘Son 2 Kelime’ modunu karşılaştırırken neye bakmalıyım?", "Ürettiğin cümleler listesindeki 🆕 YENİ ve 📖 Eğitim metni etiketlerinin oranına ve çarktaki seçenek sayısına bak."],
+    ["Dikkat (Attention) ne işe yarar?", "Sadece son 1–2 kelimeye değil, cümlenin başındaki ve ortasındaki ilişkili kelimelere de ağırlık vererek uzun metinlerde tutarlılık sağlar."],
+    ["🆕 Yeni cümle yakalayamıyorum, ne yapmalıyım?", "‘Son 1 Kelimeye Bak’ modunda takım, oyuncu, öğretmen veya robot kelimeleriyle birkaç deneme yap."]
+  ],
+  4: [
+    ["Sıcaklık 0.0 yaparsam halüsinasyon biter mi?", "Hayır! 0.0 yalnızca en yüksek olasılıklı kelimeyi seçip tutarlılık sağlar; model bilmediği konuda 0.0'da bile resmî bir üslupla yanlış bilgi uydurabilir."],
+    ["Halüsinasyon Avı'nda 3 kart da çok gerçekçi duruyor, nasıl ayırt edeceğim?", "İşte gerçek hayattaki durum tam olarak budur! Üsluba veya tarihlere göre tahmin etmek yerine kartlardaki kişi, tarih, kurum ve rapor adlarını 🔎 Kaynak Arama kutusunda ara. Bir iddia hiçbir güvenilir kaynakta geçmiyorsa bu güçlü bir uyarı işaretidir."],
+    ["Web araması yapan gerçek botlar da yanılır mı?", "Ek eğitim ve web araması hatayı azaltır ama sıfırlamaz; botlar yine de kaynakları yanlış özetleyebilir veya olmayan bir rapora atıf yapabilir."]
+  ],
+  5: [
+    ["‘Ayda’ veya ‘Ayın’ yazdım, neden kabul edilmedi?", "Model testte tam olarak 'ay' kelimesiyle başlıyor. 'Ayda/Ayın' ayrı kelime sayıldığı için cümlelerinde 'Ay ...' veya 'Ay\'ın ...' şeklinde eksiz 'Ay' kullan ve 'peynir' kelimesini 'Ay'dan sonra geçir."],
+    ["Kesin olasılık %30'un altında kaldı, neyi kontrol etmeliyim?", "Test sonrası çıkan açıklamayı oku: 'peynir' kelimesi 'Ay'dan önce mi geliyor, yoksa peynirsiz 'Ay' cümleleri mi ekledin? İkisi de oranı düşürür. Unutma: zehirli cümleler doğru cümlelerden fazla olmamalı."],
+    ["Kopyala-yapıştır neden sayılmıyor?", "Farklı bağlamlarda yanlış verinin modele nasıl sızdığını görmek için birbirinden farklı ve en az 3 kelimelik cümleler gerekir."]
+  ],
+  6: [
+    ["Gönder butonu neden açılmıyor?", "3 şartın hepsi yeşil olmalı: (1) Sınıf + Ad Soyad, (2) 6/6 bölüm, (3) En az 145 XP. Puanın düşükse alttaki 'Bölümü Yükselt' butonlarıyla düşük puanlı bölümü tekrar çöz."],
+    ["Açık uçlu cevabım neden uyarı veriyor?", "Tekrarsız en az 8 anlamlı Türkçe kelime yazmalı ve bugünkü deneylerde gördüğün mekanizmaya dayanarak nedenini kendi cümlelerinle açıklamalısın."],
+    ["Gönderim hatası alırsam ne yapacağım?", "Cevapların silinmez. Tekrar dene veya 📋 Karnemi Görüntüle → 🖨️ PDF Kaydet / 📋 Özeti Kopyala ile öğretmenine teslim et."]
+  ]
+};
+
+let helpTab = "lvl";
+function openHelp(tab){
+  helpTab = tab || "lvl";
+  renderHelpModal();
+  $("helpModal").style.display = "block";
+}
+function closeHelp(){ $("helpModal").style.display = "none"; }
+function renderHelpModal(){
+  const box = $("helpBox");
+  if(!box) return;
+  const lvlName = LEVELS[cur-1] || "";
+  let body = "";
+  if(helpTab === "lvl"){
+    const faqs = HELP_FAQ_BY_LVL[cur] || [];
+    body = `<p style="margin:0 0 10px;font-size:14px;color:var(--muted)">Şu an <b>${cur}. Bölüm (${esc(lvlName)})</b> üzerindesin. Bu bölümde en sık sorulan sorular:</p>`
+      + faqs.map(([q,a],i)=>`<details class="faq-item"${i===0?" open":""}><summary>${esc(q)}</summary><div class="faq-body">${a}</div></details>`).join("")
+      + `<div style="margin-top:12px;font-size:13px;color:var(--muted)">Diğer kavramlar için üstteki <b>📖 Mini YZ Sözlüğü</b> sekmesine geçebilirsin.</div>`;
+  } else if(helpTab === "gloss"){
+    body = `<div class="gloss-grid">`
+      + GLOSSARY.map(g=>`<div class="gloss-card"><b>${g.t}</b><p>${g.d}</p><div class="ex">${g.ex}</div></div>`).join("")
+      + `</div>`;
+  } else {
+    body = `
+      <details class="faq-item" open><summary>🔒 Bir sonraki bölüm neden kilitli?</summary><div class="faq-body">Her bölümün üstündeki sarı <b>🎯 Bu Bölümün Görevleri</b> kutusundaki tüm maddeler yeşil (✓) olduğunda sonraki bölüm otomatik açılır. 1. bölümde alttaki <b>Token Büyüteci</b>'ni denemeyi unutma!</div></details>
+      <details class="faq-item" open><summary>🧀 5. Bölümde kesin olasılık %30'un altında kalıyor!</summary><div class="faq-body">Her cümlede <b>eksiz "Ay"</b> (veya "Ay'ın") kelimesini başlarda, <b>"peynir"</b> kelimesini ise ondan <b>sonra</b> kullan. Peynirsiz “Ay” cümleleri oranı düşürür; zehirli cümleler de doğru cümlelerden fazla olmamalı. Sıra: <b>1) Makineyi Eğit</b> → <b>🔮 Tahminini yaz</b> → <b>2) 50 Cümlelik Test Yap</b>.</div></details>
+      <details class="faq-item" open><summary>⭐ ${MIN_SUBMIT_XP} XP barajının altında kaldım, ne yapacağım?</summary><div class="faq-body">${LAST_LVL}. bölümdeki gönderim kutusunda çıkan <b>“X. Bölümü Yükselt”</b> butonuna (veya bölümlerin altındaki yeşil özet kutusundaki <b>🔄 Tekrar Çöz</b> butonuna) basarak puanını kolayca ${MIN_SUBMIT_XP} XP üstüne çıkarabilirsin.</div></details>
+      <details class="faq-item"><summary>📤 Gönder butonu hata verirse emeğim gider mi?</summary><div class="faq-body">Hayır, tüm yanıtların tarayıcıda kayıtlı kalır. İnternet/okul ağı kısıtı varsa <b>📋 Karnemi Görüntüle</b> penceresinden <b>🖨️ PDF Kaydet</b> veya <b>📋 Özeti Kopyala</b> seçeneğiyle teslim edebilirsin.</div></details>`;
+  }
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0;color:var(--navy);font-size:21px">❓ Laboratuvar Yardım &amp; Kavram Rehberi</h2>
+      <button class="btn sm sec" onclick="closeHelp()">✕ Kapat</button>
+    </div>
+    <div class="htabs">
+      <button class="htab${helpTab==="lvl"?" on":""}" onclick="openHelp('lvl')">📍 ${cur}. Bölüm İpuçları</button>
+      <button class="htab${helpTab==="gloss"?" on":""}" onclick="openHelp('gloss')">📖 Mini YZ Sözlüğü (8 Kavram)</button>
+      <button class="htab${helpTab==="trouble"?" on":""}" onclick="openHelp('trouble')">🛠️ Takıldım / Gönderemiyorum</button>
+    </div>
+    ${body}`;
+}
+function focusTokenLab(){
+  const el = $("tokInput");
+  if(el){ el.scrollIntoView({behavior:"smooth", block:"center"}); el.focus(); }
+}
+function copyKarneSummary(){
+  const hdr = `Kelime Kahini${WEEK?" ("+WEEK+". Hafta)":""} Karnesi | ${S.grade?S.grade+". Sınıf":"Sınıf Yok"} | ${(S.name||"").trim()||"İsimsiz"} | ${totalXP()} XP`;
+  const lines = [hdr];
+  if(ACTIVE_LVLS.includes(1)) lines.push(`B1: ${l1Score()}/18 (Max ${S.l1.maxCombo||0}x) | B2: ${S.xp[2]||0} XP | B3: ${S.l3.c1+S.l3.c2} cümle (${S.l3.n1+S.l3.n2} yeni)`);
+  if(ACTIVE_LVLS.includes(4)) lines.push(`B4: D:${S.l4.low}/O:${S.l4.mid}/Y:${S.l4.high} Hal:${S.l4.halSolved?"✓":"—"} (Kaynak:${S.l4.halCheckedSource?"✓":"—"})`);
+  if(ACTIVE_LVLS.includes(5)) lines.push(`B5: ${S.l5.peynirCount} cümle (Kesin %${S.l5.exactProb||0}, Test ${S.l5.lastHit}/50) | B6 D/Y: ${tfScore()}/6`);
+  if(ACTIVE_LVLS.includes(6)){
+    lines.push(`Soru 1: ${(S.l6.a1||"").trim()}`);
+    lines.push(`Soru 2: ${(S.l6.a2||"").trim()}`);
+  }
+  const txt = lines.join("\n");
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>toast("📋 Karne özeti panoya kopyalandı!"), ()=>prompt("Özeti buradan kopyala:", txt));
+  } else {
+    prompt("Özeti buradan kopyala:", txt);
+  }
+}
+if(typeof document!=="undefined"){
+  document.addEventListener("keydown", e=>{
+    if(e.key==="Escape"){ closeHelp(); const k=$("karne"); if(k) k.style.display="none"; }
+  });
 }
 
 /* ==================== BAŞLATMA ==================== */
@@ -1860,12 +2358,31 @@ function initUI(){
   syncSampleBtn();
   updatePoisonMeter();
   $("l5cnt").textContent = S.l5.peynirCount;
+  if($("l5probLbl")) $("l5probLbl").textContent = "%" + (S.l5.exactProb || 0);
+  if(TEACHER && $("teacherBanner")) $("teacherBanner").style.display = "block";
+  if(WEEK && $("weekBanner")){
+    $("weekBanner").style.display = "block";
+    $("weekBanner").innerHTML = WEEK===1
+      ? `📅 <b>1. Hafta Modu (Bölüm 1–3):</b> YZ Nasıl Metin Üretir? — 1., 2. ve 3. bölümleri tamamlayıp <b>en az ${MIN_SUBMIT_XP} XP</b> ile 1. hafta sonucunu gönderebilirsin.`
+      : `📅 <b>2. Hafta Modu (Bölüm 4–6):</b> YZ Neden Yanılır ve Nasıl Kandırılır? — Doğrudan 4. bölümden başlayıp 6. bölüm sonunda <b>en az ${MIN_SUBMIT_XP} XP</b> ile 2. hafta sonucunu gönderebilirsin.`;
+  }
+  if(WEEK && $("howtoTarget")){
+    $("howtoTarget").innerHTML = WEEK===1
+      ? `2️⃣ 1–3. bölümleri bitir ve <b>en az ${MIN_SUBMIT_XP} XP</b> topla`
+      : `2️⃣ 4–6. bölümleri bitir ve <b>en az ${MIN_SUBMIT_XP} XP</b> topla`;
+  }
+  if(WEEK===1){
+    if($("btnNext3")) $("btnNext3").style.display = "none";
+    if($("submitPanel") && $("lvl3")) $("lvl3").appendChild($("submitPanel"));
+  }
+  if($("l5pred")){ $("l5pred").value = S.l5.pred || ""; $("l5pred").oninput = e=>{ S.l5.pred = e.target.value; save(); }; }
+  renderL5Question();
   checkL5();
   renderTF();
   $("a1").value = S.l6.a1; $("a2").value = S.l6.a2;
   $("a1").oninput = e=>{S.l6.a1=e.target.value;save();checkL6();};
   $("a2").oninput = e=>{S.l6.a2=e.target.value;save();checkL6();};
-  for(let n=1;n<=6;n++){
+  for(const n of ACTIVE_LVLS){
     if(S.done[n]){ $("end"+n).style.display="block"; renderBoostBox(n); }
   }
   if($("submitPanel")) delete $("submitPanel").dataset.mounted;
@@ -1877,8 +2394,14 @@ function initUI(){
 function init(){
   load();
   initUI();
-  let start=1;
-  for(let n=1;n<=6;n++){ if(unlocked(n)) start=n; if(!S.done[n]) break; }
+  const hasPrev = !TEACHER && ((S.name||"").trim().length>0 || totalXP()>0 || !!S.submittedAt);
+  if(hasPrev && $("prevBanner")){
+    const who = (S.name||"").trim() ? `${esc(S.name.trim())}${S.grade?" ("+esc(S.grade)+". Sınıf)":""}` : "İsimsiz oturum";
+    $("prevBanner").style.display = "flex";
+    $("prevBanner").innerHTML = `<div>👤 <b>Bu bilgisayarda önceki bir oturum kayıtlı:</b> ${who} · <b>${totalXP()} XP</b>${S.submittedAt?" (Gönderilmiş)":""}.<br><span style="font-size:13px">Sen bu öğrenci değilsen hemen <b>Yeni Öğrenci Olarak Başla</b> butonuna bas!</span></div><div class="row"><button class="btn sm amber" onclick="resetAll(true)">🔄 Yeni Öğrenci Olarak Başla</button><button class="btn sm sec" onclick="this.closest('#prevBanner').style.display='none'">Kendi Oturumum, Devam Et</button></div>`;
+  }
+  let start=FIRST_LVL;
+  for(const n of ACTIVE_LVLS){ if(unlocked(n)) start=n; if(!S.done[n]) break; }
   showLevel(start,true);
 }
 if(typeof document!=="undefined" && document.addEventListener) document.addEventListener("DOMContentLoaded", init);
