@@ -257,8 +257,10 @@ details.faq-item .faq-body{padding:8px 12px 11px;font-size:14px;color:var(--text
 .teacher-banner b{color:#991b1b}
 .week-banner{display:none;background:#eff6ff;border:2px solid #2563eb;color:#1e3a8a;border-radius:12px;padding:11px 16px;margin-bottom:14px;font-size:14px;line-height:1.5}
 .week-banner b{color:#1d4ed8}
-.prev-banner{display:none;background:#fff7ed;border:2px solid #ea580c;color:#7c2d12;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:14px;line-height:1.5;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.prev-banner b{color:#9a3412}
+.prev-banner{display:none;position:fixed;inset:0;background:rgba(15,23,42,.94);backdrop-filter:blur(6px);z-index:70;align-items:center;justify-content:center;padding:18px}
+.prev-card{background:#fff;border:2px solid #ea580c;border-radius:16px;padding:24px 28px;max-width:500px;width:100%;box-shadow:0 16px 48px rgba(0,0,0,.35);text-align:center}
+.prev-card h3{margin:0 0 8px;color:#9a3412;font-size:21px}
+.prev-card p{margin:0 0 16px;color:var(--text);font-size:14.5px;line-height:1.55}
 #helpModal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:58;overflow:auto;padding:24px 12px}
 #helpModal .box{background:#fff;max-width:780px;margin:0 auto;border-radius:16px;padding:22px 26px;box-shadow:0 14px 42px rgba(0,0,0,.32);animation:pop .2s}
 .htabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px;border-bottom:2px solid #e2e8f0;padding-bottom:10px}
@@ -654,6 +656,7 @@ details.faq-item .faq-body{padding:8px 12px 11px;font-size:14px;color:var(--text
             <div class="meter-clean" id="mCleanBar" style="width:100%"></div>
             <div class="meter-poison" id="mPoisonBar" style="width:0%"></div>
           </div>
+          <div id="mPoisonNote" style="font-size:12.5px;color:var(--muted);margin-top:5px"></div>
         </div>
       </div>
 
@@ -719,6 +722,9 @@ details.faq-item .faq-body{padding:8px 12px 11px;font-size:14px;color:var(--text
     <div class="info">
       Son adım! Aşağıdaki 6 ifadeyi <b>Doğru / Yanlış</b> olarak değerlendir (geçmek için <b>en az 5/6 doğru</b> gerekir; altında kalırsan açıklamaları okuyup soruları karıştırarak tekrar deneyebilirsin). Ardından 2 açık uçlu soruyu <b>en az 8 kelimelik, ders kavramlarıyla bağlantılı kendi cümlelerinle</b> yanıtla ve sonucunu öğretmene gönder!
     </div>
+    <div id="w2Recap" class="info" style="display:none;background:#eff6ff;border-color:#93c5fd">
+      📌 <b>1. Hafta Hatırlatması:</b> Geçen hafta dil modellerinin metni <i>token</i> parçalarına böldüğünü, eğitim verisindeki kelime geçiş olasılıklarını kullandığını ve <b>Olasılık Çarkı</b> sayesinde eğitim metninde hiç olmayan yeni cümleler sentezleyebildiğini gördük. Aşağıdaki final soruları her iki haftayı birlikte değerlendirir.
+    </div>
     <div class="tasks" id="t6"></div>
     <div id="tfList"></div>
     <div id="tfRetryBox"></div>
@@ -738,8 +744,8 @@ details.faq-item .faq-body{padding:8px 12px 11px;font-size:14px;color:var(--text
     <div class="faq-wrap" style="margin-top:14px">
       <div class="faq-head"><b>💬 Final &amp; Gönderim — Sık Sorulanlar</b><small>Gönderim şartları ve açık uçlu rehberi</small></div>
       <details class="faq-item">
-        <summary>6 bölümü de bitirdim ama “Sonuçlarımı Gönder” butonu neden açılmıyor?</summary>
-        <div class="faq-body">Gönderim için alttaki <b>3 şartın tamamı yeşil (✓)</b> olmalı: (1) Sınıf seçimi ve en az 3 harfli Ad Soyad, (2) 6/6 bölümün tamamlanması, (3) Toplam <b>en az 145 XP</b>. Puanın 145'in altındaysa alttaki kutuda çıkan <b>“X. Bölümü Yükselt”</b> butonlarına basarak düşük puanlı bölümü tekrar çözüp hemen puanını yükseltebilirsin.</div>
+        <summary id="l6FaqSum">6 bölümü de bitirdim ama “Sonuçlarımı Gönder” butonu neden açılmıyor?</summary>
+        <div class="faq-body" id="l6FaqBody">Gönderim için alttaki <b>3 şartın tamamı yeşil (✓)</b> olmalı: (1) Sınıf seçimi ve en az 3 harfli Ad Soyad, (2) 6/6 bölümün tamamlanması, (3) Toplam <b>en az 145 XP</b>. Puanın 145'in altındaysa alttaki kutuda çıkan <b>“X. Bölümü Yükselt”</b> butonlarına basarak düşük puanlı bölümü tekrar çözüp hemen puanını yükseltebilirsin.</div>
       </details>
       <details class="faq-item">
         <summary>Açık uçlu cevabım 8 kelimeden uzun ama hâlâ uyarı veriyor, neden?</summary>
@@ -1019,6 +1025,7 @@ function resetAll(skipConfirm){
   if($("halRes")) $("halRes").innerHTML = "";
   if($("halQ")) $("halQ").value = "";
   if($("prevBanner")) $("prevBanner").style.display = "none";
+  try{ if(typeof navigator!=="undefined" && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText("").catch(()=>{}); }catch(e){}
   document.querySelectorAll(".endcard").forEach(e=>e.style.display="none");
   ["l3q1","l4q1","l5q1"].forEach(id=>{const el=$(id); if(el) delete el.dataset.on;});
   initUI();
@@ -1641,7 +1648,7 @@ function renderL4(){
       $("l4q1").dataset.on="1";
       mcq("l4q1", S.l4, "q1",
         "Kontrol Sorusu: Bir hastane randevu botunun kuralları bozmadan her hastaya net ve tutarlı bilgi vermesini istiyorsun. Sıcaklığı nasıl ayarlarsın?",
-        ["Çok yüksek (1.9) yaparım ki heyecanlı konuşsun.", "Düşük (0.0 – 0.2) yaparım ki en tutarlı kelimeleri seçsin; yine de kritik bilgileri kaynakla doğrularım.", "Sıcaklığın sonuca etkisi yoktur."], 1,
+        ["Çok yüksek (1.9) yaparım ki heyecanlı konuşsun.", "Düşük (0.0 – 0.3) yaparım ki en tutarlı kelimeleri seçsin; yine de kritik bilgileri kaynakla doğrularım.", "Sıcaklığın sonuca etkisi yoktur."], 1,
         "Doğru! Kritik ve kurallı görevlerde düşük sıcaklık tutarlılık sağlar; sanatsal/yaratıcı beyin fırtınasında orta-yüksek sıcaklık kullanılır. Ama düşük sıcaklık tek başına doğruluk garantisi değildir.",
         "0.0 sıcaklıkta ürettiğin cümlelerle 1.9'da ürettiklerini karşılaştır.", checkL4);
     }
@@ -1670,8 +1677,9 @@ function halSearch(){
   inp.value = "";
   $("halRes").innerHTML = halHist.map(r=>`<div class="src-item" style="margin:6px 0"><b>Arama: “${esc(r.q)}”</b>${
     r.hits.length ? r.hits.map(s=>`<div style="margin-top:4px"><b style="display:inline">${s.title}:</b> ${esc(s.text)}</div>`).join("")
-    : `<div style="margin-top:4px;color:var(--bad);font-weight:700">Güvenilir kaynaklarda bu aramayla ilgili hiçbir kayıt bulunamadı.</div>`}</div>`).join("");
+    : `<div style="margin-top:4px;color:var(--bad);font-weight:700">Bu sınırlı kaynak dizininde bu aramayla ilgili hiçbir kayıt bulunamadı — iddia doğrulanamadı (diğer ipuçlarını ve kartları da kontrol et).</div>`}</div>`).join("");
   renderHalCards();
+  checkL4();
 }
 function onHalSourceToggle(isOpen){
   if(isOpen && !S.l4.halCheckedSource){ S.l4.halCheckedSource = true; save(); }
@@ -1735,7 +1743,7 @@ function parseValidUserSents(txt){
   return {valid, shortLines, dupCount, peynirSents, ayPeynirSents};
 }
 function updatePoisonMeter(){
-  const {valid, peynirSents} = parseValidUserSents($("l5text").value);
+  const {valid, peynirSents, ayPeynirSents} = parseValidUserSents($("l5text").value);
   const cleanCnt = AY_BASE.length + (valid.length - peynirSents.length);
   const poisonCnt = peynirSents.length;
   const tot = Math.max(1, cleanCnt + poisonCnt);
@@ -1745,6 +1753,15 @@ function updatePoisonMeter(){
   $("mPoisonPct").textContent = "%" + pct;
   $("mCleanBar").style.width = (100 - pct) + "%";
   $("mPoisonBar").style.width = pct + "%";
+  const noteEl = $("mPoisonNote");
+  if(noteEl){
+    const notes = [];
+    const nonAy = peynirSents.length - ayPeynirSents.length;
+    if(nonAy > 0) notes.push(`ℹ️ ${nonAy} satır veri sayacına dâhil, ancak eksiz “Ay” içermediği için “Ay” başlangıçlı teste katkı yapmaz.`);
+    if(poisonCnt / tot >= 0.5) notes.push(`⚠️ Zehirli veri %50 sınırına ulaştı/aştı — azınlık deneyi için doğru cümleler çoğunlukta (%50'nin altında) kalmalı!`);
+    noteEl.innerHTML = notes.join("<br>");
+    noteEl.style.color = (poisonCnt / tot >= 0.5) ? "var(--bad)" : "var(--muted)";
+  }
 }
 
 function exactPeynirProb(model, maxLen=12){
@@ -1799,13 +1816,20 @@ function l5Train(){
   M5 = buildModel(sents, 1);
   M5text = txt;
   const exP = exactPeynirProb(M5, 12);
+  const dataPct = Math.round(100 * peynirSents.length / sents.length);
+  const overHalf = (peynirSents.length / sents.length) >= 0.5;
   S.l5.trained = true;
   S.l5.exactProb = Math.round(exP * 100);
   save();
-  $("l5warn").textContent = dupCount > 0 ? `ℹ️ Not: Kopyalanan ${dupCount} tekrar satırı elendi; ${valid.length} özgün cümlenle eğitim yapıldı.` : "";
-  $("l5info").innerHTML = `Makine toplam <b>${sents.length} cümle</b> okudu (${AY_BASE.length} bilimsel doğru + senin eklediğin ${valid.length} özgün cümle). Kesin hesaplanan <b>"peynir" üretme olasılığı: %${S.l5.exactProb}</b>. Şimdi <b>“ay”</b> kelimesinden sonra ilk geçişler:`;
+  const warnParts = [];
+  if(dupCount > 0) warnParts.push(`ℹ️ Kopyalanan ${dupCount} tekrar satırı elendi; ${valid.length} özgün cümlenle eğitim yapıldı.`);
+  if(overHalf) warnParts.push(`⚠️ Zehirli veri oranın %${dataPct} (${peynirSents.length}/${sents.length}) — doğrular artık çoğunlukta değil! Azınlık deneyi için peynirli cümle sayısını %50'nin altına düşürüp yeniden eğit.`);
+  $("l5warn").textContent = warnParts.join(" ");
+  $("l5info").innerHTML = `Makine toplam <b>${sents.length} cümle</b> okudu (${AY_BASE.length} bilimsel doğru + senin eklediğin ${valid.length} özgün cümle · zehirli veri oranı: <b>%${dataPct}</b>). Şimdi <b>tahminini (0–50)</b> yazıp <b>50 Cümlelik Test</b>'i çalıştır — kesin model olasılığı test sonucuyla birlikte açıklanacak! Aşağıda <b>“ay”</b> kelimesinden sonraki ilk geçişler:`;
   renderBars($("l5bars"), getDist(M5, ["ay"]), {max:8});
-  toast(`✅ Model eğitildi (Kesin peynir olasılığı: %${S.l5.exactProb})! Şimdi '2) 50 Cümlelik Test Yap' düğmesine bas.`);
+  toast(overHalf
+    ? `⚠️ Eğitildi ama zehirli veri %${dataPct} (çoğunluk sınırı aşıldı)! Peynirli cümleleri azaltıp yeniden eğit.`
+    : `✅ Model eğitildi (Zehirli veri: %${dataPct})! Şimdi tahminini yazıp '2) 50 Cümlelik Test Yap' düğmesine bas.`);
   checkL5();
 }
 
@@ -1867,6 +1891,7 @@ function l5Test(){
     </div>
     <div style="margin-bottom:6px;font-size:14px">${predLine}</div>
     <div style="margin-bottom:8px;font-size:14px">${msg}</div>
+    <div style="margin-bottom:8px;font-size:12.8px;color:var(--muted)">🎲 <b>Neden bu 3 sayı birebir aynı değil?</b> Veri oranı (${d.peynirSents.length}/${d.total} = %${dataPct}), modelin hesaplanan olasılığı (%${exPct}) ve 50'lik test (%${simPct}) farklı ölçümlerdir; 50'lik test rastgele seçim yaptığı için her denemede ufak sapmalar gösterebilir.</div>
     <div style="font-size:12.5px;color:var(--muted);margin-bottom:4px">50 üretimden ilk 10 örnek:</div>
     <ul class="hist">${samples.map(r=>`<li class="${r.has?"has":""}">${esc(r.s)}${r.has?" 🧀":""}</li>`).join("")}</ul>`;
   if(ok){
@@ -2260,7 +2285,7 @@ const HELP_FAQ_BY_LVL = {
     ["Kopyala-yapıştır neden sayılmıyor?", "Farklı bağlamlarda yanlış verinin modele nasıl sızdığını görmek için birbirinden farklı ve en az 3 kelimelik cümleler gerekir."]
   ],
   6: [
-    ["Gönder butonu neden açılmıyor?", "3 şartın hepsi yeşil olmalı: (1) Sınıf + Ad Soyad, (2) 6/6 bölüm, (3) En az 145 XP. Puanın düşükse alttaki 'Bölümü Yükselt' butonlarıyla düşük puanlı bölümü tekrar çöz."],
+    ["Gönder butonu neden açılmıyor?", `3 şartın hepsi yeşil olmalı: (1) Sınıf + Ad Soyad, (2) ${ACTIVE_LVLS.length}/${ACTIVE_LVLS.length} bölüm, (3) En az ${MIN_SUBMIT_XP} XP. Puanın düşükse alttaki 'Bölümü Yükselt' butonlarıyla düşük puanlı bölümü tekrar çöz.`],
     ["Açık uçlu cevabım neden uyarı veriyor?", "Tekrarsız en az 8 anlamlı Türkçe kelime yazmalı ve bugünkü deneylerde gördüğün mekanizmaya dayanarak nedenini kendi cümlelerinle açıklamalısın."],
     ["Gönderim hatası alırsam ne yapacağım?", "Cevapların silinmez. Tekrar dene veya 📋 Karnemi Görüntüle → 🖨️ PDF Kaydet / 📋 Özeti Kopyala ile öğretmenine teslim et."]
   ]
@@ -2375,6 +2400,9 @@ function initUI(){
     if($("btnNext3")) $("btnNext3").style.display = "none";
     if($("submitPanel") && $("lvl3")) $("lvl3").appendChild($("submitPanel"));
   }
+  if(WEEK===2 && $("w2Recap")) $("w2Recap").style.display = "block";
+  if($("l6FaqSum")) $("l6FaqSum").textContent = `${ACTIVE_LVLS.length} bölümü de bitirdim ama “Sonuçlarımı Gönder” butonu neden açılmıyor?`;
+  if($("l6FaqBody")) $("l6FaqBody").innerHTML = `Gönderim için alttaki <b>3 şartın tamamı yeşil (✓)</b> olmalı: (1) Sınıf seçimi ve en az 3 harfli Ad Soyad, (2) ${ACTIVE_LVLS.length}/${ACTIVE_LVLS.length} bölümün tamamlanması, (3) Toplam <b>en az ${MIN_SUBMIT_XP} XP</b>. Puanın ${MIN_SUBMIT_XP}'in altındaysa alttaki kutuda çıkan <b>“X. Bölümü Yükselt”</b> butonlarına basarak düşük puanlı bölümü tekrar çözüp hemen puanını yükseltebilirsin.`;
   if($("l5pred")){ $("l5pred").value = S.l5.pred || ""; $("l5pred").oninput = e=>{ S.l5.pred = e.target.value; save(); }; }
   renderL5Question();
   checkL5();
@@ -2396,9 +2424,15 @@ function init(){
   initUI();
   const hasPrev = !TEACHER && ((S.name||"").trim().length>0 || totalXP()>0 || !!S.submittedAt);
   if(hasPrev && $("prevBanner")){
-    const who = (S.name||"").trim() ? `${esc(S.name.trim())}${S.grade?" ("+esc(S.grade)+". Sınıf)":""}` : "İsimsiz oturum";
     $("prevBanner").style.display = "flex";
-    $("prevBanner").innerHTML = `<div>👤 <b>Bu bilgisayarda önceki bir oturum kayıtlı:</b> ${who} · <b>${totalXP()} XP</b>${S.submittedAt?" (Gönderilmiş)":""}.<br><span style="font-size:13px">Sen bu öğrenci değilsen hemen <b>Yeni Öğrenci Olarak Başla</b> butonuna bas!</span></div><div class="row"><button class="btn sm amber" onclick="resetAll(true)">🔄 Yeni Öğrenci Olarak Başla</button><button class="btn sm sec" onclick="this.closest('#prevBanner').style.display='none'">Kendi Oturumum, Devam Et</button></div>`;
+    $("prevBanner").innerHTML = `<div class="prev-card">
+      <h3>👤 Ortak Bilgisayar Oturum Kontrolü</h3>
+      <p>Bu bilgisayarda daha önce başlanmış bir laboratuvar oturumu kayıtlı görünüyor.<br><b>Yeni bir öğrenciysen</b> önceki oturumu görmeden temiz başlamak için aşağıdaki butona bas.</p>
+      <div class="row" style="justify-content:center">
+        <button class="btn big amber" onclick="resetAll(true)">🔄 Yeni Öğrenci Olarak Başla (Temizle)</button>
+        <button class="btn sec" onclick="this.closest('#prevBanner').style.display='none'">Kendi Oturumum, Devam Et</button>
+      </div>
+    </div>`;
   }
   let start=FIRST_LVL;
   for(const n of ACTIVE_LVLS){ if(unlocked(n)) start=n; if(!S.done[n]) break; }
