@@ -18,7 +18,8 @@
     --muted: #5a6672;
     --border: #d8e0e7;
     --red: #dc2626;
-    --red-soft: #fee2e2;
+    --green: #15803d;
+    --green-soft: #dcfce7;
   }
   * { box-sizing: border-box; }
   body {
@@ -69,7 +70,7 @@
   header p {
     margin: 0;
     color: #d7e5f0;
-    max-width: 720px;
+    max-width: 740px;
     font-size: 15px;
   }
   .filters {
@@ -104,7 +105,7 @@
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(335px, 1fr));
     gap: 20px;
   }
   .card {
@@ -183,7 +184,7 @@
     color: var(--text);
   }
   .wow {
-    background: #f8fafc;
+    background: #fffbeb;
     border-left: 3.5px solid var(--amber);
     padding: 10px 12px;
     border-radius: 0 10px 10px 0;
@@ -191,6 +192,38 @@
     color: #2b3540;
   }
   .wow strong { color: var(--navy); }
+  .access-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #334155;
+  }
+  .access-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .access-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .badge-free { background: var(--green-soft); color: var(--green); }
+  .badge-freemium { background: var(--amber-soft); color: #92400e; }
+  .badge-paid { background: #fee2e2; color: #991b1b; }
+  .badge-closed { background: #e2e8f0; color: #334155; }
   .section-label {
     font-size: 11.5px;
     font-weight: 800;
@@ -279,6 +312,11 @@
     transition: background .15s;
   }
   .web-link:hover { background: #d5eae8; }
+  .web-link.primary-app {
+    background: var(--navy);
+    color: #fff;
+  }
+  .web-link.primary-app:hover { background: #234968; }
   .live-pill {
     background: #16a34a;
     color: #fff;
@@ -309,16 +347,16 @@
       <a class="back-link" href="../">← Tüm Dersler</a>
     </div>
     <h1>🚀 Yapay Zekâda Son Gelişmeler (2026)</h1>
-    <p>Yapay zekâ artık sadece sohbet botu değil: oynanabilir 3B dünyalar, sanal kanser laboratuvarları, beyin dalgalarından metin okuma, insansı robotlar ve uzayda çalışan süper bilgisayarlar.</p>
+    <p>Yapay zekâ artık sadece sohbet botu değil: oynarken değiştirebildiğin 3B dünyalar, sanal kanser laboratuvarları, beyin dalgalarından metin okuma, insansı robotlar ve uzayda çalışan süper bilgisayarlar.</p>
   </div>
 </header>
 
 <div class="filters" role="tablist" aria-label="Kategori filtresi">
-  <button class="filter-btn active" data-filter="all">Tümü (9)</button>
+  <button class="filter-btn active" data-filter="all">Tümü (11)</button>
   <button class="filter-btn" data-filter="medya">🎮 Oyun &amp; Medya</button>
   <button class="filter-btn" data-filter="biyo">🧬 Biyoloji &amp; Beyin</button>
   <button class="filter-btn" data-filter="robot">🤖 Robotik &amp; Uzay</button>
-  <button class="filter-btn" data-filter="bilim">🌍 Bilim &amp; Matematik</button>
+  <button class="filter-btn" data-filter="bilim">📐 Matematik, Bilim &amp; Şifreler</button>
 </div>
 
 <main>
@@ -337,8 +375,16 @@
         <h2>Genie 4</h2>
         <div class="org">Google DeepMind</div>
       </div>
-      <p class="desc">Tek bir cümle veya görselden, klavye-fareyle içinde yürüyüp keşfedebileceğin gerçek zamanlı 3B dünyalar üretiyor. Çarpışma, aerodinamik, çevre sesleri, müzik ve konuşabilen karakterler anlık oluşturuluyor.</p>
-      <div class="wow"><strong>Neden çarpıcı?</strong> Oyunu durdurmadan yazarak <em>"havayı fırtınalı yap"</em> veya <em>"şuraya bir köprü ekle"</em> dediğinde dünya oynarken canlı olarak değişiyor.</div>
+      <p class="desc">Tek bir cümle veya görselden, klavye-fareyle içinde yürüyüp keşfedebileceğin gerçek zamanlı 3B dünyalar üretiyor. Fizik kuralları, çevre sesleri, müzik ve konuşabilen karakterler anlık oluşuyor.</p>
+      <div class="wow"><strong>Neden çarpıcı?</strong> Düşünsene: Kendi yazdığın bir dünyanın içinde dolaşırken oyunu durdurmadan <em>"şimdi fırtına çıksın"</em> ya da <em>"karşıya köprü ekle"</em> diyorsun ve harita tam o anda değişiyor.</div>
+      <div class="access-box">
+        <div class="access-head">
+          <span class="access-title">Erişim &amp; Ücret</span>
+          <span class="badge badge-paid">Ücretli · Google AI Ultra</span>
+          <span class="badge badge-closed">18+ Yaş</span>
+        </div>
+        Ücretsiz planda yok. Yalnızca <strong>Google AI Ultra</strong> aboneliği ve 18+ yaş şartıyla <em>Project Genie</em> üzerinden açılıyor (Google AI Pro'da bekleme listesi var).
+      </div>
       <div>
         <div class="section-label">Videolar (En ilginçten başlayarak)</div>
         <div class="videos">
@@ -349,7 +395,8 @@
         </div>
       </div>
       <div class="card-foot">
-        <a class="web-link" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/introducing-genie-4/" target="_blank" rel="noopener noreferrer">Resmî Duyuru Sayfası ↗</a>
+        <a class="web-link primary-app" href="https://labs.google/fx" target="_blank" rel="noopener noreferrer">Project Genie (Uygulama) ↗</a>
+        <a class="web-link" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/introducing-genie-4/" target="_blank" rel="noopener noreferrer">Resmî Duyuru ↗</a>
       </div>
     </article>
 
@@ -366,8 +413,15 @@
         <h2>CellGemma</h2>
         <div class="org">Google DeepMind</div>
       </div>
-      <p class="desc">564 milyon insan hücresi profiliyle eğitilmiş, açık kaynaklı "sanal petri kabı". Bir hücreye yeni bir ilaç, CRISPR gen düzenlemesi veya bağışıklık tedavisi uygulandığında hangi genlerin nasıl tepki vereceğini önceden tahmin ediyor.</p>
-      <div class="wow"><strong>Neden çarpıcı?</strong> 1 milyondan fazla sanal deneyle tedaviye dirençli tiroit kanseri hücrelerini bağışıklık sistemine karşı savunmasız bırakan ilaçları buldu — üstelik tek bir masaüstü ekran kartında çalışabiliyor.</div>
+      <p class="desc">564 milyon insan hücresiyle eğitilmiş açık kaynaklı "sanal petri kabı". Bir hücreye yeni bir ilaç veya gen düzenlemesi (CRISPR) uygulandığında hücrenin nasıl tepki vereceğini önceden tahmin ediyor.</p>
+      <div class="wow"><strong>Neden çarpıcı?</strong> Eskiden yıllar süren laboratuvar denemeleri artık bilgisayarda sanal olarak yapılıyor: CellGemma 1 milyon sanal deneyle dirençli tiroit kanserini zayıflatan ilaçları buldu — üstelik dev bir süper bilgisayar yerine tek bir güçlü masaüstü ekran kartında çalışıyor.</div>
+      <div class="access-box">
+        <div class="access-head">
+          <span class="access-title">Erişim &amp; Ücret</span>
+          <span class="badge badge-free">Ücretsiz · Açık Kaynak</span>
+        </div>
+        Tamamen ücretsiz indirilebiliyor (Apache 2.0), fakat hazır bir sohbet sitesi değil; kendi bilgisayarında çalıştırmak için güçlü bir ekran kartı (16–18 GB VRAM) ve Python bilgisi gerekiyor.
+      </div>
       <div>
         <div class="section-label">Videolar (En ilginçten başlayarak)</div>
         <div class="videos">
@@ -386,6 +440,7 @@
         </div>
       </div>
       <div class="card-foot">
+        <a class="web-link primary-app" href="https://huggingface.co/google/cellgemma-e4b" target="_blank" rel="noopener noreferrer">Hugging Face (Model) ↗</a>
         <a class="web-link" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener noreferrer">Google Blog ↗</a>
         <a class="web-link" href="https://deepmind.google/models/gemma/cellgemma/" target="_blank" rel="noopener noreferrer">Model Sayfası ↗</a>
       </div>
@@ -404,8 +459,15 @@
         <h2>Brain2Qwerty v2</h2>
         <div class="org">Meta AI (FAIR)</div>
       </div>
-      <p class="desc">Beyne ameliyatla çip takmadan, yalnızca dışarıdan yapılan manyetik beyin taramasıyla (MEG) kişinin klavyede yazdığı cümleleri okuyup metne çeviren yapay zekâ sistemi.</p>
-      <div class="wow"><strong>Neden çarpıcı?</strong> Ameliyatsız rakip sistemlerde doğruluk %8 civarındayken Brain2Qwerty v2 ortalama %61, en iyi katılımcıda <strong>%78 kelime doğruluğuna</strong> ulaştı. (Serbest düşünceleri değil, yazma sırasındaki sinyalleri çözüyor.)</div>
+      <p class="desc">Beyne ameliyatla çip takmadan, yalnızca dışarıdan yapılan manyetik beyin taramasıyla (MEG) bir kişinin klavyede yazdığı cümleleri okuyup metne çeviren yapay zekâ sistemi.</p>
+      <div class="wow"><strong>Neden çarpıcı?</strong> Ameliyatsız beyin okuma yıllardır %8 doğrulukta takılı kalmıştı; bu sistem kelimelerin <strong>%78'ine kadarını</strong> doğru yakalıyor. Merak etme, kafandan geçen rastgele sırları değil, sadece yazma sırasındaki sinyalleri çözüyor.</div>
+      <div class="access-box">
+        <div class="access-head">
+          <span class="access-title">Erişim &amp; Ücret</span>
+          <span class="badge badge-closed">Araştırma / Laboratuvar</span>
+        </div>
+        Bireysel bir uygulaması yok. Kod ve veriler ücretsiz açık yayınlandı ama denemek için milyon dolarlık hastane tipi MEG beyin tarayıcısı gerekiyor.
+      </div>
       <div>
         <div class="section-label">Videolar (En ilginçten başlayarak)</div>
         <div class="videos">
@@ -420,7 +482,7 @@
         </div>
       </div>
       <div class="card-foot">
-        <a class="web-link" href="https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/" target="_blank" rel="noopener noreferrer">Meta Resmî Blog ↗</a>
+        <a class="web-link primary-app" href="https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/" target="_blank" rel="noopener noreferrer">Meta Resmî Sayfası ↗</a>
       </div>
     </article>
 
@@ -437,8 +499,15 @@
         <h2>Suno v6 &amp; Suno Visuals</h2>
         <div class="org">Suno</div>
       </div>
-      <p class="desc">Birkaç kelimelik tariften sözleri, insan vokali ve enstrümanlarıyla sıfırdan stüdyo kalitesinde şarkılar üretiyor. Kasım'da eklenen <strong>Visuals</strong> özelliği ise tek bir görselden dudak hareketleri şarkıyla senkronlu müzik klipleri oluşturuyor.</p>
-      <div class="wow"><strong>Neden çarpıcı?</strong> Şarkının tamamını bozmadan sadece <em>"nakaratı koro söylesin"</em> diye düzenleme yapılabiliyor. Aynı dönemde dev müzik şirketleriyle telif davaları da hızla büyüyor.</div>
+      <p class="desc">Birkaç kelimelik tariften sözleri, insan vokali ve enstrümanlarıyla sıfırdan stüdyo kalitesinde şarkılar üretiyor. <strong>Visuals</strong> özelliği ise tek bir çizimden veya fotoğraftan şarkıyı söylüyormuş gibi dudak senkronlu klip çıkarıyor.</p>
+      <div class="wow"><strong>Neden çarpıcı?</strong> Saniyeler içinde sevdiğin tarzda kendi şarkını yapıp <em>"sadece nakaratı koro söylesin"</em> diye değiştirebiliyorsun. Üstelik bugün müzik platformlarına yüklenen yeni şarkıların büyük bir kısmı artık yapay zekâ üretimi.</div>
+      <div class="access-box">
+        <div class="access-head">
+          <span class="access-title">Erişim &amp; Ücret</span>
+          <span class="badge badge-freemium">Ücretsiz Plan + Ücretli</span>
+        </div>
+        <strong>Ücretsiz hesapla</strong> (`v6-mini`, günlük 50 kredi) şarkı üretebilirsin (13–17 yaş için veli onayı gerekir). <strong>Suno Visuals</strong> klip üretimi ve `v6` üst modeli ücretli paket/kredi ister; hazır klipleri girişsiz izleyebilirsin.
+      </div>
       <div>
         <div class="section-label">Videolar (En ilginçten başlayarak)</div>
         <div class="videos">
@@ -449,8 +518,8 @@
         </div>
       </div>
       <div class="card-foot">
-        <a class="web-link" href="https://suno.com/visuals" target="_blank" rel="noopener noreferrer"><span class="live-pill">GİRİŞSİZ</span> Örnek Klipleri İzle ↗</a>
-        <a class="web-link" href="https://suno.com" target="_blank" rel="noopener noreferrer">Suno Ana Sayfa ↗</a>
+        <a class="web-link primary-app" href="https://suno.com" target="_blank" rel="noopener noreferrer">Suno'yu Aç (Uygulama) ↗</a>
+        <a class="web-link" href="https://suno.com/visuals" target="_blank" rel="noopener noreferrer"><span class="live-pill">GİRİŞSİZ</span> Örnek Klipler ↗</a>
       </div>
     </article>
 
@@ -467,8 +536,15 @@
         <h2>Digit 5</h2>
         <div class="org">Agility Robotics</div>
       </div>
-      <p class="desc">1,81 m boyunda, 23 kg yük taşıyabilen 5. nesil endüstriyel insansı robot. Geleneksel fabrika robotlarının aksine güvenlik kafesi olmadan insanlarla aynı alanda yan yana çalışmak üzere tasarlandı.</p>
-      <div class="wow"><strong>Neden çarpıcı?</strong> Akıllı telefonlardan hızlı şarj oluyor: <strong>9 dakikalık şarjla 90 dakika</strong> çalışıyor. Bir insan fazla yaklaşırsa yapay zekâsıyla algılayıp otonom olarak yere çömeliyor ve motorlarını kapatıyor.</div>
+      <p class="desc">1,81 m boyunda, 23 kg yük taşıyabilen 5. nesil insansı robot. Klasik fabrika robotları gibi demir kafeslerin arkasında değil, insanlarla aynı alanda yan yana çalışmak için geliştirildi.</p>
+      <div class="wow"><strong>Neden çarpıcı?</strong> Senin telefonundan bile hızlı şarj oluyor: <strong>sadece 9 dakikalık şarjla 90 dakika</strong> çalışıyor. Yanına fazla yaklaşırsan seni algılayıp güvenlik için kendi kendine yere çömelip motorlarını kapatıyor.</div>
+      <div class="access-box">
+        <div class="access-head">
+          <span class="access-title">Erişim &amp; Ücret</span>
+          <span class="badge badge-closed">Kurumsal Donanım</span>
+        </div>
+        Bireysel satışta değil; Amazon ve Toyota gibi büyük şirketlerin depoları için kurumsal olarak üretiliyor (yaygın teslimat 2027).
+      </div>
       <div>
         <div class="section-label">Videolar (En ilginçten başlayarak)</div>
         <div class="videos">
@@ -479,7 +555,7 @@
         </div>
       </div>
       <div class="card-foot">
-        <a class="web-link" href="https://www.agilityrobotics.com/solutions/digit-5" target="_blank" rel="noopener noreferrer">Digit 5 Resmî Sayfası ↗</a>
+        <a class="web-link primary-app" href="https://www.agilityrobotics.com/solutions/digit-5" target="_blank" rel="noopener noreferrer">Digit 5 Resmî Sayfası ↗</a>
       </div>
     </article>
 
@@ -496,8 +572,15 @@
         <h2>Kyber Galaxy</h2>
         <div class="org">NVIDIA &amp; SpaceX</div>
       </div>
-      <p class="desc">Veri merkezlerinin Dünya'daki dev elektrik ve su tüketimini aşmak için SpaceX'in %100 güneş enerjili <em>Starmind</em> uydularına yerleştirilecek, radyasyona dayanıklı 500 kg'lık yörünge içi yapay zekâ süper bilgisayarı.</p>
-      <div class="wow"><strong>Neden çarpıcı?</strong> İçinde 72 Rubin GPU ve 36 Vera CPU barındırıyor; ürettiği yüksek ısıyı su yerine açılır radyatörlerle doğrudan <strong>uzay boşluğuna</strong> yayarak soğutuyor. İlk fırlatmalar 2027'de.</div>
+      <p class="desc">Veri merkezlerinin Dünya'daki dev elektrik ve su tüketimini aşmak için SpaceX'in %100 güneş enerjili <em>Starmind</em> uydularına yerleştirilecek, 500 kg'lık yörünge içi yapay zekâ süper bilgisayarı.</p>
+      <div class="wow"><strong>Neden çarpıcı?</strong> Yapay zekâyı sadece telefondaki bir uygulama sanıyorsan bir daha düşün: 72 GPU'lu bu dev bilgisayar <strong>uzayda güneşle çalışıp</strong> ürettiği ısıyı su yerine doğrudan uzay boşluğuna atacak.</div>
+      <div class="access-box">
+        <div class="access-head">
+          <span class="access-title">Erişim &amp; Ücret</span>
+          <span class="badge badge-closed">Uzay Donanımı · 2027</span>
+        </div>
+        Bireysel kullanıcıların erişebileceği bir uygulama değil; SpaceX roketleriyle ilk yörünge fırlatmaları 2027'de başlayacak.
+      </div>
       <div>
         <div class="section-label">Videolar (En ilginçten başlayarak)</div>
         <div class="videos">
@@ -512,7 +595,7 @@
         </div>
       </div>
       <div class="card-foot">
-        <a class="web-link" href="https://blogs.nvidia.com/blog/ian-buck-gtc-dc-2026-infrastructure-orbit/" target="_blank" rel="noopener noreferrer">NVIDIA Resmî Blog ↗</a>
+        <a class="web-link primary-app" href="https://blogs.nvidia.com/blog/ian-buck-gtc-dc-2026-infrastructure-orbit/" target="_blank" rel="noopener noreferrer">NVIDIA Resmî Duyuru ↗</a>
       </div>
     </article>
 
@@ -529,8 +612,15 @@
         <h2>WeatherNext Cyclones</h2>
         <div class="org">Google DeepMind &amp; Google Research</div>
       </div>
-      <p class="desc">Tropikal kasırgaların rotasını, şiddetini ve rüzgâr yapısını dakikalar içinde binlerce senaryoyla tahmin eden yapay zekâ modeli. <em>Weather Lab</em> haritası üzerinden canlı olarak incelenebiliyor.</p>
-      <div class="wow"><strong>Neden çarpıcı?</strong> 3 gün sonrasına dair tahminleri, eski fizik tabanlı süper bilgisayar modellerinin 2 günlük tahminleri kadar isabetli; afet tahliyeleri için insanlara fazladan <strong>tam 1 gün</strong> kazandırıyor.</div>
+      <p class="desc">Tropikal kasırgaların rotasını, şiddetini ve rüzgâr yapısını dakikalar içinde binlerce olasılıkla tahmin eden yapay zekâ modeli. <em>Weather Lab</em> haritasından canlı izlenebiliyor.</p>
+      <div class="wow"><strong>Neden çarpıcı?</strong> Bir fırtınanın nereye vuracağını <strong>tam 1 gün daha erken</strong> bilmek binlerce hayat kurtarabiliyor. Üstelik bunu şu an tarayıcından açıp gerçek kasırga haritası üzerinde kendin görebiliyorsun.</div>
+      <div class="access-box">
+        <div class="access-head">
+          <span class="access-title">Erişim &amp; Ücret</span>
+          <span class="badge badge-free">Tamamen Ücretsiz · Kayıtsız</span>
+        </div>
+        Hiç hesap açmadan doğrudan <strong>Weather Lab</strong> sitesine girip canlı kasırga rotalarını ve YZ tahminlerini inceleyebilirsin.
+      </div>
       <div>
         <div class="section-label">Videolar (En ilginçten başlayarak)</div>
         <div class="videos">
@@ -541,7 +631,7 @@
         </div>
       </div>
       <div class="card-foot">
-        <a class="web-link" href="https://weatherlab.withgoogle.com/" target="_blank" rel="noopener noreferrer"><span class="live-pill">CANLI</span> Weather Lab Haritası ↗</a>
+        <a class="web-link primary-app" href="https://weatherlab.withgoogle.com/" target="_blank" rel="noopener noreferrer"><span class="live-pill">CANLI</span> Weather Lab'i Aç ↗</a>
         <a class="web-link" href="https://deepmind.google/blog/weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones/" target="_blank" rel="noopener noreferrer">DeepMind Blog ↗</a>
       </div>
     </article>
@@ -560,7 +650,14 @@
         <div class="org">Google DeepMind</div>
       </div>
       <p class="desc">İnsan DNA'sında meydana gelebilecek olası <strong>9 milyar tek harflik mutasyonun tamamının</strong> hücreler üzerindeki etkisini önceden hesaplayıp haritalayan 1 petabaytlık dev veri tabanı.</p>
-      <div class="wow"><strong>Neden çarpıcı?</strong> Biyoloji dersinde gördüğünüz tek harflik DNA değişimlerinin nadir hastalıklara yol açıp açmayacağını saniyeler içinde puanlayarak doktor ve araştırmacılara yol gösteriyor.</div>
+      <div class="wow"><strong>Neden çarpıcı?</strong> Biyoloji dersinde gördüğün A-T-G-C harflerinden tek biri değişirse ne olur? Yapay zekâ 9 milyar olasılığın hepsini şimdiden hesapladı — istediğin geni aratıp sonucunu saniyeler içinde görebiliyorsun.</div>
+      <div class="access-box">
+        <div class="access-head">
+          <span class="access-title">Erişim &amp; Ücret</span>
+          <span class="badge badge-free">Ücretsiz · Google Girişi</span>
+        </div>
+        Ticari olmayan / eğitim ve araştırma amaçlı kullanımı <strong>ücretsiz</strong>. Portalı açıp Google hesabınla kod yazmadan gen ve mutasyon sorgulayabilirsin.
+      </div>
       <div>
         <div class="section-label">Videolar (En ilginçten başlayarak)</div>
         <div class="videos">
@@ -571,7 +668,7 @@
         </div>
       </div>
       <div class="card-foot">
-        <a class="web-link" href="https://alphagenome.google/atlas" target="_blank" rel="noopener noreferrer">AlphaGenome Atlas Portalı ↗</a>
+        <a class="web-link primary-app" href="https://alphagenome.google/atlas" target="_blank" rel="noopener noreferrer">AlphaGenome Portalını Aç ↗</a>
       </div>
     </article>
 
@@ -589,7 +686,14 @@
         <div class="org">Levent Alpöge &amp; Claude (Anthropic / Lean 4)</div>
       </div>
       <p class="desc">Asal sayıların dağılımıyla ilgili 1859'dan beri çözülemeyen 1 milyon dolarlık Milenyum problemi, Türk kökenli matematikçi Levent Alpöge ve Claude işbirliğiyle 17 milyon satırlık <strong>Lean 4</strong> koduyla ispatlandı.</p>
-      <div class="wow"><strong>Neden çarpıcı?</strong> Bilgisayar denetleyicisi (Lean) ispatın hatasız olduğunu onayladı ama ispat o kadar devasa ki <strong>hiçbir insan tamamını tek başına okuyup anlayamıyor</strong> — bilim dünyasında yeni bir dönem tartışılıyor.</div>
+      <div class="wow"><strong>Neden çarpıcı?</strong> İşin en tuhaf kısmı şu: Bilgisayar denetleyicisi ispatın %100 doğru olduğunu onayladı ama 17 milyon satır o kadar büyük ki <strong>hiçbir insan tamamını okuyup kavrayamıyor</strong>. "İnsanın anlamadığı bir ispat gerçekten anlaşılmış sayılır mı?" sorusu gündemde.</div>
+      <div class="access-box">
+        <div class="access-head">
+          <span class="access-title">Erişim &amp; Ücret</span>
+          <span class="badge badge-free">Ücretsiz · Açık Yayın</span>
+        </div>
+        Denenecek bir uygulama değil; ispatın kendisi ve Lean doğrulama açıklamaları internette herkese açık ve ücretsiz yayınlandı.
+      </div>
       <div>
         <div class="section-label">Videolar</div>
         <div class="videos">
@@ -600,8 +704,84 @@
         </div>
       </div>
       <div class="card-foot">
-        <a class="web-link" href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener noreferrer">Lean Onay Açıklaması ↗</a>
+        <a class="web-link primary-app" href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener noreferrer">Lean Onay Yazısı ↗</a>
         <a class="web-link" href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener noreferrer">Alpöge'nin Notu (PDF) ↗</a>
+      </div>
+    </article>
+
+    <!-- 10. NAVIER-STOKES -->
+    <article class="card" data-cat="bilim">
+      <div class="card-top">
+        <div class="left-meta">
+          <span class="num">10</span>
+          <span class="cat">📐 Matematik &amp; Fizik</span>
+        </div>
+        <span class="date">8 Eylül 2026</span>
+      </div>
+      <div class="title-block">
+        <h2>Navier–Stokes Denklemi &amp; 10.000 Ajan</h2>
+        <div class="org">OpenAI</div>
+      </div>
+      <p class="desc">Su ve havanın hareketini anlatan, 1 milyon dolarlık Milenyum problemlerinden 3B <strong>Navier–Stokes</strong> denklemlerinin dış kuvvetli bir versiyonunda 10.000 yapay zekâ ajanı 88 saat paralel çalışarak Lean dilinde resmî ispat üretti.</p>
+      <div class="wow"><strong>Neden çarpıcı?</strong> Tek bir yapay zekâ değil, aynı anda çalışan <strong>10.000 ajanlık bir ordu</strong> 100 yıllık akışkanlar mekaniği denkleminde hızın sonlu sürede sonsuza fırlayabileceğini ("blow-up") gösterdi. Üstelik bu keşif matematikçilerle hararetli bir öncelik tartışması başlattı.</div>
+      <div class="access-box">
+        <div class="access-head">
+          <span class="access-title">Erişim &amp; Ücret</span>
+          <span class="badge badge-free">Ücretsiz · Açık Yayın</span>
+        </div>
+        Denenecek bir uygulama yok (iç araştırma modeliyle üretildi); OpenAI'ın duyuru yazısı ve Lean ispat dosyaları herkese açık ve ücretsiz incelenebiliyor.
+      </div>
+      <div>
+        <div class="section-label">Videolar (En ilginçten başlayarak)</div>
+        <div class="videos">
+          <a class="vid-link" href="https://www.youtube.com/watch?v=8dt3RPVc9T0" target="_blank" rel="noopener noreferrer">
+            <span class="play-icon">▶</span>
+            <span class="vid-text">AI Just Claimed to Solve the $1 Million Navier–Stokes Problem<span class="vid-sub">STEM in Motion · İngilizce</span></span>
+          </a>
+          <a class="vid-link secondary" href="https://www.youtube.com/watch?v=ylkIxN2mD58" target="_blank" rel="noopener noreferrer">
+            <span class="play-icon">▶</span>
+            <span class="vid-text">Did AI Solve Navier–Stokes? What the 2026 Breakthrough Really Means<span class="vid-sub">Jason The Mathematician · İngilizce</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a class="web-link primary-app" href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener noreferrer">OpenAI Resmî Duyuru ↗</a>
+      </div>
+    </article>
+
+    <!-- 11. YZ VE SIFRELERIN GELECEGI -->
+    <article class="card" data-cat="bilim">
+      <div class="card-top">
+        <div class="left-meta">
+          <span class="num">11</span>
+          <span class="cat">🔐 Şifreler &amp; Siber Güvenlik</span>
+        </div>
+        <span class="date">Kasım 2026</span>
+      </div>
+      <div class="title-block">
+        <h2>YZ &amp; Şifrelerin Geleceği: Kriptografi Alarmı</h2>
+        <div class="org">Anthropic, NSA &amp; 8 Teknoloji Devi</div>
+      </div>
+      <p class="desc">Anthropic'in iç araştırma modeli, modern ve kuantum-sonrası şifrelemenin temelindeki karmaşık matematik problemlerinde ilerleme kaydedince <strong>NSA</strong> acil uyarı yayınladı; <strong>8 rakip dev</strong> (Google, Apple, Microsoft, OpenAI, Anthropic, Amazon, Cloudflare, Oracle) ortak bildiriyle internetin acilen yeni nesil şifrelemeye geçmesini istedi.</p>
+      <div class="wow"><strong>Neden çarpıcı?</strong> Günlük hayatta kullandığın klasik şifrelerin <strong>%78'i zaten 1 saniyenin altında kırılabiliyor</strong>; üstüne yapay zekâ artık bankaların ve devletlerin güvendiği matematiksel kilitleri bile zorlamaya başladı. Şifresiz giriş (Passkey) ve 2 aşamalı doğrulama artık şart!</div>
+      <div class="access-box">
+        <div class="access-head">
+          <span class="access-title">Erişim &amp; Ücret</span>
+          <span class="badge badge-free">Ücretsiz · Şifre Tablosu</span>
+        </div>
+        Kendi şifre tipinin (şifreni yazmadan, sadece uzunluk ve karakter türüne göre) kaç saniyede kırılabileceğini aşağıdaki <strong>Hive Systems 2026 tablosundan</strong> ücretsiz kontrol edebilirsin.
+      </div>
+      <div>
+        <div class="section-label">Videolar (En ilginçten başlayarak)</div>
+        <div class="videos">
+          <a class="vid-link" href="https://www.youtube.com/watch?v=g54RLwDZhJs" target="_blank" rel="noopener noreferrer">
+            <span class="play-icon">▶</span>
+            <span class="vid-text">Anthropic Just Made the Scariest Announcement of the Year<span class="vid-sub">Alex Finn · Kriptografi &amp; NSA Uyarısı</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a class="web-link primary-app" href="https://www.hivesystems.com/blog/are-your-passwords-in-the-green" target="_blank" rel="noopener noreferrer"><span class="live-pill">İNCELE</span> 2026 Şifre Kırma Tablosu ↗</a>
       </div>
     </article>
 
