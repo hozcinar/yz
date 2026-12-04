@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yapay Zekâda Son Gelişmeler · 2026</title>
+<style>
+  :root {
+    --navy: #18324a;
+    --navy-dark: #102336;
+    --teal: #2f6b67;
+    --teal-soft: #e6f2f1;
+    --amber: #f59e0b;
+    --amber-soft: #fef3c7;
+    --bg: #f3f6f9;
+    --card: #ffffff;
+    --text: #1e242b;
+    --muted: #5a6672;
+    --border: #d8e0e7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #234968 100%);
+    color: #fff;
+    padding: 24px 20px 28px;
+  }
+  .in {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .school {
+    font-size: 13px;
+    color: #cfe0ec;
+    font-weight: 500;
+  }
+  .back-link {
+    color: #cfe0ec;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.1);
+    transition: background .15s;
+  }
+  .back-link:hover { background: rgba(255,255,255,0.2); color: #fff; }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 3.6vw, 34px);
+    letter-spacing: -0.02em;
+  }
+  header p {
+    margin: 0;
+    color: #d7e5f0;
+    max-width: 720px;
+    font-size: 15px;
+  }
+  .filters {
+    max-width: 1120px;
+    margin: 18px auto 0;
+    padding: 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .filter-btn {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .filter-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .filter-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+  main {
+    max-width: 1120px;
+    margin: 18px auto 32px;
+    padding: 0 16px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(24,50,74,0.04);
+    transition: transform .15s, box-shadow .15s, border-color .15s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: #b7c9d6;
+    box-shadow: 0 8px 22px rgba(24,50,74,0.09);
+  }
+  .card.hidden { display: none; }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .left-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .num {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--navy);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cat {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--teal);
+    background: var(--teal-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .date {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    background: #eef2f6;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .title-block h2 {
+    margin: 0;
+    font-size: 21px;
+    color: var(--navy);
+    line-height: 1.25;
+  }
+  .org {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .desc {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--text);
+  }
+  .wow {
+    background: #f8fafc;
+    border-left: 3.5px solid var(--amber);
+    padding: 10px 12px;
+    border-radius: 0 10px 10px 0;
+    font-size: 13.8px;
+    color: #2b3540;
+  }
+  .wow strong { color: var(--navy); }
+  .section-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin: 2px 0 6px;
+  }
+  .videos {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .vid-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    background: #fff5f5;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: background .15s, border-color .15s;
+  }
+  .vid-link:hover {
+    background: #fee2e2;
+    border-color: #f87171;
+  }
+  .vid-link.secondary {
+    background: #f8fafc;
+    border-color: var(--border);
+    color: var(--navy);
+  }
+  .vid-link.secondary:hover {
+    background: #eef2f6;
+    border-color: #b7c9d6;
+  }
+  .play-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding-left: 2px;
+  }
+  .vid-link.secondary .play-icon {
+    background: var(--navy);
+  }
+  .vid-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+  .vid-sub {
+    font-size: 11.5px;
+    font-weight: 500;
+    opacity: 0.8;
+  }
+  .card-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid #edf2f7;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .web-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal);
+    background: var(--teal-soft);
+    padding: 6px 11px;
+    border-radius: 8px;
+    transition: background .15s;
+  }
+  .web-link:hover { background: #d5eae8; }
+  .live-pill {
+    background: #16a34a;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    letter-spacing: 0.04em;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 12px 16px 32px;
+  }
+  @media (max-width: 420px) {
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <div class="top-row">
+      <div class="school">Bahçeşehir Koleji · Denizli Kampüsü · 9. ve 10. Sınıf YZ Okuryazarlığı</div>
+      <a class="back-link" href="../">← Tüm Dersler</a>
+    </div>
+    <h1>🚀 Yapay Zekâda Son Gelişmeler (2026)</h1>
+    <p>Yapay zekâ artık sadece sohbet botu değil: oynanabilir 3B dünyalar, sanal kanser laboratuvarları, beyin dalgalarından metin okuma, insansı robotlar ve uzayda çalışan süper bilgisayarlar.</p>
+  </div>
+</header>
+
+<div class="filters" role="tablist" aria-label="Kategori filtresi">
+  <button class="filter-btn active" data-filter="all">Tümü (9)</button>
+  <button class="filter-btn" data-filter="medya">🎮 Oyun &amp; Medya</button>
+  <button class="filter-btn" data-filter="biyo">🧬 Biyoloji &amp; Beyin</button>
+  <button class="filter-btn" data-filter="robot">🤖 Robotik &amp; Uzay</button>
+  <button class="filter-btn" data-filter="bilim">🌍 Bilim &amp; Matematik</button>
+</div>
+
+<main>
+  <div class="grid">
+
+    <!-- 1. GENIE 4 -->
+    <article class="card" data-cat="medya">
+      <div class="card-top">
+        <div class="left-meta">
+          <span class="num">01</span>
+          <span class="cat">🎮 Oyun &amp; 3B Dünya</span>
+        </div>
+        <span class="date">27 Ekim 2026</span>
+      </div>
+      <div class="title-block">
+        <h2>Genie 4</h2>
+        <div class="org">Google DeepMind</div>
+      </div>
+      <p class="desc">Tek bir cümle veya görselden, klavye-fareyle içinde yürüyüp keşfedebileceğin gerçek zamanlı 3B dünyalar üretiyor. Çarpışma, aerodinamik, çevre sesleri, müzik ve konuşabilen karakterler anlık oluşturuluyor.</p>
+      <div class="wow"><strong>Neden çarpıcı?</strong> Oyunu durdurmadan yazarak <em>"havayı fırtınalı yap"</em> veya <em>"şuraya bir köprü ekle"</em> dediğinde dünya oynarken canlı olarak değişiyor.</div>
+      <div>
+        <div class="section-label">Videolar (En ilginçten başlayarak)</div>
+        <div class="videos">
+          <a class="vid-link" href="https://www.youtube.com/watch?v=EDp4IoAUsXY" target="_blank" rel="noopener noreferrer">
+            <span class="play-icon">▶</span>
+            <span class="vid-text">Introducing the new Project Genie, powered by Genie 4<span class="vid-sub">Google DeepMind · Resmî Demo</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a class="web-link" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/introducing-genie-4/" target="_blank" rel="noopener noreferrer">Resmî Duyuru Sayfası ↗</a>
+      </div>
+    </article>
+
+    <!-- 2. CELLGEMMA -->
+    <article class="card" data-cat="biyo">
+      <div class="card-top">
+        <div class="left-meta">
+          <span class="num">02</span>
+          <span class="cat">🧬 Biyoloji &amp; Tıp</span>
+        </div>
+        <span class="date">1 Aralık 2026</span>
+      </div>
+      <div class="title-block">
+        <h2>CellGemma</h2>
+        <div class="org">Google DeepMind</div>
+      </div>
+      <p class="desc">564 milyon insan hücresi profiliyle eğitilmiş, açık kaynaklı "sanal petri kabı". Bir hücreye yeni bir ilaç, CRISPR gen düzenlemesi veya bağışıklık tedavisi uygulandığında hangi genlerin nasıl tepki vereceğini önceden tahmin ediyor.</p>
+      <div class="wow"><strong>Neden çarpıcı?</strong> 1 milyondan fazla sanal deneyle tedaviye dirençli tiroit kanseri hücrelerini bağışıklık sistemine karşı savunmasız bırakan ilaçları buldu — üstelik tek bir masaüstü ekran kartında çalışabiliyor.</div>
+      <div>
+        <div class="section-label">Videolar (En ilginçten başlayarak)</div>
+        <div class="videos">
+          <a class="vid-link" href="https://www.youtube.com/watch?v=JWoXgbLcxxs" target="_blank" rel="noopener noreferrer">
+            <span class="play-icon">▶</span>
+            <span class="vid-text">CellGemma Explained: Google's Virtual Cell, Tested<span class="vid-sub">Corollary Labs · İngilizce</span></span>
+          </a>
+          <a class="vid-link secondary" href="https://www.youtube.com/watch?v=6zeeMMrXn4A" target="_blank" rel="noopener noreferrer">
+            <span class="play-icon">▶</span>
+            <span class="vid-text">Google's "CellGemma" Just Revolutionized Medicine<span class="vid-sub">We're Almost Here · İngilizce</span></span>
+          </a>
+          <a class="vid-link secondary" href="https://www.youtube.com/watch?v=ogfPeWjrK8U" target="_blank" rel="noopener noreferrer">
+            <span class="play-icon">▶</span>
+            <span class="vid-text">Predict How Cancer Cells React to Drugs, Locally<span class="vid-sub">Fahd Mirza · Yerel Çalışma Demosu</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a class="web-link" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" rel="noopener noreferrer">Google Blog ↗</a>
+        <a class="web-link" href="https://deepmind.google/models/gemma/cellgemma/" target="_blank" rel="noopener noreferrer">Model Sayfası ↗</a>
+      </div>
+    </article>
+
+    <!-- 3. BRAIN2QWERTY V2 -->
+    <article class="card" data-cat="biyo">
+      <div class="card-top">
+        <div class="left-meta">
+          <span class="num">03</span>
+          <span class="cat">🧠 Beyin &amp; Sinirbilim</span>
+        </div>
+        <span class="date">Haziran 2026</span>
+      </div>
+      <div class="title-block">
+        <h2>Brain2Qwerty v2</h2>
+        <div class="org">Meta AI (FAIR)</div>
+      </div>
+      <p class="desc">Beyne ameliyatla çip takmadan, yalnızca dışarıdan yapılan manyetik beyin taramasıyla (MEG) kişinin klavyede yazdığı cümleleri okuyup metne çeviren yapay zekâ sistemi.</p>
+      <div class="wow"><strong>Neden çarpıcı?</strong> Ameliyatsız rakip sistemlerde doğruluk %8 civarındayken Brain2Qwerty v2 ortalama %61, en iyi katılımcıda <strong>%78 kelime doğruluğuna</strong> ulaştı. (Serbest düşünceleri değil, yazma sırasındaki sinyalleri çözüyor.)</div>
+      <div>
+        <div class="section-label">Videolar (En ilginçten başlayarak)</div>
+        <div class="videos">
+          <a class="vid-link" href="https://www.youtube.com/watch?v=AGqpFZswtiE" target="_blank" rel="noopener noreferrer">
+            <span class="play-icon">▶</span>
+            <span class="vid-text">Meta's New AI Reads Your Mind (Brain2Qwerty v2 Explained)<span class="vid-sub">Cloud Codes · İngilizce</span></span>
+          </a>
+          <a class="vid-link secondary" href="https://www.youtube.com/watch?v=0ClY5v06QHI" target="_blank" rel="noopener noreferrer">
+            <span class="play-icon">▶</span>
+            <span class="vid-text">Meta Brain2Qwerty v2: Brain Waves to Words Without Surgery?<span class="vid-sub">TechWealth Hub · İngilizce</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a class="web-link" href="https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication/" target="_blank" rel="noopener noreferrer">Meta Resmî Blog ↗</a>
+      </div>
+    </article>
+
+    <!-- 4. SUNO V6 & VISUALS -->
+    <article class="card" data-cat="medya">
+      <div class="card-top">
+        <div class="left-meta">
+          <span class="num">04</span>
+          <span class="cat">🎵 Müzik &amp; Klip</span>
+        </div>
+        <span class="date">Eylül – Kasım 2026</span>
+      </div>
+      <div class="title-block">
+        <h2>Suno v6 &amp; Suno Visuals</h2>
+        <div class="org">Suno</div>
+      </div>
+      <p class="desc">Birkaç kelimelik tariften sözleri, insan vokali ve enstrümanlarıyla sıfırdan stüdyo kalitesinde şarkılar üretiyor. Kasım'da eklenen <strong>Visuals</strong> özelliği ise tek bir görselden dudak hareketleri şarkıyla senkronlu müzik klipleri oluşturuyor.</p>
+      <div class="wow"><strong>Neden çarpıcı?</strong> Şarkının tamamını bozmadan sadece <em>"nakaratı koro söylesin"</em> diye düzenleme yapılabiliyor. Aynı dönemde dev müzik şirketleriyle telif davaları da hızla büyüyor.</div>
+      <div>
+        <div class="section-label">Videolar (En ilginçten başlayarak)</div>
+        <div class="videos">
+          <a class="vid-link" href="https://www.youtube.com/watch?v=5zFY3KkmSiE" target="_blank" rel="noopener noreferrer">
+            <span class="play-icon">▶</span>
+            <span class="vid-text">Suno Visuals: Create Videos for Your Music<span class="vid-sub">Suno Music · Resmî Kanal</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a class="web-link" href="https://suno.com/visuals" target="_blank" rel="noopener noreferrer"><span class="live-pill">GİRİŞSİZ</span> Örnek Klipleri İzle ↗</a>
+        <a class="web-link" href="https://suno.com" target="_blank" rel="noopener noreferrer">Suno Ana Sayfa ↗</a>
+      </div>
+    </article>
+
+    <!-- 5. DIGIT 5 -->
+    <article class="card" data-cat="robot">
+      <div class="card-top">
+        <div class="left-meta">
+          <span class="num">05</span>
+          <span class="cat">🤖 İnsansı Robot</span>
+        </div>
+        <span class="date">15 Eylül 2026</span>
+      </div>
+      <div class="title-block">
+        <h2>Digit 5</h2>
+        <div class="org">Agility Robotics</div>
+      </div>
+      <p class="desc">1,81 m boyunda, 23 kg yük taşıyabilen 5. nesil endüstriyel insansı robot. Geleneksel fabrika robotlarının aksine güvenlik kafesi olmadan insanlarla aynı alanda yan yana çalışmak üzere tasarlandı.</p>
+      <div class="wow"><strong>Neden çarpıcı?</strong> Akıllı telefonlardan hızlı şarj oluyor: <strong>9 dakikalık şarjla 90 dakika</strong> çalışıyor. Bir insan fazla yaklaşırsa yapay zekâsıyla algılayıp otonom olarak yere çömeliyor ve motorlarını kapatıyor.</div>
+      <div>
+        <div class="section-label">Videolar (En ilginçten başlayarak)</div>
+        <div class="videos">
+          <a class="vid-link" href="https://www.youtube.com/watch?v=oyq9BOwK5XI" target="_blank" rel="noopener noreferrer">
+            <span class="play-icon">▶</span>
+            <span class="vid-text">Introducing Digit 5<span class="vid-sub">Agility Robotics · Resmî Tanıtım</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a class="web-link" href="https://www.agilityrobotics.com/solutions/digit-5" target="_blank" rel="noopener noreferrer">Digit 5 Resmî Sayfası ↗</a>
+      </div>
+    </article>
+
+    <!-- 6. KYBER GALAXY -->
+    <article class="card" data-cat="robot">
+      <div class="card-top">
+        <div class="left-meta">
+          <span class="num">06</span>
+          <span class="cat">🛰️ Uzay &amp; Donanım</span>
+        </div>
+        <span class="date">1 Aralık 2026</span>
+      </div>
+      <div class="title-block">
+        <h2>Kyber Galaxy</h2>
+        <div class="org">NVIDIA &amp; SpaceX</div>
+      </div>
+      <p class="desc">Veri merkezlerinin Dünya'daki dev elektrik ve su tüketimini aşmak için SpaceX'in %100 güneş enerjili <em>Starmind</em> uydularına yerleştirilecek, radyasyona dayanıklı 500 kg'lık yörünge içi yapay zekâ süper bilgisayarı.</p>
+      <div class="wow"><strong>Neden çarpıcı?</strong> İçinde 72 Rubin GPU ve 36 Vera CPU barındırıyor; ürettiği yüksek ısıyı su yerine açılır radyatörlerle doğrudan <strong>uzay boşluğuna</strong> yayarak soğutuyor. İlk fırlatmalar 2027'de.</div>
+      <div>
+        <div class="section-label">Videolar (En ilginçten başlayarak)</div>
+        <div class="videos">
+          <a class="vid-link" href="https://www.youtube.com/watch?v=PPIliziRGMc" target="_blank" rel="noopener noreferrer">
+            <span class="play-icon">▶</span>
+            <span class="vid-text">Nvidia and SpaceX Just Built a Supercomputer for Satellites<span class="vid-sub">Chase the Space · İngilizce</span></span>
+          </a>
+          <a class="vid-link secondary" href="https://www.youtube.com/shorts/5ZVHkiRiek4" target="_blank" rel="noopener noreferrer">
+            <span class="play-icon">▶</span>
+            <span class="vid-text">Supercomputer in Orbit: Kyber Galaxy Explained (60 sn)<span class="vid-sub">Space Ecstasy · YouTube Shorts</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a class="web-link" href="https://blogs.nvidia.com/blog/ian-buck-gtc-dc-2026-infrastructure-orbit/" target="_blank" rel="noopener noreferrer">NVIDIA Resmî Blog ↗</a>
+      </div>
+    </article>
+
+    <!-- 7. WEATHERNEXT CYCLONES -->
+    <article class="card" data-cat="bilim">
+      <div class="card-top">
+        <div class="left-meta">
+          <span class="num">07</span>
+          <span class="cat">🌪️ İklim &amp; Doğa</span>
+        </div>
+        <span class="date">6 Ağustos 2026</span>
+      </div>
+      <div class="title-block">
+        <h2>WeatherNext Cyclones</h2>
+        <div class="org">Google DeepMind &amp; Google Research</div>
+      </div>
+      <p class="desc">Tropikal kasırgaların rotasını, şiddetini ve rüzgâr yapısını dakikalar içinde binlerce senaryoyla tahmin eden yapay zekâ modeli. <em>Weather Lab</em> haritası üzerinden canlı olarak incelenebiliyor.</p>
+      <div class="wow"><strong>Neden çarpıcı?</strong> 3 gün sonrasına dair tahminleri, eski fizik tabanlı süper bilgisayar modellerinin 2 günlük tahminleri kadar isabetli; afet tahliyeleri için insanlara fazladan <strong>tam 1 gün</strong> kazandırıyor.</div>
+      <div>
+        <div class="section-label">Videolar (En ilginçten başlayarak)</div>
+        <div class="videos">
+          <a class="vid-link" href="https://www.youtube.com/watch?v=wd5ZZV8if54" target="_blank" rel="noopener noreferrer">
+            <span class="play-icon">▶</span>
+            <span class="vid-text">Predicting a historic storm earlier with WeatherNext<span class="vid-sub">Google DeepMind · Resmî Video</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a class="web-link" href="https://weatherlab.withgoogle.com/" target="_blank" rel="noopener noreferrer"><span class="live-pill">CANLI</span> Weather Lab Haritası ↗</a>
+        <a class="web-link" href="https://deepmind.google/blog/weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones/" target="_blank" rel="noopener noreferrer">DeepMind Blog ↗</a>
+      </div>
+    </article>
+
+    <!-- 8. ALPHAGENOME ATLAS -->
+    <article class="card" data-cat="biyo">
+      <div class="card-top">
+        <div class="left-meta">
+          <span class="num">08</span>
+          <span class="cat">🧬 Genetik</span>
+        </div>
+        <span class="date">8 Eylül 2026</span>
+      </div>
+      <div class="title-block">
+        <h2>AlphaGenome Atlas</h2>
+        <div class="org">Google DeepMind</div>
+      </div>
+      <p class="desc">İnsan DNA'sında meydana gelebilecek olası <strong>9 milyar tek harflik mutasyonun tamamının</strong> hücreler üzerindeki etkisini önceden hesaplayıp haritalayan 1 petabaytlık dev veri tabanı.</p>
+      <div class="wow"><strong>Neden çarpıcı?</strong> Biyoloji dersinde gördüğünüz tek harflik DNA değişimlerinin nadir hastalıklara yol açıp açmayacağını saniyeler içinde puanlayarak doktor ve araştırmacılara yol gösteriyor.</div>
+      <div>
+        <div class="section-label">Videolar (En ilginçten başlayarak)</div>
+        <div class="videos">
+          <a class="vid-link" href="https://www.youtube.com/watch?v=U0aToL5C-bQ" target="_blank" rel="noopener noreferrer">
+            <span class="play-icon">▶</span>
+            <span class="vid-text">AlphaGenome Atlas: Understanding the human genome<span class="vid-sub">Google DeepMind · Resmî Video</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a class="web-link" href="https://alphagenome.google/atlas" target="_blank" rel="noopener noreferrer">AlphaGenome Atlas Portalı ↗</a>
+      </div>
+    </article>
+
+    <!-- 9. RIEMANN HIPOTEZI -->
+    <article class="card" data-cat="bilim">
+      <div class="card-top">
+        <div class="left-meta">
+          <span class="num">09</span>
+          <span class="cat">📐 Matematik</span>
+        </div>
+        <span class="date">20 Kasım 2026</span>
+      </div>
+      <div class="title-block">
+        <h2>Riemann Hipotezi'nin YZ İspatı</h2>
+        <div class="org">Levent Alpöge &amp; Claude (Anthropic / Lean 4)</div>
+      </div>
+      <p class="desc">Asal sayıların dağılımıyla ilgili 1859'dan beri çözülemeyen 1 milyon dolarlık Milenyum problemi, Türk kökenli matematikçi Levent Alpöge ve Claude işbirliğiyle 17 milyon satırlık <strong>Lean 4</strong> koduyla ispatlandı.</p>
+      <div class="wow"><strong>Neden çarpıcı?</strong> Bilgisayar denetleyicisi (Lean) ispatın hatasız olduğunu onayladı ama ispat o kadar devasa ki <strong>hiçbir insan tamamını tek başına okuyup anlayamıyor</strong> — bilim dünyasında yeni bir dönem tartışılıyor.</div>
+      <div>
+        <div class="section-label">Videolar</div>
+        <div class="videos">
+          <a class="vid-link secondary" href="https://www.youtube.com/results?search_query=Riemann+Hypothesis+Levent+Alpoge+Claude+Lean" target="_blank" rel="noopener noreferrer">
+            <span class="play-icon">▶</span>
+            <span class="vid-text">YouTube'da Güncel Analiz ve Tepki Videoları<span class="vid-sub">YouTube Arama · İngilizce</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="card-foot">
+        <a class="web-link" href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener noreferrer">Lean Onay Açıklaması ↗</a>
+        <a class="web-link" href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener noreferrer">Alpöge'nin Notu (PDF) ↗</a>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<footer>Hazırlayan: Prof. Dr. Hüseyin Özçınar · Bahçeşehir Koleji Denizli Kampüsü · Aralık 2026</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.card');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      cards.forEach(card => {
+        if (filter === 'all' || card.dataset.cat === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
