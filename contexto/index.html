@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contexto Türkçe · Oyun Rehberi (9–10. Sınıf Yapay Zekâ)</title>
+<style>
+  :root {
+    --navy: #18324a;
+    --navy-dark: #102336;
+    --teal: #2f6b67;
+    --teal-soft: #e6f2f1;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --amber: #f59e0b;
+    --amber-soft: #fef3c7;
+    --bg: #f3f6f9;
+    --card: #ffffff;
+    --text: #1e242b;
+    --muted: #5a6672;
+    --border: #d8e0e7;
+    --green: #15803d;
+    --green-soft: #dcfce7;
+    --orange: #c2410c;
+    --orange-soft: #ffedd5;
+    --red: #b91c1c;
+    --red-soft: #fee2e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15.5px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #234968 100%);
+    color: #fff;
+    padding: 22px 20px 26px;
+  }
+  .in { max-width: 980px; margin: 0 auto; }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .school { font-size: 13px; color: #cfe0ec; font-weight: 500; }
+  .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .nav-link {
+    color: #cfe0ec;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.1);
+    transition: background .15s;
+  }
+  .nav-link:hover { background: rgba(255,255,255,0.22); color: #fff; }
+  .nav-link.active { background: var(--amber); color: #111827; font-weight: 800; }
+  .kicker {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.2);
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    color: #fde68a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 3.5vw, 33px);
+    letter-spacing: -0.02em;
+  }
+  header p {
+    margin: 0 0 18px;
+    color: #d7e5f0;
+    max-width: 740px;
+    font-size: 15.5px;
+  }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .play-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--amber);
+    color: #111827;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 11px 20px;
+    border-radius: 11px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: transform .15s, filter .15s;
+  }
+  .play-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  .sec-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.28);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    transition: background .15s;
+  }
+  .sec-btn:hover { background: rgba(255,255,255,0.22); }
+
+  main { max-width: 980px; margin: 22px auto 40px; padding: 0 16px; }
+  .section {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 15px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.03);
+  }
+  .section h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .section p { margin: 0 0 12px; }
+  .section p:last-child { margin-bottom: 0; }
+
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 12px;
+  }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+
+  .mini-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 17px;
+  }
+  .mini-card h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    color: var(--navy);
+  }
+  .mini-card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+  .compare-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (max-width: 680px) { .compare-box { grid-template-columns: 1fr; } }
+  .cmp {
+    padding: 14px 16px;
+    border-radius: 11px;
+    font-size: 14.5px;
+  }
+  .cmp.bad { background: var(--red-soft); border: 1px solid #fca5a5; color: #7f1d1d; }
+  .cmp.good { background: var(--green-soft); border: 1px solid #86efac; color: #14532d; }
+  .cmp strong { display: block; margin-bottom: 4px; font-size: 15px; }
+
+  .rank-bars { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+  .rbar {
+    position: relative;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 14.5px;
+  }
+  .rbar .fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    z-index: 0;
+    opacity: 0.28;
+  }
+  .rbar span { position: relative; z-index: 1; }
+  .rbar .num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 3px 9px;
+    border-radius: 7px;
+    font-size: 13.5px;
+  }
+  .r-win { border-color: #16a34a; background: #f0fdf4; }
+  .r-win .fill { width: 100%; background: #22c55e; }
+  .r-win .num { background: #15803d; color: #fff; }
+  .r-green .fill { width: 82%; background: #22c55e; }
+  .r-green .num { background: var(--green-soft); color: var(--green); }
+  .r-orange .fill { width: 52%; background: #f97316; }
+  .r-orange .num { background: var(--orange-soft); color: var(--orange); }
+  .r-red .fill { width: 24%; background: #ef4444; }
+  .r-red .num { background: var(--red-soft); color: var(--red); }
+  .r-far .fill { width: 8%; background: #94a3b8; }
+  .r-far .num { background: #e2e8f0; color: #334155; }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (max-width: 820px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 500px) { .steps { grid-template-columns: 1fr; } }
+  .step {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 15px;
+  }
+  .step-num {
+    display: inline-flex;
+    width: 27px; height: 27px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13.5px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+  .step h4 { margin: 0 0 5px; font-size: 15px; color: var(--navy); }
+  .step p { margin: 0; font-size: 13.8px; color: var(--muted); }
+
+  .info-callout {
+    background: var(--blue-soft);
+    border-left: 5px solid var(--blue);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 14px;
+    font-size: 14.5px;
+  }
+
+  .task-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .prog-pill {
+    background: var(--teal-soft);
+    color: var(--teal);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .checklist { display: flex; flex-direction: column; gap: 9px; }
+  .chk-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: #fffbeb;
+    border: 1.5px solid #fcd34d;
+    border-radius: 11px;
+    padding: 12px 15px;
+    cursor: pointer;
+    transition: all .15s;
+    user-select: none;
+  }
+  .chk-item:hover { border-color: var(--amber); }
+  .chk-item.done {
+    background: #f0fdf4;
+    border-color: #86efac;
+  }
+  .chk-box {
+    width: 23px; height: 23px;
+    border-radius: 6px;
+    border: 2px solid #d97706;
+    background: #fff;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 14px;
+    color: transparent;
+    margin-top: 1px;
+  }
+  .chk-item.done .chk-box {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #fff;
+  }
+  .chk-text strong { display: block; color: var(--navy); font-size: 15px; margin-bottom: 2px; }
+  .chk-text span { color: var(--muted); font-size: 14px; }
+
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .pager a {
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--navy);
+    background: #fff;
+    border: 1.5px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 11px;
+    transition: all .15s;
+  }
+  .pager a:hover { border-color: var(--teal); color: var(--teal); }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 10px 0 34px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <div class="top-row">
+      <div class="school">Bahçeşehir Koleji · Denizli Kampüsü</div>
+      <nav class="nav-pills">
+        <a class="nav-link" href="../">← Ana Sayfa</a>
+        <a class="nav-link active" href="../contexto/">1. Contexto</a>
+        <a class="nav-link" href="../otonom-araclar/">2. Otonom Araçlar</a>
+        <a class="nav-link" href="../gandalf/">3. Gandalf</a>
+      </nav>
+    </div>
+    <span class="kicker">OYUN REHBERİ 1 / 3 · KELİME VEKTÖRLERİ VE ANLAM UZAYI</span>
+    <h1>🎯 Contexto Türkçe: Yapay Zekâ Anlamı Nasıl Ölçer?</h1>
+    <p>Harfleri unut! Bu oyunda gizli kelimeyi bulmak için yapay zekânın kelimeler arasında kurduğu görünmez anlam haritasında (vektör uzayında) sıcak-soğuk takibi yapacaksın.</p>
+    <div class="hero-actions">
+      <a class="play-btn" href="https://contexto.com.tr/" target="_blank" rel="noopener noreferrer">▶ Contexto Türkçe'yi Aç ↗</a>
+      <a class="sec-btn" href="https://contexto.me/" target="_blank" rel="noopener noreferrer">İngilizce Sürüm (contexto.me) ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="section">
+    <h2>🧭 Oyunun Amacı Ne?</h2>
+    <p>Bilgisayar her oyunda gizli bir Türkçe kelime seçer (bu kelimenin sıra numarası <strong>1</strong>'dir). Senin amacın, aklına gelen kelimeleri tahmin kutusuna yazarak ve yapay zekânın verdiği <strong>anlamsal yakınlık sırasına</strong> bakarak gizli kelimeye en az tahminde ulaşmaktır.</p>
+    <p>Wordle veya Adam Asmaca'nın aksine bu oyunda <strong>harf benzerliğinin hiçbir önemi yoktur</strong>; yalnızca iki kelimenin gerçek hayattaki metinlerde ne kadar benzer konularda ve bağlamlarda geçtiği önemlidir.</p>
+
+    <div class="compare-box">
+      <div class="cmp bad">
+        <strong>❌ Harf Benzerliği İşe Yaramaz</strong>
+        Gizli kelime <strong>"ELMA"</strong> olsun. Sen <strong>"ELMAS"</strong> yazarsan sadece 1 harf farklı olmasına rağmen sıra <strong>#8.400</strong> (çok uzak) çıkar; çünkü kuyumculukla meyvenin bağlamı tamamen ayrıdır.
+      </div>
+      <div class="cmp good">
+        <strong>✅ Anlam ve Bağlam Yakınlığı Kazandırır</strong>
+        Gizli kelime <strong>"ELMA"</strong> iken <strong>"ARMUT"</strong>, <strong>"MEYVE"</strong> veya <strong>"AĞAÇ"</strong> yazarsan harfleri hiç benzemese bile sıra <strong>#5 – #40</strong> (çok yakın) çıkar!
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🖥️ Sayfada Neler Var? (Ekran ve Renk Rehberi)</h2>
+    <p>Siteyi açtığında karşına çıkan modların ve tahmin yaptığında gördüğün renkli sıra çubuklarının anlamı şöyledir:</p>
+
+    <div class="grid2">
+      <div class="mini-card">
+        <h3>📅 Günün Oyunu</h3>
+        <p>Her gün tüm oyuncular için aynı olan tek bir gizli kelime vardır. Sınıfta arkadaşlarınla <em>"Günün kelimesini kim daha az tahminde bulacak?"</em> yarışı yapmak için bu modu seç.</p>
+      </div>
+      <div class="mini-card">
+        <h3>♾️ Sonsuz Mod ve Geçmiş Oyunlar</h3>
+        <p><strong>Sonsuz Mod (∞)</strong> 1.412 kelimelik havuzdan sınırsız rastgele bulmaca açar. <strong>Geçmiş Oyunlar</strong> takviminden ise önceki günlerin kelimelerini çözebilirsin.</p>
+      </div>
+    </div>
+
+    <div class="rank-bars">
+      <div class="rbar r-win">
+        <div class="fill"></div>
+        <span>🏆 Gizli Kelime! (Oyunu kazandın)</span>
+        <span class="num">Sıra: 1</span>
+      </div>
+      <div class="rbar r-green">
+        <div class="fill"></div>
+        <span>🟢 Çok Yakın — Doğru konunun tam içindesin, eş ve yakın kavramları dene</span>
+        <span class="num">2 – 300</span>
+      </div>
+      <div class="rbar r-orange">
+        <div class="fill"></div>
+        <span>🟠 Yakın — Genel temayı yakaladın, şimdi alanı daraltmalısın</span>
+        <span class="num">300 – 1.500</span>
+      </div>
+      <div class="rbar r-red">
+        <div class="fill"></div>
+        <span>🔴 Uzak — Dolaylı bir ilişki var ama ana konudan uzaksın</span>
+        <span class="num">1.500 – 5.000</span>
+      </div>
+      <div class="rbar r-far">
+        <div class="fill"></div>
+        <span>⚪ Çok Uzak — Tamamen farklı bir kategoriye geçip yeni alan dene</span>
+        <span class="num">5.000+</span>
+      </div>
+    </div>
+
+    <div class="info-callout">
+      <strong>💡 Takılırsan ne yapacaksın?</strong> Oyun ekranının sağ üstündeki menü simgesinden <strong>İpucu Al</strong> seçeneğine tıklarsan sistem sana o ana kadar bulduğun en yakın kelimeden daha üst sırada yer alan bir kelimeyi otomatik açar.
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🕹️ Adım Adım Nasıl Oynanır? ("Çapa" Taktiği)</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>5 Geniş Çapa At</h4>
+        <p>Oyuna birbirinden tamamen farklı 5 temel kavramla başla: örneğin <em>insan, doğa, yemek, teknoloji, okul</em>.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>En Düşük Sayıyı Seç</h4>
+        <p>Listen otomatik olarak en küçük sayı en üstte duracak şekilde sıralanır. En üstteki kelime senin pusulandır.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Konuyu Daralt</h4>
+        <p>Örneğin <em>teknoloji</em> #600 çıktıysa hemen <em>bilgisayar, telefon, internet, yazılım, ekran</em> gibi alt dalları yokla.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Yeşilde Nokta Atışı Yap</h4>
+        <p>Sayı 100'ün altına (yeşile) indiğinde o kavramın parçalarını, türlerini veya zıt/eş anlamlılarını deneyerek <strong>#1</strong>'i bul!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="task-head">
+      <h2 style="margin:0">🧪 Sayfada Neler Yapabilirsin? (4 Deney Görevi)</h2>
+      <span class="prog-pill" id="prog">0 / 4 Tamamlandı</span>
+    </div>
+    <p style="margin-bottom:12px;color:var(--muted);font-size:14.5px">Oynarken aşağıdaki 4 deneyi bizzat dene ve tamamladıklarının üzerine tıklayarak işaretle:</p>
+
+    <div class="checklist" id="tasks">
+      <div class="chk-item" data-id="ctx1">
+        <div class="chk-box">✓</div>
+        <div class="chk-text">
+          <strong>1. Çapa Taktiğini Test Et</strong>
+          <span>Yeni bir oyunda ilk 5 tahmininde 5 ayrı dünyadan kelime yaz (<em>hayvan, eşya, duygu, şehir, bilim</em>) ve tek seferde 1.500'ün altına inmeyi dene.</span>
+        </div>
+      </div>
+      <div class="chk-item" data-id="ctx2">
+        <div class="chk-box">✓</div>
+        <div class="chk-text">
+          <strong>2. "Zıt Anlamlılar Neden Yakın?" Sürprizini Yakala</strong>
+          <span>Yeşil veya turuncu bulduğun bir sıfatın ya da kavramın tam zıt anlamlısını yaz (örneğin <em>sıcak → soğuk</em>, <em>gece → gündüz</em>, <em>zengin → fakir</em>). Zıt kelimelerin bile çok yakın sırada çıktığını gör!</span>
+        </div>
+      </div>
+      <div class="chk-item" data-id="ctx3">
+        <div class="chk-box">✓</div>
+        <div class="chk-text">
+          <strong>3. Harf Tuzağı Deneyi Yap</strong>
+          <span>İlk 300'e giren bir kelimeye yazılış olarak çok benzeyen ama anlamı bambaşka bir kelime yaz (<em>kale → kalem</em> veya <em>yaz → kaz</em>) ve sıranın nasıl binlerce geriye düştüğünü gözlemle.</span>
+        </div>
+      </div>
+      <div class="chk-item" data-id="ctx4">
+        <div class="chk-box">✓</div>
+        <div class="chk-text">
+          <strong>4. Günün Oyunu'nu İpucu Almadan 30 Tahminde Çöz</strong>
+          <span>Hiç ipucu butonu kullanmadan sınıf arkadaşlarınla aynı Günün Oyunu kelimesini en az tahminde bulmak için yarış.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🧠 Arka Plandaki Yapay Zekâ Sırrı: Kelime Vektörleri (Embeddings)</h2>
+    <p>Bilgisayarlar kelimelerin sözlük anlamını insanlar gibi "hissetmez". Bunun yerine milyarlarca cümleyi okurken her kelimeye yüzlerce sayıdan oluşan bir <strong>koordinat listesi (vektör)</strong> verir. Birbiriyle benzer cümlelerde geçen kelimeler (örneğin <em>doktor, hastane, ilaç, hemşire</em> — hatta aynı cümlede sıkça karşılaştırılan <em>sıcak</em> ve <em>soğuk</em>) bu çok boyutlu uzayda birbirine çok yakın noktalara yerleşir.</p>
+    <p>Sen tahmin yazdığında Contexto, yazdığın kelimenin koordinatı ile gizli kelimenin koordinatı arasındaki <strong>geometrik açıyı (kosinüs benzerliğini)</strong> ölçer. ChatGPT ve Gemini gibi büyük dil modellerinin kelimeler arasındaki anlam ilişkisini kurmasının ilk basamağı tam olarak bu sayısal haritadır!</p>
+  </section>
+
+  <div class="pager">
+    <a href="../">← Ders Ana Sayfası</a>
+    <a href="../otonom-araclar/">Sonraki Oyun: 2. Otonom Araçlar →</a>
+  </div>
+
+</main>
+
+<footer>Hazırlayan: Prof. Dr. Hüseyin Özçınar · Bahçeşehir Koleji Denizli Kampüsü</footer>
+
+<script>
+  const STORAGE_KEY = 'yz_rehber_contexto_v1';
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  const items = document.querySelectorAll('.chk-item');
+  const prog = document.getElementById('prog');
+
+  function render() {
+    let doneCount = 0;
+    items.forEach(el => {
+      const id = el.dataset.id;
+      if (saved[id]) {
+        el.classList.add('done');
+        doneCount++;
+      } else {
+        el.classList.remove('done');
+      }
+    });
+    prog.textContent = doneCount + ' / ' + items.length + ' Tamamlandı';
+  }
+
+  items.forEach(el => {
+    el.addEventListener('click', () => {
+      const id = el.dataset.id;
+      saved[id] = !saved[id];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      render();
+    });
+  });
+
+  render();
+</script>
+
+</body>
+</html>

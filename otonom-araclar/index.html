@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Otonom Araçlar (QuackGames) · Oyun Rehberi (9–10. Sınıf Yapay Zekâ)</title>
+<style>
+  :root {
+    --navy: #18324a;
+    --navy-dark: #102336;
+    --teal: #2f6b67;
+    --teal-soft: #e6f2f1;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --amber: #f59e0b;
+    --amber-soft: #fef3c7;
+    --bg: #f3f6f9;
+    --card: #ffffff;
+    --text: #1e242b;
+    --muted: #5a6672;
+    --border: #d8e0e7;
+    --green: #15803d;
+    --green-soft: #dcfce7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15.5px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #234968 100%);
+    color: #fff;
+    padding: 22px 20px 26px;
+  }
+  .in { max-width: 980px; margin: 0 auto; }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .school { font-size: 13px; color: #cfe0ec; font-weight: 500; }
+  .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .nav-link {
+    color: #cfe0ec;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.1);
+    transition: background .15s;
+  }
+  .nav-link:hover { background: rgba(255,255,255,0.22); color: #fff; }
+  .nav-link.active { background: var(--amber); color: #111827; font-weight: 800; }
+  .kicker {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.2);
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    color: #fde68a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 3.5vw, 33px);
+    letter-spacing: -0.02em;
+  }
+  header p {
+    margin: 0 0 18px;
+    color: #d7e5f0;
+    max-width: 760px;
+    font-size: 15.5px;
+  }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .play-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--amber);
+    color: #111827;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 11px 20px;
+    border-radius: 11px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: transform .15s, filter .15s;
+  }
+  .play-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+  main { max-width: 980px; margin: 22px auto 40px; padding: 0 16px; }
+  .section {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 15px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.03);
+  }
+  .section h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .section p { margin: 0 0 12px; }
+  .section p:last-child { margin-bottom: 0; }
+
+  .ui-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    margin-top: 12px;
+  }
+  @media (max-width: 780px) { .ui-grid { grid-template-columns: 1fr; } }
+
+  .ui-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 17px;
+  }
+  .ui-box h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .term-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 14.2px;
+  }
+  .term-list li { line-height: 1.48; color: var(--muted); }
+  .en-tag {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 1px 7px;
+    border-radius: 6px;
+    margin-right: 4px;
+  }
+  .en-tag.hl { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; }
+
+  .brain-legend {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding: 13px 16px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    font-size: 14.3px;
+  }
+  .dot-pos {
+    display: inline-block;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: #f97316;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+  .dot-neg {
+    display: inline-block;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: #2563eb;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (max-width: 820px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 500px) { .steps { grid-template-columns: 1fr; } }
+  .step {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 15px;
+  }
+  .step-num {
+    display: inline-flex;
+    width: 27px; height: 27px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13.5px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+  .step h4 { margin: 0 0 5px; font-size: 15px; color: var(--navy); }
+  .step p { margin: 0; font-size: 13.8px; color: var(--muted); }
+
+  .info-callout {
+    background: var(--blue-soft);
+    border-left: 5px solid var(--blue);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 14px;
+    font-size: 14.5px;
+  }
+
+  .task-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .prog-pill {
+    background: var(--teal-soft);
+    color: var(--teal);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .checklist { display: flex; flex-direction: column; gap: 9px; }
+  .chk-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: #fffbeb;
+    border: 1.5px solid #fcd34d;
+    border-radius: 11px;
+    padding: 12px 15px;
+    cursor: pointer;
+    transition: all .15s;
+    user-select: none;
+  }
+  .chk-item:hover { border-color: var(--amber); }
+  .chk-item.done { background: #f0fdf4; border-color: #86efac; }
+  .chk-box {
+    width: 23px; height: 23px;
+    border-radius: 6px;
+    border: 2px solid #d97706;
+    background: #fff;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 14px;
+    color: transparent;
+    margin-top: 1px;
+  }
+  .chk-item.done .chk-box { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .chk-text strong { display: block; color: var(--navy); font-size: 15px; margin-bottom: 2px; }
+  .chk-text span { color: var(--muted); font-size: 14px; }
+
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .pager a {
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--navy);
+    background: #fff;
+    border: 1.5px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 11px;
+    transition: all .15s;
+  }
+  .pager a:hover { border-color: var(--teal); color: var(--teal); }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 10px 0 34px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <div class="top-row">
+      <div class="school">Bahçeşehir Koleji · Denizli Kampüsü</div>
+      <nav class="nav-pills">
+        <a class="nav-link" href="../">← Ana Sayfa</a>
+        <a class="nav-link" href="../contexto/">1. Contexto</a>
+        <a class="nav-link active" href="../otonom-araclar/">2. Otonom Araçlar</a>
+        <a class="nav-link" href="../gandalf/">3. Gandalf</a>
+      </nav>
+    </div>
+    <span class="kicker">OYUN REHBERİ 2 / 3 · SİNİR AĞLARI VE NÖROEVRİM</span>
+    <h1>🏎️ Otonom Araçlar: Düşe Kalka Öğrenen Sinir Ağları</h1>
+    <p>Hiçbirine "virajda direksiyonu kır" diye tek satır kod yazılmamış 60 küçük araba... Kendi pistini çiz, sensörlerini ve beyin katmanlarını ayarla, nesiller ilerledikçe sıfırdan ustalaşmalarını yönet!</p>
+    <div class="hero-actions">
+      <a class="play-btn" href="https://www.quackgames.net/ai-lab/cars" target="_blank" rel="noopener noreferrer">▶ Otonom Araçlar Laboratuvarını Aç ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="section">
+    <h2>🧭 Oyunun Amacı Ne?</h2>
+    <p>Simülasyon başladığında pistte <strong>60 adet yapay zekâ arabası</strong> doğar. İlk nesilde (<strong>Generation 1</strong>) hepsinin sinir ağındaki bağlantılar tamamen rastgeledir; bu yüzden birkaç metre gidip hemen duvara çarparlar.</p>
+    <p>Ancak her turun sonunda pistte <strong>en uzağa gitmeyi başaran en iyi araçlar seçilir</strong>, onların beyin ağırlıkları küçük rastgele değişikliklerle (<strong>mutasyon</strong>) bir sonraki neslin yavrularına aktarılır. Senin amacın; hız, pist, sensör ve sinir ağı ayarlarıyla oynayarak araçların pisti <strong>%100</strong> tamamlamasını sağlamak ve bir sinir ağının hangi koşullarda hızlı öğrenip hangi koşullarda çuvalladığını keşfetmektir.</p>
+  </section>
+
+  <section class="section">
+    <h2>🖥️ Sayfada Neler Var? (İngilizce Ekranın Türkçe Haritası)</h2>
+    <p>Sayfa İngilizce olduğu için ekrandaki tüm butonların ve kaydırıcıların tam karşılıklarını buradan takip edebilirsin:</p>
+
+    <div class="ui-grid">
+      <div class="ui-box">
+        <h3>📊 Üst Sayaçlar ve Hız Tuşları</h3>
+        <ul class="term-list">
+          <li><span class="en-tag">Generation</span> Kaçıncı kuşak sürücülerin yarıştığı.</li>
+          <li><span class="en-tag">Driving (0/60)</span> O an hâlâ çarpmadan yolda giden araç sayısı.</li>
+          <li><span class="en-tag">Best (%)</span> Lider aracın pistin yüzde kaçını bitirdiği (<strong>100%</strong> = tam tur!).</li>
+          <li><span class="en-tag">❚❚ Pause</span> Simülasyonu durdurur (klavyeden <strong>Boşluk / Space</strong> tuşu da çalışır).</li>
+          <li><span class="en-tag hl">1× · 4× · 16× · Max</span> Zamanı 4 kat, 16 kat veya en yüksek hızda ileri sarar.</li>
+          <li><span class="en-tag">Reset</span> Öğrenilen her şeyi silip 1. nesilden sıfırdan başlatır.</li>
+        </ul>
+      </div>
+
+      <div class="ui-box">
+        <h3>🛣️ Pist Seçimi (Track)</h3>
+        <ul class="term-list">
+          <li><span class="en-tag">Duck Pond Oval</span> Başlangıç için yumuşak virajlı oval pist.</li>
+          <li><span class="en-tag">Reed Bends</span> Sağa-sola kıvrımlı orta zorlukta pist.</li>
+          <li><span class="en-tag">Hairpin Hill</span> Çok keskin "U" dönüşleri olan zorlu dağ pisti.</li>
+          <li><span class="en-tag">Downtown Blocks</span> 90 derecelik sert şehir içi sokak köşeleri.</li>
+          <li><span class="en-tag hl">Draw one</span> <strong>Kendi pistini çiz!</strong> Fareyi sürükleyerek istediğin şekli tasarlayabilirsin.</li>
+        </ul>
+      </div>
+
+      <div class="ui-box">
+        <h3>⚙️ Ayarlar Paneli (Settings)</h3>
+        <ul class="term-list">
+          <li><span class="en-tag">Cars per generation</span> Her nesilde yarışan araba sayısı (varsayılan: 60).</li>
+          <li><span class="en-tag">Mutation (15%)</span> Yeni nesilde beyin ağırlıklarının yüzde kaçının rastgele değişeceği.</li>
+          <li><span class="en-tag">Sensors (5)</span> Arabanın önündeki lazer mesafe ölçer sayısı <em>(değiştirince sıfırlanır)</em>.</li>
+          <li><span class="en-tag">Sensor spread (150°)</span> Sensörlerin ne kadar geniş bir görüş açısına yayıldığı.</li>
+          <li><span class="en-tag">Hidden neurons (6)</span> Ara katmandaki yapay nöron sayısı <em>(beyin kapasitesi)</em>.</li>
+          <li><span class="en-tag">Show every car's sensors</span> Tüm araçların mesafe çizgilerini ekranda açar/kapatır.</li>
+        </ul>
+      </div>
+
+      <div class="ui-box">
+        <h3>🧠 Liderin Beyni ve Eğitim Grafiği</h3>
+        <ul class="term-list">
+          <li><span class="en-tag">Brain of the leader</span> O an en önde giden aracın canlı sinir ağı diyagramıdır.</li>
+          <li><span class="en-tag">Training (Best / Average)</span> Nesiller ilerledikçe en iyi aracın ve sürü ortalamasının gelişim grafiği.</li>
+          <li><span class="en-tag">02 Pendulum · 03 Flock</span> Sayfanın en üstündeki sekmelerden ters sarkaç dengeleme ve sürü simülasyonuna da geçebilirsin!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="brain-legend">
+      <div><strong>🧠 Sinir Ağı Çizgileri Ne Anlama Geliyor?</strong></div>
+      <div><span class="dot-pos"></span><strong>Turuncu Çizgiler (+):</strong> Pozitif ağırlık (sensör duvar gördüğünde o yöne tepkiyi artırır).</div>
+      <div><span class="dot-neg"></span><strong>Mavi Çizgiler (−):</strong> Negatif ağırlık (o hareketi baskılar/frenler). Çizgi ne kadar kalınsa etki o kadar güçlüdür!</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🕹️ Adım Adım Nasıl Oynanır?</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>İlk Kazayı İzle (1×)</h4>
+        <p>Sayfayı açtığında 5 saniye normal hızda (<strong>1×</strong>) izle; 1. neslin neden rastgele sağa sola çarptığını gör.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Evrimi Hızlandır (16×)</h4>
+        <p>Hız butonlarından <strong>16×</strong> veya <strong>Max</strong>'e tıkla. <em>Best</em> yüzdesinin %20 → %60 → %100'e tırmanışını takip et.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Ustaları İzle (1×)</h4>
+        <p>Araçlar tam tur dönmeye başladığında hızı tekrar <strong>1×</strong> yap; virajlara girerken liderin beynindeki ışıkların nasıl yandığını incele.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Pist Değiştir veya Çiz!</h4>
+        <p><strong>Önemli sır:</strong> Başka bir piste geçtiğinde veya <strong>Draw one</strong> ile pist çizdiğinde <em>aynı eğitilmiş şoförler</em> yeni piste taşınır!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="task-head">
+      <h2 style="margin:0">🧪 Sayfada Neler Yapabilirsin? (5 Laboratuvar Görevi)</h2>
+      <span class="prog-pill" id="prog">0 / 5 Tamamlandı</span>
+    </div>
+    <p style="margin-bottom:12px;color:var(--muted);font-size:14.5px">Gerçek bir yapay zekâ araştırmacısı gibi aşağıdaki 5 kontrollü deneyi uygula ve tamamladıklarını işaretle:</p>
+
+    <div class="checklist" id="tasks">
+      <div class="chk-item" data-id="car1">
+        <div class="chk-box">✓</div>
+        <div class="chk-text">
+          <strong>1. Kendi Pistini Çiz (Draw one)</strong>
+          <span><em>Draw one</em> butonuna basıp hem sağa hem sola virajı olan kapalı bir pist çiz. Arabaların kaçıncı nesilde (Generation) %100 tam tur attığını not et.</span>
+        </div>
+      </div>
+      <div class="chk-item" data-id="car2">
+        <div class="chk-box">✓</div>
+        <div class="chk-text">
+          <strong>2. "Ezber mi, Öğrenme mi?" (Overfitting) Deneyi</strong>
+          <span>Kolay <em>Duck Pond Oval</em> pistinde %100 ustalaşan sürücüleri hiç <em>Reset</em>'lemeden bir anda zorlu <em>Hairpin Hill</em> pistine geçir! Hep sola dönmeye alışan arabaların sağ virajda nasıl çakıldığını ve kaç nesilde uyum sağladığını gözlemle.</span>
+        </div>
+      </div>
+      <div class="chk-item" data-id="car3">
+        <div class="chk-box">✓</div>
+        <div class="chk-text">
+          <strong>3. Mutasyon Uç Nokta Testi (%0 ve %80)</strong>
+          <span><em>Reset</em>'e basıp <em>Mutation</em> oranını <strong>0%</strong> yap: Neden gelişim tamamen kilitleniyor? Sonra <strong>80%</strong> yap: Neden iyi sürücülerin çocukları bile sürekli bozulup kaza yapıyor?</span>
+        </div>
+      </div>
+      <div class="chk-item" data-id="car4">
+        <div class="chk-box">✓</div>
+        <div class="chk-text">
+          <strong>4. Tek Sensörlü ("At Gözlüklü") Araba Deneyi</strong>
+          <span><em>Sensors</em> kaydırıcısını <strong>1</strong> veya <strong>2</strong>'ye indir. Önünü tek bir çizgiyle gören araba keskin virajları dönebiliyor mu, yoksa yan duvarları göremediği için çarpıyor mu?</span>
+        </div>
+      </div>
+      <div class="chk-item" data-id="car5">
+        <div class="chk-box">✓</div>
+        <div class="chk-text">
+          <strong>5. En Küçük Beyin Rekoru</strong>
+          <span><em>Hidden neurons</em> (gizli nöron) sayısını <strong>2</strong>'ye düşürerek <em>Reed Bends</em> pistini tam tur döndürmeyi dene. Bakalım 2 nöronluk mini bir beyin araba sürmeye yetiyor mu?</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-callout">
+      <strong>💡 Neden Öğretici?</strong> Gerçek otonom araçlar ve robotlar da kameralardan/sensörlerden gelen mesafe sayılarını yapay sinir ağındaki ağırlıklarla (turuncu ve mavi bağlantılarla) çarparak direksiyon açısına dönüştürür. Burada ayarladığın <em>sensör sayısı, gizli nöron kapasitesi ve yeni ortama uyum (genelleme)</em> mühendislerin her gün çözdüğü gerçek problemlerdir.
+    </div>
+  </section>
+
+  <div class="pager">
+    <a href="../contexto/">← Önceki: 1. Contexto Türkçe</a>
+    <a href="../gandalf/">Sonraki Oyun: 3. Gandalf &amp; Agent Breaker →</a>
+  </div>
+
+</main>
+
+<footer>Hazırlayan: Prof. Dr. Hüseyin Özçınar · Bahçeşehir Koleji Denizli Kampüsü</footer>
+
+<script>
+  const STORAGE_KEY = 'yz_rehber_cars_v1';
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  const items = document.querySelectorAll('.chk-item');
+  const prog = document.getElementById('prog');
+
+  function render() {
+    let doneCount = 0;
+    items.forEach(el => {
+      const id = el.dataset.id;
+      if (saved[id]) {
+        el.classList.add('done');
+        doneCount++;
+      } else {
+        el.classList.remove('done');
+      }
+    });
+    prog.textContent = doneCount + ' / ' + items.length + ' Tamamlandı';
+  }
+
+  items.forEach(el => {
+    el.addEventListener('click', () => {
+      const id = el.dataset.id;
+      saved[id] = !saved[id];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      render();
+    });
+  });
+
+  render();
+</script>
+
+</body>
+</html>
