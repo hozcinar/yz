@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contexto Türkçe · Oyun Rehberi (9–10. Sınıf Yapay Zekâ)</title>
+<title>Anlam Pusulası (Kolaylaştırılmış Contexto) · 9–10. Sınıf Yapay Zekâ</title>
 <style>
   :root {
     --navy: #18324a;
@@ -32,22 +32,22 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.6;
+    line-height: 1.55;
     font-size: 15.5px;
   }
   header {
     background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #234968 100%);
     color: #fff;
-    padding: 22px 20px 26px;
+    padding: 20px 20px 24px;
   }
-  .in { max-width: 980px; margin: 0 auto; }
+  .in { max-width: 1100px; margin: 0 auto; }
   .top-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .school { font-size: 13px; color: #cfe0ec; font-weight: 500; }
   .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
@@ -72,58 +72,27 @@
     font-weight: 700;
     padding: 3px 10px;
     border-radius: 999px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     letter-spacing: 0.02em;
   }
   header h1 {
-    margin: 0 0 8px;
-    font-size: clamp(24px, 3.5vw, 33px);
+    margin: 0 0 6px;
+    font-size: clamp(23px, 3.3vw, 31px);
     letter-spacing: -0.02em;
   }
   header p {
-    margin: 0 0 18px;
+    margin: 0;
     color: #d7e5f0;
-    max-width: 740px;
-    font-size: 15.5px;
-  }
-  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-  .play-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--amber);
-    color: #111827;
-    text-decoration: none;
-    font-weight: 800;
+    max-width: 780px;
     font-size: 15px;
-    padding: 11px 20px;
-    border-radius: 11px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    transition: transform .15s, filter .15s;
   }
-  .play-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
-  .sec-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.28);
-    color: #fff;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 13.5px;
-    padding: 10px 15px;
-    border-radius: 10px;
-    transition: background .15s;
-  }
-  .sec-btn:hover { background: rgba(255,255,255,0.22); }
 
-  main { max-width: 980px; margin: 22px auto 40px; padding: 0 16px; }
+  main { max-width: 1100px; margin: 20px auto 40px; padding: 0 16px; }
   .section {
     background: var(--card);
     border: 1.5px solid var(--border);
     border-radius: 15px;
-    padding: 22px 24px;
+    padding: 20px 22px;
     margin-bottom: 18px;
     box-shadow: 0 2px 10px rgba(15,23,42,0.03);
   }
@@ -135,30 +104,348 @@
     align-items: center;
     gap: 9px;
   }
-  .section p { margin: 0 0 12px; }
-  .section p:last-child { margin-bottom: 0; }
 
-  .grid2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-top: 12px;
+  /* GAME CONTROLS BAR */
+  .ctrl-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
   }
-  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
-
-  .mini-card {
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ctrl-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  select.round-sel {
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
     background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 15px 17px;
-  }
-  .mini-card h3 {
-    margin: 0 0 6px;
-    font-size: 16px;
     color: var(--navy);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
   }
-  .mini-card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+  .diff-group {
+    display: inline-flex;
+    background: #f1f5f9;
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .diff-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .15s;
+  }
+  .diff-btn.active[data-diff="easy"] { background: #16a34a; color: #fff; }
+  .diff-btn.active[data-diff="medium"] { background: #d97706; color: #fff; }
+  .diff-btn.active[data-diff="hard"] { background: #dc2626; color: #fff; }
 
+  .act-btn {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 13.2px;
+    padding: 7px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .act-btn:hover:not(:disabled) { border-color: var(--teal); color: var(--teal); background: var(--teal-soft); }
+  .act-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+  .act-btn.hint-btn { border-color: #f59e0b; background: #fffbeb; color: #92400e; }
+  .act-btn.hint-btn:hover:not(:disabled) { background: #fef3c7; }
+  .act-btn.cat-btn { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
+  .act-btn.cat-btn:hover:not(:disabled) { background: #dbeafe; }
+
+  /* CATEGORY BANNER */
+  .cat-banner {
+    display: none;
+    background: linear-gradient(90deg, #eff6ff, #f8fafc);
+    border: 1.5px solid #93c5fd;
+    color: #1e3a8a;
+    padding: 9px 14px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 14.3px;
+    font-weight: 600;
+  }
+  .cat-banner.show { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  /* GAME 2-COLUMN LAYOUT */
+  .game-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 880px) { .game-grid { grid-template-columns: 1fr; } }
+
+  /* INPUT & QUICK ANCHORS */
+  .guess-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .guess-input {
+    flex: 1;
+    padding: 12px 15px;
+    border-radius: 11px;
+    border: 2px solid var(--border);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    font-family: inherit;
+    outline: none;
+    transition: border-color .15s;
+  }
+  .guess-input:focus { border-color: var(--teal); }
+  .guess-submit {
+    border: none;
+    background: var(--teal);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 0 20px;
+    border-radius: 11px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: filter .15s, transform .15s;
+  }
+  .guess-submit:hover { filter: brightness(1.07); transform: translateY(-1px); }
+
+  .quick-anchors {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    font-size: 12.8px;
+    color: var(--muted);
+  }
+  .q-chip {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--navy);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .15s;
+  }
+  .q-chip:hover { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+  .q-chip.used { opacity: 0.4; pointer-events: none; }
+
+  .status-msg {
+    min-height: 22px;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .status-msg.err { color: var(--red); }
+  .status-msg.info { color: var(--blue); }
+  .status-msg.ok { color: var(--green); }
+
+  .stats-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+    padding: 0 2px;
+  }
+
+  /* GUESS ROWS */
+  .guess-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-height: 410px;
+    overflow-y: auto;
+    padding-right: 3px;
+  }
+  .g-row {
+    position: relative;
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 9px 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 700;
+    transition: transform .12s;
+  }
+  .g-row.latest {
+    border-width: 2px;
+    border-color: var(--navy);
+    box-shadow: 0 2px 8px rgba(24,50,74,0.12);
+  }
+  .g-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    z-index: 0;
+    opacity: 0.25;
+    transition: width .35s ease;
+  }
+  .g-left, .g-right {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .g-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(15,23,42,0.08);
+    color: #334155;
+  }
+  .g-sim {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .g-rank {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13.5px;
+    padding: 3px 9px;
+    border-radius: 7px;
+    min-width: 58px;
+    text-align: right;
+  }
+  .tier-win { border-color: #16a34a !important; background: #f0fdf4; }
+  .tier-win .g-fill { background: #22c55e; }
+  .tier-win .g-rank { background: #15803d; color: #fff; }
+  .tier-hot .g-fill { background: #22c55e; }
+  .tier-hot .g-rank { background: var(--green-soft); color: var(--green); }
+  .tier-warm .g-fill { background: #f97316; }
+  .tier-warm .g-rank { background: var(--orange-soft); color: var(--orange); }
+  .tier-cool .g-fill { background: #ef4444; }
+  .tier-cool .g-rank { background: var(--red-soft); color: var(--red); }
+  .tier-cold .g-fill { background: #94a3b8; }
+  .tier-cold .g-rank { background: #e2e8f0; color: #334155; }
+
+  /* WIN / END CARD */
+  .win-box {
+    display: none;
+    background: linear-gradient(135deg, #dcfce7, #f0fdf4);
+    border: 2px solid #22c55e;
+    border-radius: 13px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .win-box.show { display: block; }
+  .win-box h3 { margin: 0 0 6px; color: #14532d; font-size: 18.5px; }
+  .win-box p { margin: 0 0 10px; font-size: 14.3px; color: #166534; }
+  .nei-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .nei-chip {
+    background: #fff;
+    border: 1px solid #86efac;
+    border-radius: 8px;
+    padding: 3px 9px;
+    font-size: 12.8px;
+    font-weight: 700;
+    color: #14532d;
+  }
+
+  /* VECTOR RADAR PANEL */
+  .radar-panel {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 14px;
+    padding: 15px 16px;
+    border: 1.5px solid #1e293b;
+  }
+  .radar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  .radar-head h3 {
+    margin: 0;
+    font-size: 15.5px;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .radar-sub {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 10px;
+    line-height: 1.45;
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-height: 370px;
+    margin: 0 auto;
+    background: radial-gradient(circle at center, #172554 0%, #0f172a 72%);
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    overflow: hidden;
+  }
+  canvas#radarCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+  }
+  .radar-foot {
+    margin-top: 9px;
+    font-size: 12.3px;
+    color: #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .r-dot {
+    display: inline-block;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    margin-right: 4px;
+  }
+
+  /* GUIDE & TASKS BELOW */
   .compare-box {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -166,91 +453,10 @@
     margin-top: 12px;
   }
   @media (max-width: 680px) { .compare-box { grid-template-columns: 1fr; } }
-  .cmp {
-    padding: 14px 16px;
-    border-radius: 11px;
-    font-size: 14.5px;
-  }
+  .cmp { padding: 13px 15px; border-radius: 11px; font-size: 14.3px; }
   .cmp.bad { background: var(--red-soft); border: 1px solid #fca5a5; color: #7f1d1d; }
   .cmp.good { background: var(--green-soft); border: 1px solid #86efac; color: #14532d; }
   .cmp strong { display: block; margin-bottom: 4px; font-size: 15px; }
-
-  .rank-bars { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
-  .rbar {
-    position: relative;
-    background: #f1f5f9;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    padding: 10px 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 700;
-    font-size: 14.5px;
-  }
-  .rbar .fill {
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    z-index: 0;
-    opacity: 0.28;
-  }
-  .rbar span { position: relative; z-index: 1; }
-  .rbar .num {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    padding: 3px 9px;
-    border-radius: 7px;
-    font-size: 13.5px;
-  }
-  .r-win { border-color: #16a34a; background: #f0fdf4; }
-  .r-win .fill { width: 100%; background: #22c55e; }
-  .r-win .num { background: #15803d; color: #fff; }
-  .r-green .fill { width: 82%; background: #22c55e; }
-  .r-green .num { background: var(--green-soft); color: var(--green); }
-  .r-orange .fill { width: 52%; background: #f97316; }
-  .r-orange .num { background: var(--orange-soft); color: var(--orange); }
-  .r-red .fill { width: 24%; background: #ef4444; }
-  .r-red .num { background: var(--red-soft); color: var(--red); }
-  .r-far .fill { width: 8%; background: #94a3b8; }
-  .r-far .num { background: #e2e8f0; color: #334155; }
-
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-top: 12px;
-  }
-  @media (max-width: 820px) { .steps { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 500px) { .steps { grid-template-columns: 1fr; } }
-  .step {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 15px;
-  }
-  .step-num {
-    display: inline-flex;
-    width: 27px; height: 27px;
-    border-radius: 50%;
-    background: var(--teal);
-    color: #fff;
-    font-weight: 800;
-    font-size: 13.5px;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 8px;
-  }
-  .step h4 { margin: 0 0 5px; font-size: 15px; color: var(--navy); }
-  .step p { margin: 0; font-size: 13.8px; color: var(--muted); }
-
-  .info-callout {
-    background: var(--blue-soft);
-    border-left: 5px solid var(--blue);
-    border-radius: 10px;
-    padding: 14px 16px;
-    margin-top: 14px;
-    font-size: 14.5px;
-  }
 
   .task-head {
     display: flex;
@@ -282,10 +488,7 @@
     user-select: none;
   }
   .chk-item:hover { border-color: var(--amber); }
-  .chk-item.done {
-    background: #f0fdf4;
-    border-color: #86efac;
-  }
+  .chk-item.done { background: #f0fdf4; border-color: #86efac; }
   .chk-box {
     width: 23px; height: 23px;
     border-radius: 6px;
@@ -300,13 +503,36 @@
     color: transparent;
     margin-top: 1px;
   }
-  .chk-item.done .chk-box {
-    background: #16a34a;
-    border-color: #16a34a;
-    color: #fff;
-  }
+  .chk-item.done .chk-box { background: #16a34a; border-color: #16a34a; color: #fff; }
   .chk-text strong { display: block; color: var(--navy); font-size: 15px; margin-bottom: 2px; }
   .chk-text span { color: var(--muted); font-size: 14px; }
+
+  .ext-bar {
+    margin-top: 14px;
+    padding: 13px 16px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .ext-link {
+    text-decoration: none;
+    font-weight: 700;
+    color: var(--navy);
+    background: #fff;
+    border: 1.5px solid var(--border);
+    padding: 7px 13px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    transition: all .15s;
+  }
+  .ext-link:hover { border-color: var(--teal); color: var(--teal); }
 
   .pager {
     display: flex;
@@ -345,157 +571,167 @@
       <div class="school">Bahçeşehir Koleji · Denizli Kampüsü</div>
       <nav class="nav-pills">
         <a class="nav-link" href="../">← Ana Sayfa</a>
-        <a class="nav-link active" href="../contexto/">1. Contexto</a>
+        <a class="nav-link active" href="../contexto/">1. Contexto (Anlam Pusulası)</a>
         <a class="nav-link" href="../otonom-araclar/">2. Otonom Araçlar</a>
         <a class="nav-link" href="../gandalf/">3. Gandalf</a>
       </nav>
     </div>
-    <span class="kicker">OYUN REHBERİ 1 / 3 · KELİME VEKTÖRLERİ VE ANLAM UZAYI</span>
-    <h1>🎯 Contexto Türkçe: Yapay Zekâ Anlamı Nasıl Ölçer?</h1>
-    <p>Harfleri unut! Bu oyunda gizli kelimeyi bulmak için yapay zekânın kelimeler arasında kurduğu görünmez anlam haritasında (vektör uzayında) sıcak-soğuk takibi yapacaksın.</p>
-    <div class="hero-actions">
-      <a class="play-btn" href="https://contexto.com.tr/" target="_blank" rel="noopener noreferrer">▶ Contexto Türkçe'yi Aç ↗</a>
-      <a class="sec-btn" href="https://contexto.me/" target="_blank" rel="noopener noreferrer">İngilizce Sürüm (contexto.me) ↗</a>
-    </div>
+    <span class="kicker">OYUN 1 / 3 · GERÇEK TÜRKÇE KELİME VEKTÖRLERİ LABORATUVARI</span>
+    <h1>🎯 Anlam Pusulası: Kolaylaştırılmış Türkçe Contexto</h1>
+    <p>6.000 kelimelik gerçek bir Türkçe vektör uzayında gizli somut kelimeyi bul! Sağdaki canlı radardan her tahmininin hedef koordinata nasıl yaklaştığını adım adım izle.</p>
   </div>
 </header>
 
 <main>
 
+  <!-- INTERACTIVE GAME SECTION -->
+  <section class="section" id="gameSection">
+    <div class="ctrl-bar">
+      <div class="ctrl-group">
+        <span class="ctrl-label">Tur:</span>
+        <select class="round-sel" id="roundSelect" aria-label="Oyun Turu Seç"></select>
+        <button class="act-btn" id="randomBtn" type="button">🎲 Rastgele</button>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">Zorluk:</span>
+        <div class="diff-group" role="group" aria-label="Zorluk Seviyesi">
+          <button class="diff-btn active" data-diff="easy" type="button" title="2 başlangıç ipucu kelimesiyle sıcak bölgeden başlar">🟢 Kolay</button>
+          <button class="diff-btn" data-diff="medium" type="button" title="1 uzak başlangıç ipucuyla başlar">🟠 Orta</button>
+          <button class="diff-btn" data-diff="hard" type="button" title="Hiç başlangıç kelimesi olmadan sıfırdan başlar">🔴 Zor</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <button class="act-btn cat-btn" id="catBtn" type="button">🏷️ Kategori İpucu</button>
+        <button class="act-btn hint-btn" id="hintBtn" type="button">💡 Yaklaştır (İpucu)</button>
+        <button class="act-btn" id="giveUpBtn" type="button">🏳️ Cevabı Göster</button>
+      </div>
+    </div>
+
+    <div class="cat-banner" id="catBanner">
+      <span id="catText">🏷️ Kategori İpucu: —</span>
+      <span style="font-size:12.5px;color:#3b82f6">Somut ve günlük hayattan bir kavram</span>
+    </div>
+
+    <div class="win-box" id="winBox">
+      <h3 id="winTitle">🏆 Tebrikler!</h3>
+      <p id="winDesc"></p>
+      <div style="font-size:13px;font-weight:700;color:#14532d">Yapay zekâ vektör uzayında bu kelimeye en yakın komşu kavramlar:</div>
+      <div class="nei-chips" id="neiChips"></div>
+    </div>
+
+    <div class="game-grid">
+      <!-- LEFT: INPUT & SORTED LIST -->
+      <div>
+        <form class="guess-form" id="guessForm" autocomplete="off">
+          <input class="guess-input" id="guessInput" type="text" placeholder="Bir Türkçe kelime yaz (ör. bilgisayar, deniz, elma)..." />
+          <button class="guess-submit" type="submit">Tahmin Et</button>
+        </form>
+
+        <div class="quick-anchors" id="quickAnchors">
+          <span>Hızlı çapa at:</span>
+          <button class="q-chip" data-word="teknoloji" type="button">teknoloji</button>
+          <button class="q-chip" data-word="doğa" type="button">doğa</button>
+          <button class="q-chip" data-word="yemek" type="button">yemek</button>
+          <button class="q-chip" data-word="okul" type="button">okul</button>
+          <button class="q-chip" data-word="spor" type="button">spor</button>
+          <button class="q-chip" data-word="hayvan" type="button">hayvan</button>
+          <button class="q-chip" data-word="müzik" type="button">müzik</button>
+        </div>
+
+        <div class="status-msg" id="statusMsg">🟢 Kolay Mod aktif: Başlamanı kolaylaştırmak için 2 başlangıç ipucu eklendi!</div>
+
+        <div class="stats-strip">
+          <span id="statLeft">Tahmin: 0 · İpucu: 0</span>
+          <span id="statBest">En Yakın Sıra: —</span>
+        </div>
+
+        <div class="guess-list" id="guessList"></div>
+      </div>
+
+      <!-- RIGHT: LIVE 2D VECTOR RADAR -->
+      <div class="radar-panel">
+        <div class="radar-head">
+          <h3>🧭 Canlı Vektör Uzayı Radarı</h3>
+          <span style="font-size:12px;color:#38bdf8;font-weight:700" id="radarHoverInfo">Noktaların üzerine gel</span>
+        </div>
+        <div class="radar-sub">
+          Merkezdeki <strong>★ #1</strong> gizli kelimedir. Yazdığın her kelime 56 boyutlu gerçek FastText vektör açısına ve uzaklığına göre haritaya yerleşir.
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="radarCanvas"></canvas>
+        </div>
+        <div class="radar-foot">
+          <span><i class="r-dot" style="background:#22c55e"></i>1–150 Çok Yakın</span>
+          <span><i class="r-dot" style="background:#f97316"></i>151–750 Yakın</span>
+          <span><i class="r-dot" style="background:#ef4444"></i>751–2000 Orta</span>
+          <span><i class="r-dot" style="background:#94a3b8"></i>2000+ Uzak</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS & COMPARISON -->
   <section class="section">
-    <h2>🧭 Oyunun Amacı Ne?</h2>
-    <p>Bilgisayar her oyunda gizli bir Türkçe kelime seçer (bu kelimenin sıra numarası <strong>1</strong>'dir). Senin amacın, aklına gelen kelimeleri tahmin kutusuna yazarak ve yapay zekânın verdiği <strong>anlamsal yakınlık sırasına</strong> bakarak gizli kelimeye en az tahminde ulaşmaktır.</p>
-    <p>Wordle veya Adam Asmaca'nın aksine bu oyunda <strong>harf benzerliğinin hiçbir önemi yoktur</strong>; yalnızca iki kelimenin gerçek hayattaki metinlerde ne kadar benzer konularda ve bağlamlarda geçtiği önemlidir.</p>
+    <h2>🧠 Bu Oyun Neden Daha Kolay ve Yapay Zekâyı Nasıl Öğretiyor?</h2>
+    <p>Orijinal Contexto'da 50.000'den fazla soyut ve çekimli kelime olduğu için tıkanmak çok kolaydır. Bu laboratuvar sürümünde ise sözlük <strong>Zemberek Türkçe kök sözlüğündeki 6.000 yalın kelimeye</strong> süzüldü, gizli hedefler <strong>60 somut kavramdan</strong> seçildi ve gerçek <strong>FastText Türkçe vektör uzayı</strong> doğrudan tarayıcına gömüldü.</p>
 
     <div class="compare-box">
       <div class="cmp bad">
         <strong>❌ Harf Benzerliği İşe Yaramaz</strong>
-        Gizli kelime <strong>"ELMA"</strong> olsun. Sen <strong>"ELMAS"</strong> yazarsan sadece 1 harf farklı olmasına rağmen sıra <strong>#8.400</strong> (çok uzak) çıkar; çünkü kuyumculukla meyvenin bağlamı tamamen ayrıdır.
+        Gizli kelime <strong>"ELMA"</strong> iken <strong>"ELMAS"</strong> yazarsan sadece 1 harf farklı olmasına rağmen sıra binlerce geriye düşer; çünkü kuyumculukla meyvenin cümle bağlamı tamamen ayrıdır.
       </div>
       <div class="cmp good">
         <strong>✅ Anlam ve Bağlam Yakınlığı Kazandırır</strong>
-        Gizli kelime <strong>"ELMA"</strong> iken <strong>"ARMUT"</strong>, <strong>"MEYVE"</strong> veya <strong>"AĞAÇ"</strong> yazarsan harfleri hiç benzemese bile sıra <strong>#5 – #40</strong> (çok yakın) çıkar!
+        Gizli kelime <strong>"ELMA"</strong> iken <strong>"ARMUT"</strong>, <strong>"PORTAKAL"</strong> veya <strong>"MEYVE"</strong> yazarsan harfleri hiç benzemese bile yeşil çemberin tam kalbine (ilk 15'e) yerleşir!
       </div>
+    </div>
+
+    <div class="ext-bar">
+      <span>50.000+ kelimelik orijinal zorlayıcı günlük Türkçe Contexto'yu da denemek istersen:</span>
+      <a class="ext-link" href="https://contexto.com.tr/" target="_blank" rel="noopener noreferrer">Orijinal Siteyi Aç (contexto.com.tr) ↗</a>
     </div>
   </section>
 
-  <section class="section">
-    <h2>🖥️ Sayfada Neler Var? (Ekran ve Renk Rehberi)</h2>
-    <p>Siteyi açtığında karşına çıkan modların ve tahmin yaptığında gördüğün renkli sıra çubuklarının anlamı şöyledir:</p>
-
-    <div class="grid2">
-      <div class="mini-card">
-        <h3>📅 Günün Oyunu</h3>
-        <p>Her gün tüm oyuncular için aynı olan tek bir gizli kelime vardır. Sınıfta arkadaşlarınla <em>"Günün kelimesini kim daha az tahminde bulacak?"</em> yarışı yapmak için bu modu seç.</p>
-      </div>
-      <div class="mini-card">
-        <h3>♾️ Sonsuz Mod ve Geçmiş Oyunlar</h3>
-        <p><strong>Sonsuz Mod (∞)</strong> 1.412 kelimelik havuzdan sınırsız rastgele bulmaca açar. <strong>Geçmiş Oyunlar</strong> takviminden ise önceki günlerin kelimelerini çözebilirsin.</p>
-      </div>
-    </div>
-
-    <div class="rank-bars">
-      <div class="rbar r-win">
-        <div class="fill"></div>
-        <span>🏆 Gizli Kelime! (Oyunu kazandın)</span>
-        <span class="num">Sıra: 1</span>
-      </div>
-      <div class="rbar r-green">
-        <div class="fill"></div>
-        <span>🟢 Çok Yakın — Doğru konunun tam içindesin, eş ve yakın kavramları dene</span>
-        <span class="num">2 – 300</span>
-      </div>
-      <div class="rbar r-orange">
-        <div class="fill"></div>
-        <span>🟠 Yakın — Genel temayı yakaladın, şimdi alanı daraltmalısın</span>
-        <span class="num">300 – 1.500</span>
-      </div>
-      <div class="rbar r-red">
-        <div class="fill"></div>
-        <span>🔴 Uzak — Dolaylı bir ilişki var ama ana konudan uzaksın</span>
-        <span class="num">1.500 – 5.000</span>
-      </div>
-      <div class="rbar r-far">
-        <div class="fill"></div>
-        <span>⚪ Çok Uzak — Tamamen farklı bir kategoriye geçip yeni alan dene</span>
-        <span class="num">5.000+</span>
-      </div>
-    </div>
-
-    <div class="info-callout">
-      <strong>💡 Takılırsan ne yapacaksın?</strong> Oyun ekranının sağ üstündeki menü simgesinden <strong>İpucu Al</strong> seçeneğine tıklarsan sistem sana o ana kadar bulduğun en yakın kelimeden daha üst sırada yer alan bir kelimeyi otomatik açar.
-    </div>
-  </section>
-
-  <section class="section">
-    <h2>🕹️ Adım Adım Nasıl Oynanır? ("Çapa" Taktiği)</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h4>5 Geniş Çapa At</h4>
-        <p>Oyuna birbirinden tamamen farklı 5 temel kavramla başla: örneğin <em>insan, doğa, yemek, teknoloji, okul</em>.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h4>En Düşük Sayıyı Seç</h4>
-        <p>Listen otomatik olarak en küçük sayı en üstte duracak şekilde sıralanır. En üstteki kelime senin pusulandır.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h4>Konuyu Daralt</h4>
-        <p>Örneğin <em>teknoloji</em> #600 çıktıysa hemen <em>bilgisayar, telefon, internet, yazılım, ekran</em> gibi alt dalları yokla.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <h4>Yeşilde Nokta Atışı Yap</h4>
-        <p>Sayı 100'ün altına (yeşile) indiğinde o kavramın parçalarını, türlerini veya zıt/eş anlamlılarını deneyerek <strong>#1</strong>'i bul!</p>
-      </div>
-    </div>
-  </section>
-
+  <!-- 4 EXPERIMENT TASKS -->
   <section class="section">
     <div class="task-head">
-      <h2 style="margin:0">🧪 Sayfada Neler Yapabilirsin? (4 Deney Görevi)</h2>
+      <h2 style="margin:0">🧪 Deney Görevleri (Tamamladıklarını İşaretle)</h2>
       <span class="prog-pill" id="prog">0 / 4 Tamamlandı</span>
     </div>
-    <p style="margin-bottom:12px;color:var(--muted);font-size:14.5px">Oynarken aşağıdaki 4 deneyi bizzat dene ve tamamladıklarının üzerine tıklayarak işaretle:</p>
+    <p style="margin-bottom:12px;color:var(--muted);font-size:14.5px">Yukarıdaki oyun alanında aşağıdaki 4 yapay zekâ deneyini bizzat test et:</p>
 
     <div class="checklist" id="tasks">
       <div class="chk-item" data-id="ctx1">
         <div class="chk-box">✓</div>
         <div class="chk-text">
-          <strong>1. Çapa Taktiğini Test Et</strong>
-          <span>Yeni bir oyunda ilk 5 tahmininde 5 ayrı dünyadan kelime yaz (<em>hayvan, eşya, duygu, şehir, bilim</em>) ve tek seferde 1.500'ün altına inmeyi dene.</span>
+          <strong>1. Kolay Modda Radarı Merkeze Odakla</strong>
+          <span>Herhangi bir <em>Sınıf Turu</em> seçip başlangıç ipuçlarından yola çıkarak noktaların radarda dış halkadan merkezdeki yıldız <strong>★ #1</strong>'e doğru nasıl kümelendiğini gözlemle.</span>
         </div>
       </div>
       <div class="chk-item" data-id="ctx2">
         <div class="chk-box">✓</div>
         <div class="chk-text">
-          <strong>2. "Zıt Anlamlılar Neden Yakın?" Sürprizini Yakala</strong>
-          <span>Yeşil veya turuncu bulduğun bir sıfatın ya da kavramın tam zıt anlamlısını yaz (örneğin <em>sıcak → soğuk</em>, <em>gece → gündüz</em>, <em>zengin → fakir</em>). Zıt kelimelerin bile çok yakın sırada çıktığını gör!</span>
+          <strong>2. "Zıt Anlamlılar Neden Yakın?" Deneyi</strong>
+          <span>Oyun sırasında kutuya arka arkaya <em>sıcak</em> ve <em>soğuk</em> (veya <em>gece</em> ve <em>gündüz</em>) yazıp radardaki konumlarına bak! Zıt anlamlı kelimeler aynı tür cümlelerde geçtiği için vektörlerinin birbirine ne kadar yakın durduğunu gör.</span>
         </div>
       </div>
       <div class="chk-item" data-id="ctx3">
         <div class="chk-box">✓</div>
         <div class="chk-text">
-          <strong>3. Harf Tuzağı Deneyi Yap</strong>
-          <span>İlk 300'e giren bir kelimeye yazılış olarak çok benzeyen ama anlamı bambaşka bir kelime yaz (<em>kale → kalem</em> veya <em>yaz → kaz</em>) ve sıranın nasıl binlerce geriye düştüğünü gözlemle.</span>
+          <strong>3. "Elma vs. Elmas" Harf Tuzağını Test Et</strong>
+          <span><strong>Sınıf Turu #4</strong>'ü aç (veya herhangi bir turda) arka arkaya <em>elma</em>, <em>armut</em> ve <em>elmas</em> yaz. Harf benzerliği ile vektör benzerliği arasındaki uçurumu kanıtla!</span>
         </div>
       </div>
       <div class="chk-item" data-id="ctx4">
         <div class="chk-box">✓</div>
         <div class="chk-text">
-          <strong>4. Günün Oyunu'nu İpucu Almadan 30 Tahminde Çöz</strong>
-          <span>Hiç ipucu butonu kullanmadan sınıf arkadaşlarınla aynı Günün Oyunu kelimesini en az tahminde bulmak için yarış.</span>
+          <strong>4. Zor Modda (Başlangıç İpucusuz) Bir Kelime Çöz</strong>
+          <span>Üstten <strong>🔴 Zor</strong> moduna geç, <em>Hızlı çapa at</em> butonlarıyla kendi 5 çapanı göndererek gizli kelimeyi bul!</span>
         </div>
       </div>
     </div>
-  </section>
-
-  <section class="section">
-    <h2>🧠 Arka Plandaki Yapay Zekâ Sırrı: Kelime Vektörleri (Embeddings)</h2>
-    <p>Bilgisayarlar kelimelerin sözlük anlamını insanlar gibi "hissetmez". Bunun yerine milyarlarca cümleyi okurken her kelimeye yüzlerce sayıdan oluşan bir <strong>koordinat listesi (vektör)</strong> verir. Birbiriyle benzer cümlelerde geçen kelimeler (örneğin <em>doktor, hastane, ilaç, hemşire</em> — hatta aynı cümlede sıkça karşılaştırılan <em>sıcak</em> ve <em>soğuk</em>) bu çok boyutlu uzayda birbirine çok yakın noktalara yerleşir.</p>
-    <p>Sen tahmin yazdığında Contexto, yazdığın kelimenin koordinatı ile gizli kelimenin koordinatı arasındaki <strong>geometrik açıyı (kosinüs benzerliğini)</strong> ölçer. ChatGPT ve Gemini gibi büyük dil modellerinin kelimeler arasındaki anlam ilişkisini kurmasının ilk basamağı tam olarak bu sayısal haritadır!</p>
   </section>
 
   <div class="pager">
@@ -507,36 +743,700 @@
 
 <footer>Hazırlayan: Prof. Dr. Hüseyin Özçınar · Bahçeşehir Koleji Denizli Kampüsü</footer>
 
+<script src="anlam_data.js"></script>
 <script>
+(function() {
+  const DATA = window.ANLAM_DATA;
+  if (!DATA) return;
+
+  const N = DATA.count;
+  const DIM = DATA.dim;
+  const WORDS = DATA.words;
+  const TARGETS = DATA.targets;
+
+  // Decode Int8 vectors -> normalized Float32Array
+  function b64ToInt8(b64) {
+    const bin = atob(b64);
+    const out = new Int8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) {
+      const c = bin.charCodeAt(i);
+      out[i] = c > 127 ? c - 256 : c;
+    }
+    return out;
+  }
+
+  const rawQ = b64ToInt8(DATA.vecs_b64);
+  const rawXY = b64ToInt8(DATA.xy_b64);
+  const VECS = new Float32Array(N * DIM);
+  for (let i = 0; i < N; i++) {
+    let norm = 0;
+    const off = i * DIM;
+    for (let d = 0; d < DIM; d++) {
+      const v = rawQ[off + d];
+      norm += v * v;
+    }
+    norm = Math.sqrt(norm) || 1;
+    for (let d = 0; d < DIM; d++) {
+      VECS[off + d] = rawQ[off + d] / norm;
+    }
+  }
+
+  // Fast word lookup + ASCII-insensitive lookup + Turkish stemmer
+  function trLower(s) {
+    return s.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase().trim();
+  }
+  function toAscii(s) {
+    return s.replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i')
+            .replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u')
+            .replace(/â/g, 'a').replace(/î/g, 'i').replace(/û/g, 'u');
+  }
+
+  const wordToIdx = new Map();
+  const asciiToIdx = new Map();
+  for (let i = 0; i < N; i++) {
+    wordToIdx.set(WORDS[i], i);
+    const asc = toAscii(WORDS[i]);
+    if (!asciiToIdx.has(asc)) asciiToIdx.set(asc, i);
+  }
+
+  const SUFFIXES = [
+    'larından','lerinden','larımıza','lerimize','larımız','lerimiz','larının','lerinin',
+    'lardan','lerden','larıyla','leriyle','larına','lerine','larını','lerini',
+    'sından','sinden','mızdan','mizden','nızdan','nizden',
+    'ları','leri','ndan','nden','dan','den','tan','ten','yla','yle','nın','nin','nun','nün',
+    'sın','sin','sun','sün','mız','miz','muz','müz','lar','ler','lık','lik','luk','lük',
+    'sız','siz','suz','süz','cık','cik','cuk','cük','daş','deş',
+    'da','de','ta','te','na','ne','ya','ye','yı','yi','yu','yü','sı','si','su','sü',
+    'ım','im','um','üm','ın','in','un','ün','a','e','ı','i','u','ü'
+  ];
+
+  function unsoftenVariants(stem) {
+    const out = [stem];
+    if (stem.endsWith('b')) out.push(stem.slice(0, -1) + 'p');
+    if (stem.endsWith('c')) out.push(stem.slice(0, -1) + 'ç');
+    if (stem.endsWith('d')) out.push(stem.slice(0, -1) + 't');
+    if (stem.endsWith('ğ')) {
+      out.push(stem.slice(0, -1) + 'k');
+      out.push(stem.slice(0, -1) + 'g');
+    }
+    return out;
+  }
+
+  function resolveWord(input) {
+    const clean = trLower(input).replace(/[^a-zçğıöşüâîû]/g, '');
+    if (!clean) return null;
+    if (wordToIdx.has(clean)) return { idx: wordToIdx.get(clean), matched: clean, stemmed: false };
+    const asc = toAscii(clean);
+    if (asciiToIdx.has(asc)) {
+      const idx = asciiToIdx.get(asc);
+      return { idx, matched: WORDS[idx], stemmed: WORDS[idx] !== clean };
+    }
+    for (const suf of SUFFIXES) {
+      if (clean.length - suf.length >= 2 && clean.endsWith(suf)) {
+        const base = clean.slice(0, clean.length - suf.length);
+        for (const cand of unsoftenVariants(base)) {
+          if (wordToIdx.has(cand)) return { idx: wordToIdx.get(cand), matched: cand, stemmed: true };
+          const cAsc = toAscii(cand);
+          if (asciiToIdx.has(cAsc)) {
+            const idx = asciiToIdx.get(cAsc);
+            return { idx, matched: WORDS[idx], stemmed: true };
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  // Game State
+  let currentRoundIdx = 0;
+  let difficulty = 'easy'; // easy | medium | hard
+  let targetWordIdx = 0;
+  let targetCategory = '';
+  let rankOfIdx = new Int32Array(N);   // wordIdx -> 1..N
+  let orderByRank = new Int32Array(N); // rank-1 -> wordIdx
+  let simOfIdx = new Float32Array(N);  // cosine similarity
+  let guesses = []; // [{ idx, word, rank, sim, kind: 'guess'|'starter'|'hint', angle }]
+  let guessedSet = new Set();
+  let latestIdx = -1;
+  let userGuessCount = 0;
+  let hintCount = 0;
+  let solved = false;
+  let gaveUp = false;
+  let hoveredDot = null;
+  let radarDots = [];
+
+  // UI Elements
+  const roundSelect = document.getElementById('roundSelect');
+  const randomBtn = document.getElementById('randomBtn');
+  const diffBtns = document.querySelectorAll('.diff-btn');
+  const catBtn = document.getElementById('catBtn');
+  const hintBtn = document.getElementById('hintBtn');
+  const giveUpBtn = document.getElementById('giveUpBtn');
+  const catBanner = document.getElementById('catBanner');
+  const catText = document.getElementById('catText');
+  const winBox = document.getElementById('winBox');
+  const winTitle = document.getElementById('winTitle');
+  const winDesc = document.getElementById('winDesc');
+  const neiChips = document.getElementById('neiChips');
+  const guessForm = document.getElementById('guessForm');
+  const guessInput = document.getElementById('guessInput');
+  const statusMsg = document.getElementById('statusMsg');
+  const statLeft = document.getElementById('statLeft');
+  const statBest = document.getElementById('statBest');
+  const guessList = document.getElementById('guessList');
+  const quickChips = document.querySelectorAll('.q-chip');
+  const canvas = document.getElementById('radarCanvas');
+  const radarHoverInfo = document.getElementById('radarHoverInfo');
+
+  // Populate Round Dropdown: Daily + Classroom Rounds #1..#60
+  function getDailyTargetIndex() {
+    const now = new Date();
+    const daySeed = now.getFullYear() * 1000 + (now.getMonth() + 1) * 40 + now.getDate();
+    return daySeed % TARGETS.length;
+  }
+
+  (function buildDropdown() {
+    const dailyOpt = document.createElement('option');
+    dailyOpt.value = 'daily';
+    dailyOpt.textContent = '📅 Günün Kelimesi';
+    roundSelect.appendChild(dailyOpt);
+
+    TARGETS.forEach((_, i) => {
+      const opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = '🏫 Sınıf Turu #' + (i + 1);
+      roundSelect.appendChild(opt);
+    });
+  })();
+
+  function computeRankingsForTarget(tIdx) {
+    const tOff = tIdx * DIM;
+    const indices = new Array(N);
+    for (let i = 0; i < N; i++) {
+      let dot = 0;
+      const off = i * DIM;
+      for (let d = 0; d < DIM; d++) {
+        dot += VECS[off + d] * VECS[tOff + d];
+      }
+      simOfIdx[i] = dot;
+      indices[i] = i;
+    }
+    simOfIdx[tIdx] = 1.0;
+    indices.sort((a, b) => {
+      if (a === tIdx) return -1;
+      if (b === tIdx) return 1;
+      return simOfIdx[b] - simOfIdx[a];
+    });
+    for (let r = 0; r < N; r++) {
+      const wIdx = indices[r];
+      orderByRank[r] = wIdx;
+      rankOfIdx[wIdx] = r + 1;
+    }
+  }
+
+  function wordAngle(wIdx) {
+    if (wIdx === targetWordIdx) return 0;
+    const tx = rawXY[targetWordIdx * 2];
+    const ty = rawXY[targetWordIdx * 2 + 1];
+    const wx = rawXY[wIdx * 2] - tx;
+    const wy = rawXY[wIdx * 2 + 1] - ty;
+    if (wx === 0 && wy === 0) return (wIdx * 2.39996) % (Math.PI * 2);
+    // Mix true 2D PCA direction with deterministic golden-angle jitter so co-linear words separate cleanly
+    return Math.atan2(wy, wx) + ((wIdx % 7) - 3) * 0.06;
+  }
+
+  function pickCleanRankNear(desiredRank) {
+    // Prefer common everyday words (index < 3800) near desiredRank that aren't already guessed
+    for (let delta = 0; delta < 250; delta++) {
+      for (const sign of [0, -1, 1]) {
+        const r = desiredRank + sign * delta;
+        if (r >= 2 && r <= N) {
+          const candIdx = orderByRank[r - 1];
+          if (!guessedSet.has(candIdx) && candIdx < 4000 && WORDS[candIdx].length >= 3) {
+            return candIdx;
+          }
+        }
+      }
+    }
+    for (let r = Math.max(2, desiredRank); r >= 2; r--) {
+      const candIdx = orderByRank[r - 1];
+      if (!guessedSet.has(candIdx)) return candIdx;
+    }
+    return -1;
+  }
+
+  function addEntry(wIdx, kind) {
+    if (wIdx < 0 || guessedSet.has(wIdx)) return false;
+    guessedSet.add(wIdx);
+    const rank = rankOfIdx[wIdx];
+    const sim = simOfIdx[wIdx];
+    guesses.push({
+      idx: wIdx,
+      word: WORDS[wIdx],
+      rank,
+      sim,
+      kind,
+      angle: wordAngle(wIdx)
+    });
+    if (kind === 'guess') userGuessCount++;
+    if (kind === 'hint') hintCount++;
+    latestIdx = wIdx;
+
+    // Mark quick chip if used
+    quickChips.forEach(ch => {
+      if (ch.dataset.word === WORDS[wIdx]) ch.classList.add('used');
+    });
+
+    if (rank === 1 && !gaveUp) {
+      solved = true;
+      showWinBanner(false);
+    }
+    return true;
+  }
+
+  function showWinBanner(byGiveUp) {
+    winBox.classList.add('show');
+    const secret = WORDS[targetWordIdx].toUpperCase();
+    if (byGiveUp) {
+      winTitle.textContent = '🏳️ Gizli Kelime: ' + secret;
+      winDesc.textContent = 'Kategori: ' + targetCategory + ' · Toplam ' + userGuessCount + ' tahmin yaptın. Aşağıda modelin bu kelimeye en yakın gördüğü kavramları inceleyebilirsin.';
+    } else {
+      winTitle.textContent = '🏆 Buldun! Gizli Kelime: ' + secret;
+      winDesc.textContent = userGuessCount + ' tahminde ve ' + hintCount + ' ipucuyla 6.000 kelimelik vektör uzayının merkezine ulaştın!';
+    }
+    neiChips.innerHTML = '';
+    for (let r = 2; r <= 11; r++) {
+      const nIdx = orderByRank[r - 1];
+      const chip = document.createElement('span');
+      chip.className = 'nei-chip';
+      const pct = Math.round(Math.max(0, simOfIdx[nIdx]) * 100);
+      chip.textContent = '#' + r + ' ' + WORDS[nIdx] + ' (%' + pct + ')';
+      neiChips.appendChild(chip);
+    }
+    hintBtn.disabled = true;
+    giveUpBtn.disabled = true;
+  }
+
+  function setStatus(msg, cls) {
+    statusMsg.textContent = msg;
+    statusMsg.className = 'status-msg' + (cls ? ' ' + cls : '');
+  }
+
+  function startRound(selVal) {
+    if (selVal === 'daily') {
+      currentRoundIdx = getDailyTargetIndex();
+    } else {
+      currentRoundIdx = parseInt(selVal, 10) || 0;
+    }
+    const targetObj = TARGETS[currentRoundIdx];
+    targetWordIdx = targetObj.i;
+    targetCategory = targetObj.c;
+
+    guesses = [];
+    guessedSet.clear();
+    latestIdx = -1;
+    userGuessCount = 0;
+    hintCount = 0;
+    solved = false;
+    gaveUp = false;
+
+    winBox.classList.remove('show');
+    catBanner.classList.remove('show');
+    catText.textContent = '🏷️ Kategori İpucu: ' + targetCategory;
+    hintBtn.disabled = false;
+    giveUpBtn.disabled = false;
+    catBtn.disabled = false;
+    quickChips.forEach(ch => ch.classList.remove('used'));
+
+    computeRankingsForTarget(targetWordIdx);
+
+    if (difficulty === 'easy') {
+      const s1 = pickCleanRankNear(260);
+      const s2 = pickCleanRankNear(125);
+      addEntry(s1, 'starter');
+      addEntry(s2, 'starter');
+      latestIdx = s2;
+      setStatus('🟢 Kolay Mod: Başlamanı hızlandırmak için sıcak bölgeden 2 başlangıç ipucu yerleştirildi!', 'ok');
+    } else if (difficulty === 'medium') {
+      const s1 = pickCleanRankNear(380);
+      addEntry(s1, 'starter');
+      setStatus('🟠 Orta Mod: Pusula olarak 1 başlangıç ipucu verildi. Alanı daraltmaya başla!', 'info');
+    } else {
+      setStatus('🔴 Zor Mod: Başlangıç kelimesi yok! Hızlı çapalarla veya kendi kelimelerinle uzayı tara.', '');
+    }
+
+    renderAll();
+  }
+
+  function tierClass(rank) {
+    if (rank === 1) return 'tier-win';
+    if (rank <= 150) return 'tier-hot';
+    if (rank <= 750) return 'tier-warm';
+    if (rank <= 2000) return 'tier-cool';
+    return 'tier-cold';
+  }
+
+  function barWidthPct(rank) {
+    if (rank === 1) return 100;
+    // Smooth logarithmic bar width from 100% at rank 1 down to 6% at rank 6000
+    const ratio = 1 - (Math.log(rank) / Math.log(N));
+    return Math.max(6, Math.min(97, Math.round(ratio * 100)));
+  }
+
+  function renderList() {
+    const sorted = guesses.slice().sort((a, b) => a.rank - b.rank);
+    guessList.innerHTML = '';
+
+    sorted.forEach(g => {
+      const row = document.createElement('div');
+      row.className = 'g-row ' + tierClass(g.rank) + (g.idx === latestIdx ? ' latest' : '');
+
+      const fill = document.createElement('div');
+      fill.className = 'g-fill';
+      fill.style.width = barWidthPct(g.rank) + '%';
+      row.appendChild(fill);
+
+      const left = document.createElement('div');
+      left.className = 'g-left';
+      const wSpan = document.createElement('span');
+      wSpan.textContent = g.word;
+      left.appendChild(wSpan);
+
+      if (g.kind === 'starter') {
+        const tag = document.createElement('span');
+        tag.className = 'g-tag';
+        tag.textContent = 'başlangıç';
+        left.appendChild(tag);
+      } else if (g.kind === 'hint') {
+        const tag = document.createElement('span');
+        tag.className = 'g-tag';
+        tag.textContent = 'ipucu';
+        left.appendChild(tag);
+      }
+
+      const right = document.createElement('div');
+      right.className = 'g-right';
+      const simSpan = document.createElement('span');
+      simSpan.className = 'g-sim';
+      const simPct = Math.round(Math.max(0, g.sim) * 100);
+      simSpan.textContent = '%' + simPct;
+      right.appendChild(simSpan);
+
+      const rSpan = document.createElement('span');
+      rSpan.className = 'g-rank';
+      rSpan.textContent = '#' + g.rank;
+      right.appendChild(rSpan);
+
+      row.appendChild(left);
+      row.appendChild(right);
+      guessList.appendChild(row);
+    });
+
+    statLeft.textContent = 'Tahmin: ' + userGuessCount + ' · İpucu: ' + hintCount;
+    if (sorted.length > 0) {
+      statBest.textContent = 'En Yakın: ' + sorted[0].word + ' (#' + sorted[0].rank + ')';
+    } else {
+      statBest.textContent = 'En Yakın Sıra: —';
+    }
+  }
+
+  function dotColor(rank) {
+    if (rank === 1) return '#22c55e';
+    if (rank <= 150) return '#4ade80';
+    if (rank <= 750) return '#fb923c';
+    if (rank <= 2000) return '#f87171';
+    return '#94a3b8';
+  }
+
+  function drawRadar() {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0) return;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    const W = rect.width;
+    const H = rect.height;
+    const cx = W / 2;
+    const cy = H / 2;
+    const maxR = Math.min(W, H) * 0.43;
+
+    ctx.clearRect(0, 0, W, H);
+
+    // Crosshairs
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.13)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(cx - maxR - 10, cy); ctx.lineTo(cx + maxR + 10, cy);
+    ctx.moveTo(cx, cy - maxR - 10); ctx.lineTo(cx, cy + maxR + 10);
+    ctx.stroke();
+
+    // Concentric logarithmic rank rings
+    const rings = [
+      { rank: 50, color: 'rgba(34, 197, 94, 0.35)', label: '#50' },
+      { rank: 250, color: 'rgba(251, 146, 60, 0.28)', label: '#250' },
+      { rank: 1200, color: 'rgba(248, 113, 113, 0.22)', label: '#1200' },
+      { rank: N, color: 'rgba(148, 163, 184, 0.2)', label: '#6000' }
+    ];
+
+    rings.forEach(rg => {
+      const r = (Math.log(rg.rank) / Math.log(N)) * maxR;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = rg.color;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.65)';
+      ctx.font = '600 10.5px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText(rg.label, cx + 4, cy - r + 11);
+    });
+
+    // Center Target Star (#1)
+    ctx.beginPath();
+    ctx.arc(cx, cy, solved || gaveUp ? 9 : 7, 0, Math.PI * 2);
+    ctx.fillStyle = solved ? '#22c55e' : '#f59e0b';
+    ctx.shadowColor = solved ? '#22c55e' : '#f59e0b';
+    ctx.shadowBlur = 12;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    ctx.fillStyle = '#fef3c7';
+    ctx.font = '800 11.5px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.textAlign = 'center';
+    const centerLabel = (solved || gaveUp) ? ('★ ' + WORDS[targetWordIdx].toUpperCase()) : '★ #1 (?)';
+    ctx.fillText(centerLabel, cx, cy - 12);
+
+    // Compute positions for guessed words
+    radarDots = guesses.map(g => {
+      const rad = g.rank === 1 ? 0 : Math.max(16, (Math.log(g.rank) / Math.log(N)) * maxR);
+      return {
+        ...g,
+        x: cx + Math.cos(g.angle) * rad,
+        y: cy + Math.sin(g.angle) * rad
+      };
+    });
+
+    // Draw trajectory line between last two user actions
+    if (radarDots.length >= 2) {
+      const prev = radarDots[radarDots.length - 2];
+      const curr = radarDots[radarDots.length - 1];
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(prev.x, prev.y);
+      ctx.lineTo(curr.x, curr.y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Label top closest 10 + latest + hovered to keep radar crisp
+    const sortedRanks = guesses.slice().sort((a, b) => a.rank - b.rank);
+    const labelAllowed = new Set(sortedRanks.slice(0, 10).map(g => g.idx));
+    if (latestIdx >= 0) labelAllowed.add(latestIdx);
+    if (hoveredDot) labelAllowed.add(hoveredDot.idx);
+
+    radarDots.forEach(d => {
+      if (d.rank === 1) return;
+      const isLatest = d.idx === latestIdx;
+      const isHov = hoveredDot && hoveredDot.idx === d.idx;
+      const rSize = isLatest || isHov ? 6.5 : 4.5;
+
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, rSize, 0, Math.PI * 2);
+      ctx.fillStyle = dotColor(d.rank);
+      ctx.fill();
+
+      if (isLatest || isHov) {
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+      }
+
+      if (labelAllowed.has(d.idx)) {
+        ctx.font = (isLatest || isHov ? '800 11.5px' : '600 10.5px') + ' -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillStyle = isLatest || isHov ? '#ffffff' : '#cbd5e1';
+        ctx.textAlign = d.x >= cx ? 'left' : 'right';
+        const offsetX = d.x >= cx ? 8 : -8;
+        ctx.fillText(d.word + ' (#' + d.rank + ')', d.x + offsetX, d.y + 4);
+      }
+    });
+  }
+
+  function renderAll() {
+    renderList();
+    drawRadar();
+  }
+
+  // Event Listeners
+  guessForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const raw = guessInput.value.trim();
+    if (!raw) return;
+    const res = resolveWord(raw);
+    if (!res) {
+      setStatus('⚠️ "' + raw + '" 6.000 kelimelik yalın sözlükte bulunamadı. Başka bir yalın isim veya sıfat dene.', 'err');
+      guessInput.select();
+      return;
+    }
+    guessInput.value = '';
+    if (guessedSet.has(res.idx)) {
+      latestIdx = res.idx;
+      setStatus('ℹ️ "' + res.matched + '" zaten tahmin listende yer alıyor (#' + rankOfIdx[res.idx] + ').', 'info');
+      renderAll();
+      return;
+    }
+    addEntry(res.idx, 'guess');
+    const rk = rankOfIdx[res.idx];
+    if (rk === 1) {
+      setStatus('🎉 Tam isabet! "' + res.matched + '" gizli kelimenin ta kendisi (#1)!', 'ok');
+    } else if (res.stemmed) {
+      setStatus('✓ "' + raw + '" → kök kelime "' + res.matched + '" olarak hesaplandı: Sıra #' + rk, 'info');
+    } else if (rk <= 150) {
+      setStatus('🔥 Çok yaklaştın! "' + res.matched + '" yeşil merkez halkasında (#' + rk + ').', 'ok');
+    } else {
+      setStatus('"' + res.matched + '" eklendi → Sıra #' + rk, '');
+    }
+    renderAll();
+  });
+
+  quickChips.forEach(ch => {
+    ch.addEventListener('click', () => {
+      guessInput.value = ch.dataset.word;
+      guessForm.dispatchEvent(new Event('submit'));
+    });
+  });
+
+  hintBtn.addEventListener('click', () => {
+    if (solved || gaveUp) return;
+    let bestRank = N;
+    guesses.forEach(g => { if (g.rank < bestRank) bestRank = g.rank; });
+
+    let targetRank;
+    if (bestRank > 300) {
+      targetRank = Math.min(180, Math.floor(bestRank / 2));
+    } else if (bestRank > 4) {
+      targetRank = Math.max(2, Math.floor(bestRank / 2));
+    } else {
+      // Find any unguessed rank in 2..15
+      targetRank = 2;
+    }
+    let hintIdx = pickCleanRankNear(targetRank);
+    if (hintIdx < 0 || hintIdx === targetWordIdx) {
+      for (let r = 2; r < N; r++) {
+        if (!guessedSet.has(orderByRank[r - 1])) {
+          hintIdx = orderByRank[r - 1];
+          break;
+        }
+      }
+    }
+    if (hintIdx >= 0) {
+      addEntry(hintIdx, 'hint');
+      setStatus('💡 Akıllı İpucu: "' + WORDS[hintIdx] + '" (#' + rankOfIdx[hintIdx] + ') radara eklendi!', 'ok');
+      renderAll();
+    }
+  });
+
+  catBtn.addEventListener('click', () => {
+    catBanner.classList.add('show');
+    catBtn.disabled = true;
+  });
+
+  giveUpBtn.addEventListener('click', () => {
+    if (solved || gaveUp) return;
+    gaveUp = true;
+    addEntry(targetWordIdx, 'hint');
+    showWinBanner(true);
+    setStatus('🏳️ Gizli kelime açıldı: "' + WORDS[targetWordIdx] + '". Radardaki komşularını inceleyebilirsin.', 'info');
+    renderAll();
+  });
+
+  roundSelect.addEventListener('change', () => startRound(roundSelect.value));
+
+  randomBtn.addEventListener('click', () => {
+    let next = Math.floor(Math.random() * TARGETS.length);
+    if (next === currentRoundIdx) next = (next + 1) % TARGETS.length;
+    roundSelect.value = String(next);
+    startRound(String(next));
+  });
+
+  diffBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      diffBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      difficulty = btn.dataset.diff;
+      startRound(roundSelect.value);
+    });
+  });
+
+  // Radar mouse hover inspection
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    let found = null;
+    let minDist = 14;
+    radarDots.forEach(d => {
+      const dist = Math.hypot(d.x - mx, d.y - my);
+      if (dist < minDist) {
+        minDist = dist;
+        found = d;
+      }
+    });
+    if (found !== hoveredDot) {
+      hoveredDot = found;
+      if (found) {
+        const cosStr = found.sim.toFixed(2);
+        radarHoverInfo.textContent = found.word + ' · #' + found.rank + ' (cos θ = ' + cosStr + ')';
+      } else {
+        radarHoverInfo.textContent = 'Noktaların üzerine gel';
+      }
+      drawRadar();
+    }
+  });
+  canvas.addEventListener('mouseleave', () => {
+    if (hoveredDot) {
+      hoveredDot = null;
+      radarHoverInfo.textContent = 'Noktaların üzerine gel';
+      drawRadar();
+    }
+  });
+  window.addEventListener('resize', drawRadar);
+
+  // Start initial game (Daily word in Easy mode!)
+  startRound('daily');
+
+  // Checklist persistence
   const STORAGE_KEY = 'yz_rehber_contexto_v1';
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-  const items = document.querySelectorAll('.chk-item');
+  const chkItems = document.querySelectorAll('.chk-item');
   const prog = document.getElementById('prog');
 
-  function render() {
+  function renderTasks() {
     let doneCount = 0;
-    items.forEach(el => {
-      const id = el.dataset.id;
-      if (saved[id]) {
+    chkItems.forEach(el => {
+      if (saved[el.dataset.id]) {
         el.classList.add('done');
         doneCount++;
       } else {
         el.classList.remove('done');
       }
     });
-    prog.textContent = doneCount + ' / ' + items.length + ' Tamamlandı';
+    prog.textContent = doneCount + ' / ' + chkItems.length + ' Tamamlandı';
   }
-
-  items.forEach(el => {
+  chkItems.forEach(el => {
     el.addEventListener('click', () => {
-      const id = el.dataset.id;
-      saved[id] = !saved[id];
+      saved[el.dataset.id] = !saved[el.dataset.id];
       localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-      render();
+      renderTasks();
     });
   });
-
-  render();
+  renderTasks();
+})();
 </script>
 
 </body>
